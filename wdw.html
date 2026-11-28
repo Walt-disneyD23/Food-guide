@@ -3158,6 +3158,7 @@
   .lgl.pc-up .pc-c{font:500 12.5px var(--font-body);color:var(--muted);text-align:left} .lgl.pc-up>div>small{white-space:nowrap} /* 0728c (B): the clause under the name, the date alone on the right \u2014 the name gets its width back */
   .pc-hr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:15px} .pc-hr:first-of-type{border-top:0;margin-top:10px} .pc-hr b{font-weight:700}
   .pc-sub{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.pc-sub b{color:var(--ink)}
   .pc-cd.cc .pkc{position:absolute;right:5px;top:6px;font:800 8.5px var(--font-body);letter-spacing:.05em;line-height:1;color:var(--accent)} .pc-cd.cc.sel .pkc,.pc-cd.cc.today .pkc{color:#fff} /* 0728oe (M-B): the park's two letters in the tile's corner - an After Hours, Moonlight Magic or one-park fireworks night says where */
   .pc-shead{display:flex;justify-content:space-between;align-items:center;gap:12px} /* 0728bv THE DAY SHEET'S HEADER IS ONE LINE (owner-ruled H1's header, day-sheet-mock.html): the weekday at the tab's 20 px, the date beside it, the share button centered on the line */
 .pc-shead .tp-wd{min-width:0}
@@ -3188,6 +3189,7 @@
   .tph.cal-hero .dia{display:inline-block;width:8px;height:8px;border:2px solid var(--pwh-muted);transform:rotate(45deg)}
   .tph.cal-hero .pty{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--party)}
   .tph.cal-hero .em{font-style:normal}
+.cal-hero .hr .n .s2{display:block;font:500 13.5px/1.35 var(--font-body);color:var(--pwh-muted);font-style:normal;margin-top:2px}
   /* 0728ny THE CROWD CALENDAR (owner-ruled Tue Nov 17, 2026, on sheets 139-154): the page's own dress on the family's cell. T-A the tile (8:10 AM): 58 px on two rows, the date small in the corner on every day, the logged figure or the pips in the middle, the night's mark small in the other corner; one tile height for the grid. The band is the tile's tint AND its pips or its figure against the key (COLOR NEVER CARRIES ALONE). The mock's bytes (mock-n/mk14.py on pD.js). Every rule is the page's own (.ccp, .cc-prow, .cc-day, .cc-kl, .pc-ptr): Hours & events and the trip planner's calendars are untouched */
   .cc-prow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
   .cc-prow button{text-align:center;font:700 14px var(--font-body);padding:11px 8px;border-radius:999px;background:var(--card);color:var(--muted);border:1px solid var(--line);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -3372,7 +3374,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qe</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qf</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -9750,6 +9752,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
      Hours & events is the one page that speaks Disney After Hours, Moonlight Magic, the Candlelight Processional and a holiday's fireworks. Verified lists and gated windows only; no crowd claim. */
   function pcEv(id){var T=window.__pwEvT,q;if(T)for(q=0;q<T.events.length;q++)if(T.events[q].id===id)return T.events[q];return null;}
   function pcWinOf(id,ds){var e=pcEv(id),j,w;if(e)for(j=0;j<e.windows.length;j++){w=e.windows[j];if((w.v==="vv"||w.v==="v")&&w.from<=ds&&ds<=w.to)return w;}return null;}
+  function pcNarrOn(id,ds){var w=pcWinOf(id,ds),n=w&&w.narrators,i;if(n)for(i=0;i<n.length;i++)if(n[i][0]<=ds&&ds<=n[i][1])return n[i][2];return null;} /* 0728qf THE NARRATOR IS WHERE THE SHOW IS (owner, Sat Nov 28, 2026, 9:05 AM from his own glass of Hours & events - "we have the speakers on the printed calendar, but this ... is our events calendar and it doesn't show up at all. Seems like if anything it should definitely be here too"; ruled 9:26 AM on sheet 534: "Good with all these leans. I like it! And yes to DA and CA"): the one reader of a show's narrator on a date - the window's own list ([first night, last night, name], as Disney lists them; read again from Disney's page at this cut, Nov 28 - unchanged). A night with no name on the list answers null, and every surface then says the show without the clause (EVERY CLAUSE EARNS ITS SLOT). Read by Coming up (H-A), the day sheet and the day card (D-A) and the crowd calendar's day box (C-A); the printable page keeps its own month list (0728qd). */
   function pcOther(){ /* date -> the nights at a park that are neither a party nor Jollywood: After Hours (ah) and Moonlight Magic (ml), from the nights map's by, each with its park */
     var N=window.__pwEvN,b=N&&N.by,o={},id,y,i,k;if(!b)return o;
     for(id in b){k=id.indexOf("afterhours-")===0?"ah":(id.indexOf("moonlight-")===0?"ml":"");if(!k)continue;
@@ -9820,16 +9823,18 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     var T=window.__pwEvT,fest=null,next=null,i,j;
     if(T)for(i=0;i<T.events.length;i++){var e=T.events[i];if(e.type!=="festival")continue;for(j=0;j<e.windows.length;j++){var w=e.windows[j];if(!(w.v==="vv"||w.v==="v"))continue;
       if(w.from<=today&&today<=w.to&&(!fest||w.to<fest.t))fest={name:e.name,id:e.id,f:w.from,t:w.to};else if(w.from>today&&(!next||w.from<next.f))next={name:e.name,id:e.id,f:w.from,t:w.to};}}
-    var shw=[],ta=today.split("-");pcWins("show",+ta[0],+ta[1]-1).forEach(function(w){var e=pcEv(w.id);if(w.f<=today&&today<=w.t&&e&&e.park==="EP")shw.push(w.name);}); /* K-A: the show running at EPCOT tonight rides the festival's row */
-    if(fest)it.push({k:"fest",d:null,nm:((window.__pwFestN||{})[fest.id]||fest.name)+(shw.length?" \u00b7 "+shw[0]+" nightly":""),g:'<span class="em">'+pcFestEm(fest.id)+'</span>',lab:"At EPCOT now",w:"through "+pcMD(fest.t)});
+    var shw=[],ta=today.split("-");pcWins("show",+ta[0],+ta[1]-1).forEach(function(w){var e=pcEv(w.id);if(w.f<=today&&today<=w.t&&e&&e.park==="EP")shw.push({nm:w.name,id:w.id});}); /* K-A: the show running at EPCOT tonight rides the festival's row */
+    if(fest)it.push({k:"fest",d:null,nm:((window.__pwFestN||{})[fest.id]||fest.name),g:'<span class="em">'+pcFestEm(fest.id)+'</span>',lab:"At EPCOT now",w:"through "+pcMD(fest.t)});
     else if(next)it.push({k:"fest",d:next.f,nm:(window.__pwFestN||{})[next.id]||next.name,g:'<span class="em">'+pcFestEm(next.id)+'</span>',lab:"Next at EPCOT",sub:"At EPCOT, through "+pcMD(next.t)+".",w:"from "+pcMD(next.f),from:1});
+    /* 0728qf (H-A, sheet 534; K-A of 0728og put "\u00b7 Candlelight Processional nightly" on the festival's row, which then ran to three lines - the check the owner asked on Nov 17 to keep noted, on his glass Nov 28): the show running at EPCOT tonight has a row of its own under the festival's - its name, under it tonight's narrator when the list names one, and the first show's time. It carries no date, so it never takes the headline from a dated night */
+    if(shw.length){var sw9=pcWinOf(shw[0].id,today),nr9=pcNarrOn(shw[0].id,today);it.push({k:"show",d:null,nm:shw[0].nm,s2:nr9?"Narrator: "+nr9:"",g:'<span class="em">\ud83d\udd6f\ufe0f</span>',lab:"Tonight at "+pcParkOf("EP"),w:sw9&&sw9.times?"from "+sw9.times[0]:""});}
     return it;}
   function pcUpHTML(today){ /* 0728nw THE HERO IS WHAT'S NEXT (H, owner Nov 16, 2026, 8:07 PM on sheet 135: "I do like V2 with the hero. Much nicer"): Coming up is the page's hero in the Plan landing's dark dress - the soonest dated item is the headline, in the day sheet's own sentence; the others are its rows. On a tie the order is Magic Kingdom, Hollywood Studios, the holiday, the festival. Was the u-A rail in a card (0728lm) */
     var it=pcUpItems(today),lead=null,i,rows='',hl,sub='';
     for(i=0;i<it.length;i++)if(it[i].d&&(!lead||it[i].d<lead.d))lead=it[i];
     if(lead){hl=esc(lead.nm)+(lead.from?' from '+pcMD(lead.d):(lead.d===today?(lead.night?' tonight':' today'):' on '+tpWDn(lead.d).slice(0,3)+' '+pcMD(lead.d)))+'.';sub=lead.sub||'';}
     else hl='Nothing on the lists yet.';
-    for(i=0;i<it.length;i++){if(it[i]===lead)continue;rows+='<div class="hr"><span class="g">'+it[i].g+'</span><span class="n"><small>'+it[i].lab+'</small>'+esc(it[i].nm).replace(/ \u00b7 /g," \u00b7\u00a0")+'</span>'+(it[i].w?'<span class="w">'+it[i].w+'</span>':'')+'</div>';}
+    for(i=0;i<it.length;i++){if(it[i]===lead)continue;rows+='<div class="hr"><span class="g">'+it[i].g+'</span><span class="n"><small>'+it[i].lab+'</small>'+esc(it[i].nm).replace(/ \u00b7 /g," \u00b7\u00a0")+(it[i].s2?'<em class="s2">'+esc(it[i].s2)+'</em>':'')+'</span>'+(it[i].w?'<span class="w">'+it[i].w+'</span>':'')+'</div>';}
     return '<div class="tph pl-tph cal-hero"><div class="eb">Plan \u00b7 Hours &amp; events \u00b7 coming up</div><h2>'+hl+'</h2>'+(sub?'<div class="sub">'+sub+'</div>':'')+rows+'</div>';}
   function pcMonthBody(ym,today){ /* 0728ko THE MONTH RIDES A TRACK (owner Nov 5, 2026, 6:10 AM: "swipe with your finger to the other months"; 6:15: "a nice fluid movement"): the month's page - band, note, grid, key, legend - for ANY month, so the track can carry the neighbours beside the one on screen; the nav, the share door and the basis stay on the card */
     var a=ym.split("-"),y=+a[0],m=+a[1]-1,n=tfDim(y,m),fd=new Date(y,m,1).getDay(),d,h='',pev=tfPartyMap(m,y),races=pcWins("race",y,m),parties=pcWins("party",y,m),fests=pcWins("festival",y,m);
@@ -9899,7 +9904,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       (oth[ds]||[]).forEach(function(x){if(x.p!==pk2)return;var w=pcWinOf(x.id,ds);
         if(x.k==="ah")sub+='<span class="pc-sub">🌙 Disney After Hours'+(w&&w.hours?' · '+w.hours[0]+' to '+w.hours[1]:'')+' · separate ticket'+(w&&w.entry?', entry from '+w.entry:'')+'</span>';
         else sub+='<span class="pc-sub">🌕 Disney Vacation Club Moonlight Magic · for DVC members, by registration</span>';});
-      pcWins("show",y,m).forEach(function(w){var e=pcEv(w.id),ww=pcWinOf(w.id,ds);if(!e||e.park!==pk2||!ww)return;sub+='<span class="pc-sub">🕯️ '+esc(w.name)+(e.place?' · '+esc(e.place):'')+(ww.times?' · '+pcClocks(ww.times):'')+(ds===ww.to?' · last night':'')+'</span>';});
+      pcWins("show",y,m).forEach(function(w){var e=pcEv(w.id),ww=pcWinOf(w.id,ds);if(!e||e.park!==pk2||!ww)return;sub+='<span class="pc-sub">🕯️ '+esc(w.name)+(e.place?' · '+esc(e.place):'')+(ww.times?' · '+pcClocks(ww.times):'')+(ds===ww.to?' · last night':'')+'</span>';var nr8=pcNarrOn(w.id,ds);if(nr8)sub+='<span class="pc-sub">Narrator: <b>'+esc(nr8)+'</b> \u00b7 as listed by Disney, can change</span>';}); /* 0728qf (D-A): the night's narrator, on a line of its own under the show's, with where the name comes from and that it can change */
       pcFwOn(ds).forEach(function(x){if(x.p!==pk2)return;var e=pcEv(x.id),ww=pcWinOf(x.id,ds);sub+='<span class="pc-sub">🎆 '+esc(e&&e.show?e.show+', the '+x.name:x.name)+(ww&&ww.times?' · '+pcClocks(ww.times):'')+(pcGap(x.f,x.t)===1?' · also '+pcMD(ds===x.f?x.t:x.f):'')+'</span>';});
       sub=sub.replace(/ \u00b7 /g," \u00b7\u00a0"); /* 0728oh THE DOT RIDES ITS CLAUSE (0728gs's law, on the day's lines): a line breaks before a dot, never after it */
       h+='<div class="pc-hr"><div><b>'+esc(p)+'</b>'+sub+'</div>'+tpHoursHTML(ds,p)+'</div>';} /* 0727t: the cache is keyed by the park's display name — the key tpFetchMonth writes (shortName), never the code */
@@ -9973,6 +9978,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     var ds=x.ds,h='<div class="cc-day"><div class="t">'+tpWDn(ds)+'<small>'+pcMD(ds)+(ds===today?' \u00b7 today':'')+'</small></div>';
     if(HOLIDAYS[ds]&&HOLIDAYS[ds]!=="Christmas week")h+='<div class="h"><i class="dia"></i>'+esc(HOLIDAYS[ds])+'</div>';
     if(x.ev){var em=ccEm(p,ds);h+='<div class="h n">'+(em==="ring"?'<i class="pty"></i>':'<span class="em">'+em+'</span>')+esc(p==="MK"?(pcPartyName(ds)||"Party night"):"Jollywood Nights")+'</div>';}
+    pcEvMonth(ds.slice(0,7)).show.forEach(function(q){var e=pcEv(q.id);if(!e||e.park!==p||!(q.f<=ds&&ds<=q.t))return;var nr=pcNarrOn(q.id,ds);h+='<div class="h n"><span class="em">\ud83d\udd6f\ufe0f</span><span>'+esc(q.name)+(nr?' \u00b7\u00a0narrator '+esc(nr):'')+'</span></div>';}); /* 0728qf (C-A, sheet 534): a show at this park on this day is named in the day's box, with its narrator when the list names one - asked of the calendar room's month reader (ONLY THE CALENDAR'S ROOM NAMES THEM, 0728oe); the times and the place stay one tap away, on Hours & events for the day */
     if(x.lg)h+='<div class="r">Logged <b>'+Math.round(x.v)+' min</b> on '+esc(ccPoss(p))+' headliners \u00b7 <b>'+CC_BW[x.b]+'</b>.</div>';
     else if(x.b!=null)h+='<div class="r">Typically <b>'+CC_BW[x.b]+'</b> at '+esc(ccNm(p))+' for a day like it.</div>';
     else h+='<div class="r">'+(ds<today?'Nothing was logged for this day.':'No pattern for this day yet.')+'</div>';
@@ -10505,7 +10511,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       if(note)it.push(note);
       if(code==="HS"&&hsN[ds])it.push("✨ Jollywood Nights · closes to day guests early");
       oth.forEach(function(q){if(q.p!==code)return;var w=pcWinOf(q.id,ds);it.push(q.k==="ah"?"🌙 Disney After Hours"+(w&&w.hours?" · "+w.hours[0]+" to "+w.hours[1]:"")+" · separate ticket":"🌕 Moonlight Magic · DVC members");});
-      pcWins("show",y,m).forEach(function(w){var e=pcEv(w.id),ww=pcWinOf(w.id,ds);if(!e||e.park!==code||!ww)return;it.push("🕯️ "+w.name+(ww.times?" · "+pcClocks(ww.times):"")+(ds===ww.to?" · last night":""));});
+      pcWins("show",y,m).forEach(function(w){var e=pcEv(w.id),ww=pcWinOf(w.id,ds);if(!e||e.park!==code||!ww)return;it.push("🕯️ "+w.name+(ww.times?" · "+pcClocks(ww.times):"")+(ds===ww.to?" · last night":""));var nr7=pcNarrOn(w.id,ds);if(nr7)it.push("Narrator: "+nr7);}); /* 0728qf (D-A): the card's tile says it too, a thing of its own under the show */
       pcFwOn(ds).forEach(function(q){if(q.p!==code)return;var ww=pcWinOf(q.id,ds);it.push("🎆 "+q.name+(ww&&ww.times?" · "+pcClocks(ww.times):""));});
       if(CM)CM.month(CM.M,code,mo,today).forEach(function(q){if(q.ds===ds&&q.b!=null)cb=q.b+1;}); /* 0728oi (C-B) EACH PARK ITS OWN WORD: the park's band for the day, the crowd calendar's own answer - logged before today, typical from today on */
       parks.push({name:p,hours:(r&&r.open)?(tpClk(r.open)+" \u2013 "+tpClk(r.close)):(rec?"Not in the published schedule yet":"Schedule loading\u2026"),pub:!!(r&&r.open),ex:ex,note:note,items:it,cb:cb});}
