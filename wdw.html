@@ -991,6 +991,7 @@
   .pv-sub{font-size:var(--fs-small);color:var(--muted);margin-top:1px}
   .pv-card{flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:6px} .pv-card img{display:block;max-width:100%;max-height:calc(92vh - 178px - env(safe-area-inset-bottom,0px));object-fit:contain} .pv-sheet.two .pv-card img{max-height:calc(92vh - 232px - env(safe-area-inset-bottom,0px))} /* the tall card shrinks to leave the button its seat: the sheet’s chrome (grab, header, button, paddings) measured at 178px, 232px with the chips; a percentage would not bind under a max-height; no radius or shadow of its own — the card carries its corners and its mat is clear */
   .pv-card.pv-sw{touch-action:pan-y;position:relative}.pv-card.pv-mv{overflow:hidden}.pv-card.pv-sw.anim{transition:height .28s cubic-bezier(.2,.8,.2,1)}.pv-tr{position:relative;display:flex;justify-content:center;align-items:flex-start;width:100%;min-height:0}.pv-tr.anim{transition:transform .28s cubic-bezier(.2,.8,.2,1)}.pv-card.pv-mv .pv-tr{will-change:transform}.pv-tr img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}.pv-tr img.pv-nb{position:absolute;top:0;left:0;right:0;margin:0 auto;visibility:hidden}.pv-card.pv-mv .pv-tr img.pv-nb{visibility:visible} /* 0728px THE CARD FOLLOWS THE THUMB: the card's window leaves an up-or-down pan to the sheet (pan-y) and clips only while it moves; the track eases as the calendar's does; a neighbour waits unseen beside the card and is seen only in motion */
+  .pv-why{font:500 13.5px/1.38 var(--font-body);color:var(--muted);text-align:center;margin:10px 6px 0;min-height:2.76em;flex:none} .pv-sheet.why .pv-card img{max-height:calc(92vh - 286px - env(safe-area-inset-bottom,0px))} /* 0728qe: the line keeps two lines' room whichever face is chosen, so the sheet does not jump; the card gives up that room */
   .pv-seg{margin-top:14px;flex:none} .pv-thumbs{display:flex;gap:10px;justify-content:center;margin-top:12px;flex:none}.pv-thumbs button{padding:0;border:0;background:none;border-radius:9px;line-height:0;box-shadow:0 0 0 1px var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}.pv-thumbs button.on{box-shadow:0 0 0 3px var(--accent-fill)}.pv-thumbs img{display:block;width:60px;height:80px;object-fit:cover;border-radius:9px}.pv-sheet.deck .pv-card img{max-height:calc(92vh - 352px - env(safe-area-inset-bottom,0px))}.pv-one{display:block;flex:none;margin:8px auto 0;padding:6px 12px;background:none;border:0;font:inherit;font-weight:700;font-size:var(--fs-small);color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent} /* 0728pr (V-B): a deck's preview - its cards as thumbnails, the whole deck's door, and the one-card door beside it */ .pv-seg b{font-size:13px;padding:9px 0} .mr-seg.pv-seg b.on{background:var(--accent-fill);color:var(--accent-ink,#fff)} .pv-share{flex:none} /* 0728jb THE SHEET\u2019S PILL IS A FILL (owner-ruled A, Oct 28, 6:06 PM on seg-mock-a.png): the one pill that sits beside an action wears the solid accent, white text, both themes \u2014 the app\u2019s fill law */
   body.pv-open{overflow:hidden}
   .rc-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--font-display);font-weight:700;font-size:var(--fs-lead);letter-spacing:-.01em;color:var(--ink)}
@@ -3371,7 +3372,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qd</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qe</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -3718,18 +3719,18 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var pick=0;if(alts.length>1&&o.key){var p=store.get("pvPick."+o.key,0);if(typeof p==="number"&&p>=0&&p<alts.length)pick=p;}
     if(typeof o.pick==="number"&&o.pick>0&&o.pick<alts.length)pick=o.pick; /* 0728pu P-B: a deck may open on the card that was tapped */
     function alt(i){var a=alts[i],fn=a.fname||o.fname||"ridecue-card.png";if(!a.cv&&a.make)a.cv=a.make();return {cv:a.cv,fname:a.pdf?fn.replace(/\.png$/,".pdf"):fn,title:a.shareTitle||o.shareTitle||"RideCue",pdf:!!a.pdf,src:a};} /* 0728ou: an alt may be made on its first showing (make) and may leave as a PDF under the card's own name (pdf, prep) */
-    pvEl.innerHTML='<div class="td-scrim pv-scrim"></div><div class="td-sheet pv-sheet anim'+(o.deck?' deck':alts.length>1?' two':'')+'" role="dialog" aria-label="Share"><div class="rc-grab"></div>'+
+    pvEl.innerHTML='<div class="td-scrim pv-scrim"></div><div class="td-sheet pv-sheet anim'+(o.deck?' deck':alts.length>1?(alts.some(function(a){return !!a.why;})?' two why':' two'):'')+'" role="dialog" aria-label="Share"><div class="rc-grab"></div>'+
       '<div class="help-h"><div><div class="help-title">Share</div><div class="pv-sub"></div></div><button class="help-x" type="button" data-pv-x aria-label="Close">✕</button></div>'+
       '<div class="pv-card'+(alts.length>1?' pv-sw"><div class="pv-tr"><img alt=""><img class="pv-nb" alt="" aria-hidden="true"><img class="pv-nb" alt="" aria-hidden="true"></div>':'"><img alt="">')+'</div>'+ /* 0728px: more than one card - the card rides a track, a neighbour on each side */
       (o.deck?'<div class="pv-thumbs">'+alts.map(function(a,i){return '<button type="button" data-pv-alt="'+i+'" aria-label="'+esc(a.label||("Card "+(i+1)))+'"><img alt=""></button>';}).join("")+'</div>':'')+ /* 0728pr (V-B) */
-      (!o.deck&&alts.length>1?'<div class="mr-seg pv-seg">'+alts.map(function(a,i){return '<b data-pv-alt="'+i+'">'+esc(a.label||(!i&&o.first)||("Card "+(i+1)))+'</b>';}).join("")+'</div>':'')+
+      (!o.deck&&alts.length>1?'<div class="mr-seg pv-seg">'+alts.map(function(a,i){return '<b data-pv-alt="'+i+'">'+esc(a.label||(!i&&o.first)||("Card "+(i+1)))+'</b>';}).join("")+'</div>':'')+(!o.deck&&alts.length>1&&alts.some(function(a){return !!a.why;})?'<div class="pv-why"></div>':'')+ /* 0728qe: one line under the choice - what the chosen face is */
       '<button class="pw-share pv-share" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share card</button>'+(o.deck?'<button class="pv-one" type="button">Share this card only</button>':'')+'</div>';
     var sh=pvEl.querySelector(".pv-sheet"),sc=pvEl.querySelector(".pv-scrim"),img=pvEl.querySelector(".pv-card img"),sub=pvEl.querySelector(".pv-sub"),chips=pvEl.querySelectorAll("[data-pv-alt]");
     var urls9=[],swp9=null;
     function pvUrl(i){if(!urls9[i]){var a=alt(i);if(a.pdf){var pc=document.createElement("canvas");pc.width=1320;pc.height=1020;pc.getContext("2d").drawImage(a.cv,0,0,1320,1020);urls9[i]=pc.toDataURL("image/jpeg",0.85);}else urls9[i]=a.cv.toDataURL("image/png");}return urls9[i];} /* 0728px: a card's picture, made once per sheet */
     function pvFill(el,i){if(i<0||i>=alts.length){el.style.display="none";return;}el.style.display="";if(el.__pvi!==i){el.__pvi=i;el.src=pvUrl(i);if(el.decode)el.decode().then(null,function(){});}} /* 0728px: a neighbour takes card i's picture and decodes it ahead of the thumb; past either end there is none */
     function pvSay(i){pick=i;var a=alt(i);if(a.pdf){if(!a.src.file&&a.src.prep&&!a.src.busy){a.src.busy=1;setTimeout(function(){a.src.file=a.src.prep(a.cv,a.fname);},250);}} /* 0728ow: the PDF is made a beat after the page is on screen, so the sheet shows its preview first */
-      pvEl.querySelector(".pv-share").lastChild.nodeValue=a.pdf?"Share page (PDF)":"Share card";sub.textContent=pvSub(a.title);if(o.deck){pvEl.querySelector(".pv-share").lastChild.nodeValue="Share all "+alts.length+" cards";if(o.sub)sub.textContent=o.sub;}
+      pvEl.querySelector(".pv-share").lastChild.nodeValue=a.pdf?"Save or share PDF":"Share card";var wy9=pvEl.querySelector(".pv-why");if(wy9)wy9.textContent=alts[i].why||"";sub.textContent=pvSub(a.title);if(o.deck){pvEl.querySelector(".pv-share").lastChild.nodeValue="Share all "+alts.length+" cards";if(o.sub)sub.textContent=o.sub;}
       Array.prototype.forEach.call(chips,function(b){b.classList.toggle("on",+b.getAttribute("data-pv-alt")===i);});}
     function show(i){if(swp9)swp9.stop();img.src=pvUrl(i);img.__pvi=i;pvSay(i);if(swp9)swp9.nb(120);} /* 0728px: the card at once (open, a tapped thumbnail or chip): any slide in flight is ended first, the neighbours follow a beat later */
     show(pick);
@@ -5460,6 +5461,12 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(st.every(function(v){return v===false;})){var cb=clBack("all");return {open:false,txt:"Parks closed",tail:cb?cb.tail:null};} /* 0728jp: the hero says when the first park opens */
     return {open:false,txt:"Live"};
   }
+  /* 0728qe THE WORD NEEDS TWO PARKS (owner C-A, Fri Nov 27, 2026 10:03 AM, from his own glass of 7:43 AM - "1 of 4 parks open · 3 rides open · crowd Light · est.", Animal Kingdom alone in its Early Entry: "I think C-A is the way to go for now"; the numbers ruled Sat Nov 28, 8:39 AM: "good with these leans, lets do it"). A park COUNTS when the clock is inside its regular hours - its open to its close, never Early Entry, Extended Evening or a ticketed party - and, of its rides the feed lists as running, at least half post a wait and at least three do. The All Parks crowd word and the All headliner number stand only when two parks count; under the floor the clause is not written and the number is the dash - each park's own chip carries its own. Measured against the rides LISTED AS RUNNING, never the roster: Animal Kingdom routinely has three or four of its eight posting in its first hour and after 5 PM. Evidence at the ruling: 41 rides posting on a normal morning, 4 during the blank of Nov 25, 3 in that Early Entry; over Nov 13-26 the word ran from 7:30 AM to as late as midnight (party hours) and with the floor stands from 8 or 9 AM to 9 PM. Told to the owner and accepted: after 9 PM, with Magic Kingdom alone, All shows the dash. Not chosen: C-B the word says its scope; C-C the typical day before opening and C-D a ruler by the hour stay later rounds. */
+  function lvParkCounts(pk){var inf=parkInfo[pk],now=Date.now(),run=0,post=0;
+    if(!inf||!inf.open||!inf.close||now<new Date(inf.open).getTime()||now>new Date(inf.close).getTime())return false;
+    Object.keys(roster).forEach(function(id){var r=roster[id],lv=liveById[id];if(!r||r.park!==pk||!rpCuratedRide(r)||!lv||lv.status!=="OPERATING")return;run++;if(lv.wait!==null&&lv.wait!==undefined)post++;});
+    return post>=3&&post*2>=run;}
+  function lvAllFloor(){var n=0;PARK_DEF.forEach(function(p){if(lvParkCounts(p.key))n++;});return n>=2;}
   function bannerStats(key){
     var waits=scopeWaits(key);
     var avg=waits.length?Math.round(waits.reduce(function(a,b){return a+b;},0)/waits.length):null;
@@ -5474,12 +5481,13 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
         hsum+=T9.avg;hn++;
         if(T9.avg>best){best=T9.avg;busiest=p.key;}});
       if(hn)headAvg=Math.round(hsum/hn);
+      var fl9=lvAllFloor();if(!fl9){headAvg=null;busiest=null;} /* 0728qe: under the floor the All number is the dash - one park's number never wears the All label */
     }else{
       var T8=headTier(key);headAvg=T8.avg;headRun=T8.run;headTot=T8.tot;
     }
     return {avg:avg,headAvg:headAvg, /* 0728cp: no long-line count — the ruler alone */headRun:headRun,headTot:headTot,open:waits.length,min:waits.length?Math.min.apply(null,waits):null,
       max:waits.length?Math.max.apply(null,waits):null,
-      isOpen:isOpen,sweepWord:sweepWord||null,crowd:crowdLevel(avg,key),busiest:busiest}; /* 0728cp: the ruler alone */
+      isOpen:isOpen,sweepWord:sweepWord||null,crowd:(key==="all"&&!fl9)?null:crowdLevel(avg,key),busiest:busiest}; /* 0728cp: the ruler alone */
   }
 
   /* ===== Favorites card (Cut 2, 0709g). ★ collects; this is where the collection lives.
@@ -10152,9 +10160,9 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
         if(ix%2&&inks){var mm=/^(\d+)/.exec(part);c=inks[mm?bandOf(+mm[1]):CC_BW.indexOf(part)];w="800";part=part.replace(/\s/g," ");}
         part.split(" ").forEach(function(wd,n,a){if(wd!==""||n<a.length-1)o.push({w:wd,c:c,wt:w,sp:n<a.length-1});});});
       return o;}
-    function flow(tk,x,y,mw,sz,lh,draw){ /* word wrap; returns the y past the last line */
+    function flow(tk,x,y,mw,sz,lh,draw,hx){ /* word wrap; returns the y past the last line */
       var cx=x,q,spw=MW(" ","600",sz);for(q=0;q<tk.length;q++){var t=tk[q],w=t.mark?sz+3:MW(t.w,t.wt,sz);
-        var nx=tk[q+1],pu=/^[.,;:!?]+$/,w2=w+(!t.sp&&nx&&pu.test(nx.w||"")?MW(nx.w,nx.wt,sz):0);if(cx>x&&cx+w2>x+mw+0.5&&!pu.test(t.w||"")){cx=x;y+=lh;} /* 0728oy: a full stop never starts a line - the word before it goes down with it */
+        var nx=tk[q+1],pu=/^[.,;:!?]+$/,w2=w+(!t.sp&&nx&&pu.test(nx.w||"")?MW(nx.w,nx.wt,sz):0);if(cx>x&&cx+w2>x+mw+0.5&&!pu.test(t.w||"")){cx=x+(hx||0);y+=lh;} /* 0728qe: a wrapped line may hang - it starts under the name, not under the icon */ /* 0728oy: a full stop never starts a line - the word before it goes down with it */
         if(draw){if(t.mark==="fw")burst(cx+sz/2,y-sz*0.36,sz*1.15,t.c);else T(t.w,cx,y,t.wt,sz,t.c);}
         cx+=w+(t.sp?spw:0);}
       return y+lh;}
@@ -10204,10 +10212,13 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       /* what's on */
       rr(340,681.5,686,94.5,14,"#f1f2f9");T("WHAT’S",354,726,"900",10,ACC,"left",1.5);T("ON",354,738,"900",10,ACC,"left",1.5);
       if(!D.on.length)T("Nothing extra on the calendar this month.",423.4,733,"600",10.6,INKD);
-      else{var oy2=700,its=D.on.slice(0,4);for(i=0;i<its.length;i+=2){var e2=oy2;[its[i],its[i+1]].forEach(function(o,c){if(!o)return;var tk=[],x0=c?726.7:423.4,e;
+      else{var oy2=700,its=D.on.slice(0,4),en9=[];for(i=0;i<its.length;i+=2){var e2=oy2;[its[i],its[i+1]].forEach(function(o,c){if(!o)return;var tk=[],x0=c?726.7:423.4,e;
           if(o.em==="fw")tk.push({mark:"fw",c:ACC,sp:true});else if(o.em&&o.em!=="ring")tk.push({w:o.em,c:INKD,wt:"400",sp:true});
           tk=tk.concat(toks(o.name,INKD,"900")).concat(toks(o.tail,INKD,"600"));e=flow(tk,x0,oy2,285,10.6,14.31,true);
-          if(o.sub)e=flow(toks(o.sub,"#59607a","600"),x0,e,285,10.6,14.31,true);if(e>e2)e2=e;});oy2=e2+2;}}
+          if(o.sub)e=flow(toks(o.sub,"#59607a","600"),x0,e,285,10.6,14.31,true);en9[i+c]=e;if(e>e2)e2=e;});oy2=e2+2;}
+        var o5=D.on[4];if(o5&&en9[3]){var mk5=function(tl){var t=[];if(o5.em&&o5.em!=="fw"&&o5.em!=="ring")t.push({w:o5.em,c:INKD,wt:"400",sp:true});return t.concat(toks(o5.name,INKD,"900")).concat(toks(tl,INKD,"600"));},t5=mk5(o5.tail);
+          if(flow(t5,726.7,en9[3],285,10.6,14.31,false)-14.31>771&&o5.t2&&its[3].pk===o5.pk)t5=mk5(o5.t2);
+          if(flow(t5,726.7,en9[3],285,10.6,14.31,false)-14.31<=771)flow(t5,726.7,en9[3],285,10.6,14.31,true);} /* 0728qe: a fifth row sits under the fourth, in the second column's free line - measured first; under its own park's row it may drop the park's name to stay on one line; drawn only when its last line stays inside the box (every clause earns its slot) */}
     }
     if(!D.all){ /* ---- the hero */
     rr(30,24,292,752,22,NAVY);
@@ -10274,8 +10285,8 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     var bx2=D.on.length?716.9:338,bw2=D.on.length?309.1:688;
     if(D.on.length){rr(338,674.8,370.9,101.2,14,"#f1f2f9");T(("What’s on at "+D.park).toUpperCase(),352,694.3,"900",10,ACC,"left",1.5);var oy=711.5;
       D.on.forEach(function(o){var tk=[];if(o[0]==="fw")tk.push({mark:"fw",c:ACC,sp:true});else if(o[0])tk.push({w:o[0],c:INKD,wt:"400",sp:true});
-        tk=tk.concat(toks(o[1],INKD,"900").map(function(t,n,a){if(n===a.length-1)t.sp=true;return t;}));tk=tk.concat(toks("· "+o[2],INKD,"600"));oy=flow(tk,352,oy,343,10.6,14.31,true)+3;
-        if(o[3]&&oy-3<=764)oy=flow(toks(o[3]+(o[4]==="show"&&nd?" · narrators at left":""),"#59607a","600"),352,oy-3,343,10.6,14.31,true)+3; /* 0728qd: a row's second line - the show's times, and where its narrators are when the hero lists them */});}
+        tk=tk.concat(toks(o[1],INKD,"900").map(function(t,n,a){if(n===a.length-1)t.sp=true;return t;}));tk=tk.concat(toks("· "+o[2],INKD,"600"));var ind=o[0]==="fw"?13.6:o[0]?MW(o[0],"400",10.6):0;if(ind)ind+=MW(" ","600",10.6); /* 0728qe THE SECOND LINE SITS UNDER THE NAME (owner, Fri Nov 27, 2026 9:12 PM, on his own print of 0728qd: "agree with the times. That can be lined up under the show name"): the icon and its space are the indent - the show's times line, and any row that wraps (Magic Kingdom's party row), start where the name starts */ oy=flow(tk,352,oy,343,10.6,14.31,true,ind)+3;
+        if(o[3]&&oy-3<=764)oy=flow(toks(o[3]+(o[4]==="show"&&nd?" · narrators at left":""),"#59607a","600"),352+ind,oy-3,343-ind,10.6,14.31,true)+3; /* 0728qd: a row's second line - the show's times, and where its narrators are when the hero lists them */});}
     rr(bx2,674.8,bw2,101.2,14,"#f1f2f9");T("HOW TO READ IT",bx2+14,694.3,"900",10,ACC,"left",1.5);var ry=711.5;read.forEach(function(q){ry=para(q,bx2+14,ry,bw2-28);});
     } /* ---- the foot */
     flow(toks(D.foot,"#7a819b","600"),30,791,822,8.5,10,true);T("RideCue · ridecue.live",1026,799,"900",14,INKD,"right");
@@ -10330,7 +10341,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
         if(v&&v.k==="event"&&v.e<v.o)tips.push([D.park+":",(em?em+" ":"")+(v.form==="logged"?word+" days have run lighter so far, about "+Math.round(v.e)+" min on the headliners against "+Math.round(v.o)+".":word+" days run lighter, about "+Math.round(v.e)+" min on the headliners against "+Math.round(v.o)+"."),false]);}});
     var fk=Object.keys(fwd).map(Number).sort(function(a,b){return a-b;});
     if(fk.length)on.push({em:"fw",name:fwn||"Fireworks",tail:fk.slice(0,4).map(function(q){return " · "+(d2(q)+" "+fwd[q].join(", ")).replace(/ /g,"\u00a0");}).join(""),sub:""});
-    Ds[1].on.forEach(function(o){if(o[0]!=="fw"&&o[4]!=="show")/* 0728qd: the show's row is the one-park page's; this page is unchanged */on.push({em:o[0],name:o[1],tail:" · "+Ds[1].park+" · "+o[2].replace(/([A-Z][a-z][a-z]) (\d)/g,"$1\u00a0$2"),sub:""}); /* 0728oy: a date stays whole */});
+    Ds[1].on.forEach(function(o){if(o[0]!=="fw")/* 0728qe THE SHOW IS ON THE ALL-PARKS PAGE TOO (owner, Fri Nov 27, 2026 9:12 PM: "agree with adding to the all parks as well"): the show's row follows the festival's, with its span; no times, no narrators - those are the one-park page's. pk and t2 let a row that sits under its own park's row drop the park's name when the line would not hold it */on.push({em:o[0],name:o[1],tail:" · "+Ds[1].park+" · "+o[2].replace(/([A-Z][a-z][a-z]) (\d)/g,"$1\u00a0$2"),sub:"",pk:"EP",t2:" · "+o[2].replace(/([A-Z][a-z][a-z]) (\d)/g,"$1\u00a0$2")}); /* 0728oy: a date stays whole */});
     var parks=Ds.map(function(D){var s=D.strip,hh=[];
       if(s.length&&!s[0][2]){hh.push(["Hours ",0],[s[0][0],1]);if(s[1]&&!s[1][2]&&/^on /.test(s[1][1]))hh.push([" · ",0],[s[1][0],1],[" "+s[1][1].replace(/party days$/,D.short+" days"),0]);}
       else hh.push([D.loaded?"Hours not posted yet":"Hours didn’t load",0]);
@@ -10364,9 +10375,9 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
   function ccShareCard(){ /* the calendar cards' lifecycle verbatim: fonts.ready, the canvas, the preview sheet */
     var G=(typeof window.__ccM==="function")?window.__ccM():null,today=tpToday();if(!G||!G.verdict(G.M,ccPk,ccYM,today))return;
     var D=ccCardData(G,ccPk,ccYM,today),fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-    fr.then(function(){var cv=document.createElement("canvas");cv.width=1080;cv.height=D.H;ccDrawCard(cv.getContext("2d"),D);var more=[];if(ccYM>=today.slice(0,7))more.push({label:"Printable page",pdf:true,prep:ccPrFile,make:function(){var c2=document.createElement("canvas");var pd=ccPrData(G,ccPk,ccYM,today);c2.width=3300;c2.height=2550;ccPrDraw(c2.getContext("2d"),pd);c2.__pr=pd;return c2;}}); /* 0728ou THE MONTH PRINTS (B-A): this month and the months ahead offer the printable page beside the card */
-      if(more.length&&["MK","EP","HS","AK"].every(function(q){return !!G.verdict(G.M,q,ccYM,today);})){more[0].label="This park";more.push({label:"All four parks",pdf:true,prep:ccPrFile,fname:"ridecue-crowd-all-"+ccYM+".png",shareTitle:"RideCue — All four parks, "+D.title,make:function(){var pd=ccPrAllData(G,ccYM,today),c3=document.createElement("canvas");c3.width=3300;c3.height=2550;ccPrDraw(c3.getContext("2d"),pd);c3.__pr=pd;return c3;}});} /* 0728ox ALL FOUR PARKS: when every park has a reading for the month the sheet offers three faces - Card, This park, All four parks */
-      pvOpen({alts:[{cv:cv}].concat(more),first:"Card",fname:"ridecue-crowd-"+D.slug+".png",shareTitle:"RideCue \u2014 "+D.park+", "+D.title});});}
+    fr.then(function(){var cv=document.createElement("canvas");cv.width=1080;cv.height=D.H;ccDrawCard(cv.getContext("2d"),D);var more=[];if(ccYM>=today.slice(0,7))more.push({label:"Full page",why:"One page: every day, the park’s hours and what’s on. Save it or print it.",pdf:true,prep:ccPrFile,make:function(){var c2=document.createElement("canvas");var pd=ccPrData(G,ccPk,ccYM,today);c2.width=3300;c2.height=2550;ccPrDraw(c2.getContext("2d"),pd);c2.__pr=pd;return c2;}}); /* 0728ou THE MONTH PRINTS (B-A): this month and the months ahead offer the printable page beside the card */
+      if(more.length&&["MK","EP","HS","AK"].every(function(q){return !!G.verdict(G.M,q,ccYM,today);})){more.push({label:"All-parks page",why:"All four parks on one page. Save it or print it.",pdf:true,prep:ccPrFile,fname:"ridecue-crowd-all-"+ccYM+".png",shareTitle:"RideCue — All four parks, "+D.title,make:function(){var pd=ccPrAllData(G,ccYM,today),c3=document.createElement("canvas");c3.width=3300;c3.height=2550;ccPrDraw(c3.getContext("2d"),pd);c3.__pr=pd;return c3;}});} /* 0728ox ALL FOUR PARKS: when every park has a reading for the month the sheet offers three faces - Card, This park, All four parks */
+      /* 0728qe THE SHEET SAYS WHAT YOU GET (owner N-B, sheet 532, Sat Nov 28, 2026 8:39 AM: "good with these leans"; his words of Nov 27: "Some may just save the PDF and not want to print" and "they can save or share the smaller phone friendly card ... or the larger pdf file with everything"): the three choices read Phone card · Full page · All-parks page - "This park" and "All four parks" never said they were pages - one line under the choice says what it is, and the page's button reads "Save or share PDF". The card's button stays "Share card". Not chosen: N-A the word Page on both; N-C two-line choices. */ pvOpen({alts:[{cv:cv,why:"A picture sized for your phone and for posts."}].concat(more),first:"Phone card",fname:"ridecue-crowd-"+D.slug+".png",shareTitle:"RideCue \u2014 "+D.park+", "+D.title});});}
   function ccBind(el){
     function go(){renderPulsePage();}
     el.querySelectorAll("[data-ccpk]").forEach(function(b){b.addEventListener("click",function(){ccPk=b.getAttribute("data-ccpk");store.set("ppCcPark",ccPk);ccSel=null;go();});});
