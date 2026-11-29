@@ -3440,7 +3440,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qq</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qr</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -16925,6 +16925,9 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
          No word on any card is set under 18; the day names, tags and notes step up; a block may carry a zoom (Z) and a nights card with room to spare grows its blocks by up to a fifth; The lines' ornaments start a third bigger;
          When to ride says its hours once, in the key, and its sentence runs under the bars; the other parks on a party day are rows, not columns; a rule or a right-set line is seated by the painter (af, a:"end"), never by a width guessed on the rig.
          Not chosen: A (the floor alone, same boxes). */
+      /* 0728qr THE NARRATOR IS ON THE CARDS (owner, Sun Nov 29, 2026, 3:24 PM, from his glass of 0728qq: "thoughts on listing the speaker for [the park's nightly show]? For the day? Week ahead?"; sheet 580, 3:28 PM: "Looks great!" - and his ruling N-B of Nov 27,
+         a card of the narrators' own in EPCOT's deck, which the set was built without). D: the cover's panel names that night's narrator under the show's times. N: "Who's narrating", a card after The nights to know - the month's runs in order,
+         the coming week set apart on top. The names are the events table's (the calendar's own reader, pcNarrOn); a show with no list has no line and no card; the engine still names no event. Not chosen: a name under each day of the week card (it is full). */
       var TM_W=1080,TM_H=1440;
       var TM_C={ink:"#15304A",soft:"rgba(21,48,74,.84)",mu:"rgba(21,48,74,.62)",acc:"#1B66A8",hair:"rgba(21,48,74,.16)",wire:"rgba(21,48,74,.45)",pan:"#FFFFFF",mod:"#9A6A08"};
       var TM_LC=["#2E9E6B","#D99A1E","#E0702A","#C4302B"],TM_LW=["Light","Moderate","Busy","Packed"];
@@ -17014,6 +17017,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(h.eeh)return "Extended Evening"+(X.pre?" that night":" tonight");
         if(h.ee!==null)return "Early Entry "+tmClk(h.ee);
         return "";}
+      function tmNarr(sh,ds){return (sh&&sh.id&&typeof pcNarrOn==="function")?pcNarrOn(sh.id,ds):null;} /* the name as the events table has it for that night, its words joined; null when none is listed */
       function tmWeeks(X){var out=[],a=1,d;for(d=1;d<=X.n;d++){if(d===X.n||tmDowN(X.ym+"-"+("0"+d).slice(-2))===0){out.push([a,d]);a=d+1;}}return out;} /* the month's Monday-to-Sunday weeks */
       /* --- the cards --- */
       function tmCoverAll(X,names,credit){
@@ -17126,7 +17130,8 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(S.p){nm=X.ticket(P,ds);nm=nm&&!tmIsParty(nm)?tmShortNm(nm):"Party night";o=o.concat(tmBow(c3-118,y+150,.62));o.push(tmHv(nm,c3+16,y+166,40,TM_C.ink,"middle",230));
           if(S.evt)o.push(tmT(tmClk(S.evt.o)+" \u2013 "+tmClk(S.evt.c)+" \u00b7 own ticket",c3,y+208,25.5,TM_C.soft,500,"middle",0,300));return o;}
         sh=X.wins("show");for(i=0;i<sh.length;i++)if(sh[i].e.park===P&&sh[i].w.from<=ds&&sh[i].w.to>=ds){tl=(sh[i].w.times||[]).map(function(x){return x.replace(":00","");});
-          o.push(tmHv(sh[i].name.split(" ")[0],c3,y+166,40,TM_C.ink,"middle",300),tmT(tl.map(function(x,k){return k<tl.length-1&&/ PM$/.test(tl[tl.length-1])?x.replace(/ PM$/,""):x;}).join(" \u00b7 "),c3,y+208,25.5,TM_C.soft,500,"middle",0,300));return o;}
+          o.push(tmHv(sh[i].name.split(" ")[0],c3,y+166,40,TM_C.ink,"middle",300),tmT(tl.map(function(x,k){return k<tl.length-1&&/ PM$/.test(tl[tl.length-1])?x.replace(/ PM$/,""):x;}).join(" \u00b7 "),c3,y+208,25.5,TM_C.soft,500,"middle",0,300));
+          if(tmNarr(sh[i],ds))o.push(tmT("Narrator: "+tmNarr(sh[i],ds),c3,y+250,25.5,TM_C.soft,500,"middle",0,300));return o;}
         if(S.eeh){o.push(tmHv("Extended Evening",c3,y+166,38,TM_C.ink,"middle",300),tmT(tmSpan(S.eeh.o,S.eeh.c),c3,y+208,25.5,TM_C.soft,500));return o;}
         o.push(tmHv("Open to "+tmClk(S.c),c3,y+166,38,TM_C.ink,"middle",300),tmT(tmNextNight(X,P),c3,y+208,23,TM_C.soft,500,"middle",0,300));
         return o;}
@@ -17436,10 +17441,27 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
           o.push(tmT(TM_DOW[tmDowN(tmDs(X,r.d))].toUpperCase(),138,y+188*Zh,23*Zh,TM_C.mu,700,"middle",2.2),tmT(String(r.e.y),240,y+60*Zh,26*Zh,TM_C.acc,700,"start",2.4),tmHv(r.name,240,y+(114+(f0-30)*.3)*Zh,fs,TM_C.ink,"start",TM_W-84-240),tmT(r.what,240,y+162*Zh,28*Zh,TM_C.soft,500,"start",0,TM_W-84-240),
             tmR(TM_W-84-w,y+26*Zh,w,44,22,hot?TM_C.acc:"#EAF3FB"),tmT(age,TM_W-84-w/2,y+26*Zh+30,21,hot?"#FFFFFF":BL,700,"middle",1.2,w-24));});
         return o.concat(tmFoot("From On This Day in RideCue · history, not a schedule","Unofficial · not affiliated with Disney"));}
+      function tmNarrCard(X,P,nm){ /* WHO'S NARRATING: a show whose window lists its narrators, the month's runs in order, the coming week set apart; no list, no card */
+        var m1=X.ym+"-01",mz=tmDs(X,X.n),sh=X.wins("show").filter(function(s){return s.e.park===P&&s.w.from<=mz&&s.w.to>=m1&&s.w.narrators&&s.w.narrators.length;})[0],R=[],d,nmv,o,y,i,wkz=tmAdd(X.today,6),A=[],B=[],ph,tm;
+        if(!sh)return null;
+        for(d=1;d<=X.n;d++){nmv=tmNarr(sh,tmDs(X,d));if(!nmv)continue;if(R.length&&R[R.length-1].n===nmv&&R[R.length-1].z===d-1)R[R.length-1].z=d;else R.push({a:d,z:d,n:nmv});}
+        if(!R.length)return null;
+        R.forEach(function(r){(tmDs(X,r.z)>=X.today&&tmDs(X,r.a)<=wkz?A:B).push(r);});
+        tm=tmTimes(sh.w.times);
+        o=tmHead(X.mon+" \u00b7 who\u2019s narrating",nm,sh.name+(tm?" \u00b7 "+tm:"")+(sh.w.to>=mz?"":" \u00b7 to "+tmMD(sh.w.to)),TM_BAND[P].nights,330);
+        for(i=0;i<TM_FLK.length;i++)o=o.concat(tmFlake(TM_FLK[i][0],TM_FLK[i][1],TM_FLK[i][2],TM_FLK[i][3],null,TM_FLK[i][4]));
+        ph=Math.min(96,(984-(A.length&&B.length?2:1)*46)/R.length);y=318;
+        function rows(list,lab,hot){if(!list.length)return;o=o.concat(tmSec(y+26,lab));y+=46;
+          list.forEach(function(r){var one=r.a===r.z,dw=TM_DOW[tmDowN(tmDs(X,r.a))].toUpperCase()+(one?"":" \u2013 "+TM_DOW[tmDowN(tmDs(X,r.z))].toUpperCase()),past=tmDs(X,r.z)<X.today,mid=y+(ph-8)/2,a,b,c;
+            o.push(tmR(60,y,TM_W-120,ph-8,20,"#FFFFFF",hot?TM_C.acc:TM_C.hair,hot?3:2));
+            a=tmHv(X.mab+" "+r.a+(one?"":"\u2013"+r.z),92,mid+11,Math.min(32,ph*.42),TM_C.ink,"start",200);b=tmT(dw,300,mid+8,Math.max(21,Math.min(23,ph*.3)),TM_C.mu,700,"start",1.8);c=tmHv(r.n,470,mid+12,Math.min(36,ph*.48),TM_C.ink,"start",TM_W-92-470);
+            if(past){a.op=.45;b.op=.45;c.op=.45;}o.push(a,b,c);y+=ph;});}
+        rows(A,X.pre?"THE FIRST WEEK":"THE WEEK AHEAD",true);rows(B,A.length?"THE REST OF "+X.mon.toUpperCase():X.mon.toUpperCase(),false);
+        return o.concat(tmFoot("Narrators as Disney lists them \u00b7 they can change at any time","Check the Disney app before you go"));}
       function tmDeckOf(key,nm,slug,X,cards){return {key:key,nm:nm,mon:X.mon+" "+X.y,title:"RideCue \u2014 "+nm+", "+X.mon,stem:"ridecue-"+X.mon.toLowerCase()+"-"+slug+"-",cards:cards};} /* a deck's name, its share title and its file stem are made in one place */
       function tmDeckPark(P,X,pk){ /* a park's deck, in the order its cards are shared (the layouts join as they are built) */
         var nm=null,j,cards,own=(pk&&pk.own)||[],cr=(pk&&pk.credit&&own.indexOf(TM_BG[P])<0)?pk.credit:"";for(j=0;j<4;j++)if(TM_PK[j][0]===P)nm=TM_PK[j][1];if(!nm)return null;
-        cards=[{id:"cover",nm:nm,L:null},{id:"week",nm:X.pre?"The first week":"The week ahead",L:tmWeek(X,P,nm)},{id:"month",nm:"The month",L:tmMonth(X,P,nm)},{id:"lines",nm:"The lines",L:tmLines(X,P,nm)},{id:"when",nm:"When to ride",L:tmWhen(X,P,nm)},{id:"nights",nm:"The nights to know",L:tmNightsPark(X,P,nm)},{id:"history",nm:"This month in history",L:tmHist(X,P,nm)}].filter(function(c){return c.id==="cover"||c.L;});
+        cards=[{id:"cover",nm:nm,L:null},{id:"week",nm:X.pre?"The first week":"The week ahead",L:tmWeek(X,P,nm)},{id:"month",nm:"The month",L:tmMonth(X,P,nm)},{id:"lines",nm:"The lines",L:tmLines(X,P,nm)},{id:"when",nm:"When to ride",L:tmWhen(X,P,nm)},{id:"nights",nm:"The nights to know",L:tmNightsPark(X,P,nm)},{id:"narrators",nm:"Who\u2019s narrating",L:tmNarrCard(X,P,nm)},{id:"history",nm:"This month in history",L:tmHist(X,P,nm)}].filter(function(c){return c.id==="cover"||c.L;});
         cards[0].L=tmCoverPark(X,P,nm,cards.length,cr);
         return tmDeckOf(P,nm,nm.toLowerCase().replace(/ /g,"-"),X,cards);}
       function tmDeck(key,X,credit){ /* a deck = its cards in the order they are shared */
