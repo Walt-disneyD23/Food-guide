@@ -3440,7 +3440,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qn</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qo</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -16913,6 +16913,10 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       /* 0728qn THE DOORS (stage 4; owner-ruled Sun Nov 29, 2026 on sheet 566: 11:21 AM "I agree, PC, it should be under"; 11:28 AM the Wrap, W-B, "im good with that as well"): This Month has its two doors -
          on Plan a chapter under the calendar card, on Wrap > Highlights a chapter above Yesterday with its own jump button - each five covers, a deck's first card painted small; a cover opens the page on its park.
          The hidden address #month has left. */
+      /* 0728qo THE MONTH PEOPLE ARE PLANNING (owner's glass of 0728qn, Sun Nov 29, 2026: 1:59 PM "I think the photos should show up though, as someone planning usually does so before the month actually starts";
+         2:02 PM "definitely need the pictures there"; 2:07 PM on sheet 572 "Good with all your leans there"): THE SET FOLLOWS THE PHOTO FILE'S MONTH - when the file beside the app is next month's, the set is next
+         month's, from the day it is uploaded. A month that has not started shows its FIRST DAY where a started month shows today (T-A: "THE FIRST DAY · TUE DEC 1"), its first week where the week ahead sits,
+         and its doors say "Next month" until the 1st. Not chosen: a fixed switch date; a switch between two months on the page; T-B "STARTS TUE DEC 1". */
       var TM_W=1080,TM_H=1440;
       var TM_C={ink:"#15304A",soft:"rgba(21,48,74,.84)",mu:"rgba(21,48,74,.62)",acc:"#1B66A8",hair:"rgba(21,48,74,.16)",wire:"rgba(21,48,74,.45)",pan:"#FFFFFF",mod:"#9A6A08"};
       var TM_LC=["#2E9E6B","#D99A1E","#E0702A","#C4302B"],TM_LW=["Light","Moderate","Busy","Packed"];
@@ -16974,10 +16978,15 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       function tmBlock(y,h,kick,name,line){var o=[tmR(60,y,TM_W-120,h,26,"#fff",TM_C.hair,2),tmT(String(kick).toUpperCase(),92,y+44,21,TM_C.acc,700,"start",2.2,800),tmHv(name,92,y+88,36,TM_C.ink,"start",800)];if(line)o.push(tmT(line,92,y+124,23.5,TM_C.soft,500,"start",0,896));return o;}
       function tmLvCol(b){return b!==1?TM_LC[b]:TM_C.mod;}
       /* --- what the cards read --- */
-      function tmData(today){ /* gathered once: the month's typical day at each park, and a door to the published hours */
+      function tmNext(ym){var y=+ym.slice(0,4),m=+ym.slice(5,7);return m===12?(y+1)+"-01":y+"-"+("0"+(m+1)).slice(-2);}
+      function tmSeen(v){ /* the photo file's month as this phone last saw it, so the doors open on the right month before the file is read again */
+        try{if(typeof store==="undefined"||!store)return null;if(v===undefined)return store.get("tmPkMo",null);store.set("tmPkMo",v);}catch(e){}return null;}
+      function tmDay(){ /* {today the set's day, now the real day}: the real day in a month that has started; the 1st of next month while the photo file beside the app is next month's */
+        var now=tpToday(),cur=now.slice(0,7),nx=tmNext(cur),pm=tmPk?tmPk.month:tmSeen();return pm===nx?{today:nx+"-01",now:now}:{today:now,now:now};}
+      function tmData(today,now){ /* gathered once: the month's typical day at each park, and a door to the published hours */
         var G=window.__ccM?window.__ccM():null;if(!G)return null; /* the crowd model's one door */
-        var ym=today.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7)-1,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),X={today:today,ym:ym,y:y,m:m,n:n,mon:TM_MON[m],mab:TM_MAB[m],G:G,parks:{}},i,d;
-        X.day=function(P,ds){var v=G.M.est(P,ds,today);return {ds:ds,v:v,b:v==null?null:G.M.band(P,v),ev:G.M.evt(P,ds)};};
+        var ym=today.slice(0,7),y=+ym.slice(0,4),m=+ym.slice(5,7)-1,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),X={today:today,now:now||today,pre:!!now&&now<today,ym:ym,y:y,m:m,n:n,mon:TM_MON[m],mab:TM_MAB[m],G:G,parks:{}},i,d;
+        X.day=function(P,ds){var v=G.M.est(P,ds,X.now);return {ds:ds,v:v,b:v==null?null:G.M.band(P,v),ev:G.M.evt(P,ds)};};
         X.h=function(P,ds){ /* the published day: open, close, Early Entry's start, the Extended Evening window, the ticketed night's window (minutes of the park's day) */
           var nm=null,j,h,o;for(j=0;j<4;j++)if(TM_PK[j][0]===P)nm=TM_PK[j][1];h=tdHours(ds,nm);if(!h||h.o==null)return null;
           o={o:h.o,c:h.c,ee:null,eeh:null,evt:null,p:!!tdPartyOfHours(h,ds)};
@@ -16992,9 +17001,9 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         return X;}
       function tmNote(X,P){ /* the cover's last line for a park: whose night it is, then the park's own show, then the day's extra hours */
         var h=X.h(P,X.today),sh,i,nm;if(!h)return "";
-        if(h.p){nm=X.ticket(P,X.today);return nm&&!tmIsParty(nm)?tmShortNm(nm)+" tonight":"Party night";}
-        sh=X.wins("show");for(i=0;i<sh.length;i++)if(sh[i].e.park===P&&sh[i].w.from<=X.today&&sh[i].w.to>=X.today)return sh[i].name.split(" ")[0]+" tonight";
-        if(h.eeh)return "Extended Evening tonight";
+        if(h.p){nm=X.ticket(P,X.today);return nm&&!tmIsParty(nm)?tmShortNm(nm)+(X.pre?" that night":" tonight"):"Party night";}
+        sh=X.wins("show");for(i=0;i<sh.length;i++)if(sh[i].e.park===P&&sh[i].w.from<=X.today&&sh[i].w.to>=X.today)return sh[i].name.split(" ")[0]+(X.pre?" that night":" tonight");
+        if(h.eeh)return "Extended Evening"+(X.pre?" that night":" tonight");
         if(h.ee!==null)return "Early Entry "+tmClk(h.ee);
         return "";}
       function tmWeeks(X){var out=[],a=1,d;for(d=1;d<=X.n;d++){if(d===X.n||tmDowN(X.ym+"-"+("0"+d).slice(-2))===0){out.push([a,d]);a=d+1;}}return out;} /* the month's Monday-to-Sunday weeks */
@@ -17003,7 +17012,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         var o=tmFrame().concat(tmString()),q,y0=384,gap=16,x0=(TM_W-4*228-3*gap)/2,y=852,hh=286,cw=(TM_W-120)/4,ds=X.today,dn=+ds.slice(8,10);
         o.push(tmCaps(X.mon+" at Walt Disney World",158),tmHv("All four parks",TM_W/2,274,104,TM_C.ink,"middle",960),tmT("This month, in "+tmNumW(names.length,1)+" cards",TM_W/2,338,27,TM_C.ink,500));
         for(q=0;q<4;q++){var si=tmImg("strip-"+TM_PK[q][0],x0+q*(228+gap),y0,228,440,22,0);si.fb=[tmR(si.x,y0,228,440,22,"rgba(255,255,255,.55)",TM_C.hair,2)].concat(tmFlake(si.x+114,y0+220,56,.6));o.push(si);} /* no photo on hand: a frosted seat and a snowflake, our own drawing */
-        o.push(tmR(60,y,TM_W-120,hh,28,"#fff",TM_C.hair,2),tmT("TODAY · "+(TM_DOW[tmDowN(ds)]+" "+X.mab+" "+dn).toUpperCase()+" · THE FOUR PARKS",TM_W/2,y+42,23,TM_C.acc,700,"middle",2.6));
+        o.push(tmR(60,y,TM_W-120,hh,28,"#fff",TM_C.hair,2),tmT((X.pre?"THE FIRST DAY":"TODAY")+" · "+(TM_DOW[tmDowN(ds)]+" "+X.mab+" "+dn).toUpperCase()+" · THE FOUR PARKS",TM_W/2,y+42,23,TM_C.acc,700,"middle",2.6));
         for(q=0;q<4;q++){var P=TM_PK[q][0],cx=60+cw*(q+.5),x1=X.parks[P][dn-1],S=X.h(P,ds),r=42,cy=y+140;
           if(q)o.push(tmLn(60+cw*q,y+64,60+cw*q,y+hh-24,TM_C.hair,2));
           o.push(tmHv(TM_PK[q][1],cx,y+82,21.5,TM_C.ink,"middle",cw-16));
@@ -17013,7 +17022,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         return o.concat(tmChips(names,1172),tmFoot(X.mon+" "+X.y+" · updated every night"+(credit?" · "+credit:""),"Unofficial · not affiliated with Disney"));}
       function tmWhere(X){ /* G-C: the number in the bulb AND the level word under it; the ring of lights on the lightest level each day */
         var d0=X.today,d6=tmAdd(d0,6),X0=250,CWD=(TM_W-60-X0)/4,top=392,y0=436,RY=113,ph=RY-10,i,j,yk;
-        var o=tmHead(X.mon+" · the week ahead","Where to go","The typical day at each park, "+tmMD(d0)+" to "+(d6.slice(0,7)===d0.slice(0,7)?+d6.slice(8,10):tmMD(d6)),"band-all").concat(tmPill(TM_PILL));
+        var o=tmHead(X.mon+(X.pre?" · the first week":" · the week ahead"),"Where to go","The typical day at each park, "+tmMD(d0)+" to "+(d6.slice(0,7)===d0.slice(0,7)?+d6.slice(8,10):tmMD(d6)),"band-all").concat(tmPill(TM_PILL));
         for(j=0;j<4;j++){var cx0=X0+CWD*(j+.5),parts=TM_PK[j][1].split(" ");if(parts.length===2)o.push(tmT(parts[0],cx0,top,23,TM_C.ink,700),tmT(parts[1],cx0,top+27,23,TM_C.ink,700));else o.push(tmT(TM_PK[j][1],cx0,top+13.5,23,TM_C.ink,700));}
         for(i=0;i<7;i++){var ds=tmAdd(d0,i),y=y0+i*RY,row=[],lo=9;
           for(j=0;j<4;j++){row[j]=X.day(TM_PK[j][0],ds);if(row[j].b!=null&&row[j].b<lo)lo=row[j].b;}
@@ -17098,10 +17107,10 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         return e?"Extended Evening: "+TM_DOW[tmDowN(e)]+" "+tmMD(e):"";}
       function tmTodayPanel(X,P,y,op){ /* the park cover's panel: the typical day, the published hours, tonight */
         var ds=X.today,x0=X.parks[P][+ds.slice(8,10)-1],S=X.h(P,ds),c1=60+(TM_W-120)/6,c2=TM_W/2,c3=TM_W-c1,cy=y+142,r=50,sun=tmSunSay(ds),sh,i,nm,tl;
-        var o=[tmR(60,y,TM_W-120,262,28,"rgba(255,255,255,"+op+")",TM_C.hair,2),tmT("TODAY \u00b7 "+(TM_DOW[tmDowN(ds)]+" "+X.mab+" "+(+ds.slice(8,10))).toUpperCase(),TM_W/2,y+44,23,TM_C.acc,700,"middle",2.6)];
+        var o=[tmR(60,y,TM_W-120,262,28,"rgba(255,255,255,"+op+")",TM_C.hair,2),tmT((X.pre?"THE FIRST DAY":"TODAY")+" \u00b7 "+(TM_DOW[tmDowN(ds)]+" "+X.mab+" "+(+ds.slice(8,10))).toUpperCase(),TM_W/2,y+44,23,TM_C.acc,700,"middle",2.6)];
         [60+(TM_W-120)/3,60+2*(TM_W-120)/3].forEach(function(xx){o.push(tmLn(xx,y+72,xx,y+236,TM_C.hair,2));});
         if(x0.b!=null){o.push(tmCi(c1,cy-r-19,7,null,"#8A8F99",3.5));o=o.concat(tmOrn(c1,cy,r,x0.b,String(Math.round(x0.v)),"min",40));o.push(tmT(TM_LW[x0.b]+" \u00b7 typical",c1,y+230,22,tmLvCol(x0.b),700));}
-        o.push(tmT("PARK HOURS",c2,y+100,19,TM_C.mu,700,"middle",2),tmT("TONIGHT",c3,y+100,19,TM_C.mu,700,"middle",2));
+        o.push(tmT("PARK HOURS",c2,y+100,19,TM_C.mu,700,"middle",2),tmT(X.pre?"THAT NIGHT":"TONIGHT",c3,y+100,19,TM_C.mu,700,"middle",2));
         if(!S)return o;
         o.push(tmHv(tmClk(S.o)+" \u2013 "+tmClk(S.c),c2,y+154,42,TM_C.ink,"middle",300));if(S.ee!==null)o.push(tmT("Early Entry "+tmClk(S.ee),c2,y+194,23,TM_C.soft,500));
         if(sun){o=o.concat(tmSunMark(c2-124,y+222,.72));o.push(tmT(sun,c2-102,y+230,23,TM_C.soft,500,"start"));}
@@ -17122,7 +17131,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         sub=[0,1,2,3].filter(function(b){return c[b];}).map(function(b){return tmNumW(c[b])+" "+TM_LW[b];}).join(" \u00b7 ");
         function one(a){return a.length&&a.every(function(v){return v===a[0];});}
         if(tk&&tmIsParty(X.ticket(P,tk.ds))&&one(pt)&&one(ot)&&pt[0]!==ot[0])sub=TM_LW[pt[0]]+" on its "+tmNumW(pt.length,1)+" party day"+(pt.length>1?"s":"")+", "+TM_LW[ot[0]]+" on the other "+tmNumW(ot.length,1);
-        o=tmHead(X.mon+" \u00b7 the week ahead",nm,sub,TM_BAND[P].week).concat(tmPill(TM_PILL));
+        o=tmHead(X.mon+(X.pre?" \u00b7 the first week":" \u00b7 the week ahead"),nm,sub,TM_BAND[P].week).concat(tmPill(TM_PILL));
         [[0,4,520],[4,7,942]].forEach(function(g){var a=g[0],n=g[1]-g[0],cy=g[2],span=228,x0=TM_W/2-span*(n-1)/2,q,d="M "+(x0-150)+" "+(cy-142);
           for(q=0;q<n;q++)d+=" q "+((span*(n-1)+300)/(2*n))+" 20 "+((span*(n-1)+300)/n)+" 0";o.push(tmP(d,null,TM_C.wire,3.5));
           for(q=0;q<n;q++){var D=days[a+q],cx=x0+q*span,x=D.x,h=D.h,r,tg=null,hs,nm2;if(x.b==null)continue;r=[78,84,92,98][x.b];
@@ -17395,7 +17404,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
           r.age=e.k==="born"?N+" years":(r.verb==="opened"&&r.cur>0)?(r.partner?"both ":"")+(ahead?(r.partner?"turn ":"turns "):"turned ")+N:(N===1?"1 year ago":N+" years ago");});
         return {rows:rows,hot:S};}
       function tmHistSay(X,P,nm,H){ /* the headline: an opening that shares the founder's birthday says so; else the leading moment, and when its day falls */
-        var hot=H.hot,lead=hot||H.rows.slice().sort(function(a,b){return b.sc-a.sc;})[0],co=null,t0=+X.today.slice(8,10),df=lead.d-t0,M,sn,
+        var hot=H.hot,lead=hot||H.rows.slice().sort(function(a,b){return b.sc-a.sc;})[0],co=null,df=Math.round((tmUTC(tmDs(X,lead.d))-tmUTC(X.now))/864e5),M,sn,
           when=df===0?" today":(df>0&&df<7)?" this "+TM_DOWS[tmDowN(tmDs(X,lead.d))].slice(0,-1):" on "+X.mab+" "+lead.d;
         if(hot&&hot.e.k==="born")H.rows.forEach(function(r){if(r!==hot&&r.d===hot.d&&r.verb==="opened"&&!co)co=r;});
         if(co){sn=co.name;M=tmLinesModel(X,P,nm);if(M)M.rows.forEach(function(x){if(normName(x.fn)===normName(co.sub))sn=tmRideNm(pwHiNm(x.id,x.fn));});return sn+" opened on "+hot.name+"’s birthday";}
@@ -17417,7 +17426,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       function tmDeckOf(key,nm,slug,X,cards){return {key:key,nm:nm,mon:X.mon+" "+X.y,title:"RideCue \u2014 "+nm+", "+X.mon,stem:"ridecue-"+X.mon.toLowerCase()+"-"+slug+"-",cards:cards};} /* a deck's name, its share title and its file stem are made in one place */
       function tmDeckPark(P,X,pk){ /* a park's deck, in the order its cards are shared (the layouts join as they are built) */
         var nm=null,j,cards,own=(pk&&pk.own)||[],cr=(pk&&pk.credit&&own.indexOf(TM_BG[P])<0)?pk.credit:"";for(j=0;j<4;j++)if(TM_PK[j][0]===P)nm=TM_PK[j][1];if(!nm)return null;
-        cards=[{id:"cover",nm:nm,L:null},{id:"week",nm:"The week ahead",L:tmWeek(X,P,nm)},{id:"month",nm:"The month",L:tmMonth(X,P,nm)},{id:"lines",nm:"The lines",L:tmLines(X,P,nm)},{id:"when",nm:"When to ride",L:tmWhen(X,P,nm)},{id:"nights",nm:"The nights to know",L:tmNightsPark(X,P,nm)},{id:"history",nm:"This month in history",L:tmHist(X,P,nm)}].filter(function(c){return c.id==="cover"||c.L;});
+        cards=[{id:"cover",nm:nm,L:null},{id:"week",nm:X.pre?"The first week":"The week ahead",L:tmWeek(X,P,nm)},{id:"month",nm:"The month",L:tmMonth(X,P,nm)},{id:"lines",nm:"The lines",L:tmLines(X,P,nm)},{id:"when",nm:"When to ride",L:tmWhen(X,P,nm)},{id:"nights",nm:"The nights to know",L:tmNightsPark(X,P,nm)},{id:"history",nm:"This month in history",L:tmHist(X,P,nm)}].filter(function(c){return c.id==="cover"||c.L;});
         cards[0].L=tmCoverPark(X,P,nm,cards.length,cr);
         return tmDeckOf(P,nm,nm.toLowerCase().replace(/ /g,"-"),X,cards);}
       function tmDeck(key,X,credit){ /* a deck = its cards in the order they are shared */
@@ -17463,9 +17472,9 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       var tmPk=null,tmPkBusy=false,tmPkQ=[],tmPkAt=0;
       function tmPack(cb){
         if(tmPk)return;if(cb)tmPkQ.push(cb);if(tmPkBusy||(tmPkAt&&Date.now()-tmPkAt<10*60*1000))return;tmPkBusy=true;tmPkAt=Date.now();
-        function done(p){var q=tmPkQ;tmPkBusy=false;tmPkQ=[];if(!p)return;tmPk=p;q.forEach(function(f){try{f();}catch(e){}});}
+        function done(p){var q=tmPkQ;tmPkBusy=false;tmPkQ=[];if(!p)return;tmPk=p;tmSeen(p.month);q.forEach(function(f){try{f();}catch(e){}});}
         fetch("wdw-month.json",{cache:"no-cache"}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-          if(!j||!j.img||j.month!==tpToday().slice(0,7)){done(null);return;}
+          if(!j||!j.img||(j.month!==tpToday().slice(0,7)&&j.month!==tmNext(tpToday().slice(0,7)))){done(null);return;} /* this month's file, or next month's */
           var ids=Object.keys(j.img),left=ids.length,ph={},p={month:j.month,credit:j.credit||"",own:j.own||[],ph:ph};if(!left){done(null);return;}
           ids.forEach(function(id){var im=new Image();im.onload=function(){ph[id]=im;if(!--left)done(p);};im.onerror=function(){if(!--left)done(p);};im.src=j.img[id];});
         })["catch"](function(){done(null);});}
@@ -17491,12 +17500,12 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(!tmSt.nav){tmSt.nav=true;document.addEventListener("click",function(e){if(tmSt.open&&e.target&&e.target.closest&&e.target.closest("#appNav"))tmClose();},true);} /* a tab is a way out: the room comes back before the tab\u2019s own hand runs */
         el.hidden=false;tmRender();tmWarm();rpTop();}
       function tmClose(){var el=$id("pgMonth"),i;if(!tmSt.open)return;tmSt.open=false;if(el){el.hidden=true;el.innerHTML="";}for(i=0;i<(tmSt.hid||[]).length;i++)tmSt.hid[i].hidden=false;tmSt.hid=null;}
-      function tmWarm0(again){pwAlmPrefetch(again);pwSlPrefetch(again);tpFetchMonth(tpToday().slice(0,7),again);tmPack(again);} /* what a cover needs: the crowd model, the month's hours, the photos */
+      function tmWarm0(again){var mo=function(){tpFetchMonth(tmDay().today.slice(0,7),again);};pwAlmPrefetch(again);pwSlPrefetch(again);mo();tmPack(function(){mo();again();});} /* the set's month is asked for again once the photo file has said which month that is */ /* what a cover needs: the crowd model, the month's hours, the photos */
       function tmWarm(){var again=function(){if(tmSt.open)tmRender();};tmWarm0(again);tmDigWarm(again);pfEnsureBase();otdLoad(again);}
       function tmRender(){
         var el=$id("pgMonth");if(!el||el.hidden)return;
-        var today=tpToday(),wait=tmSt.key!=="ALL"&&tmWaiting(),X=wait?null:tmData(today),pk=tmPk||{},D=X?tmDeck(tmSt.key,X,{credit:pk.credit||"",own:pk.own||[]}):null,n,h;
-        h='<div class="tm-top"><button class="tm-back" type="button">\u2039 Back</button><div><div class="tm-ttl">This Month</div><div class="tm-sub">'+TM_MON[+today.slice(5,7)-1]+' at Walt Disney World</div></div></div>'+
+        var T=tmDay(),today=T.today,wait=tmSt.key!=="ALL"&&tmWaiting(),X=wait?null:tmData(T.today,T.now),pk=tmPk||{},D=X?tmDeck(tmSt.key,X,{credit:pk.credit||"",own:pk.own||[]}):null,n,h;
+        h='<div class="tm-top"><button class="tm-back" type="button">\u2039 Back</button><div><div class="tm-ttl">'+(T.now<T.today?"Next Month":"This Month")+'</div><div class="tm-sub">'+TM_MON[+today.slice(5,7)-1]+' at Walt Disney World</div></div></div>'+
           '<div class="tm-chips">'+tmDecks().map(function(d){return '<button type="button" data-tmk="'+d[0]+'"'+(d[0]===tmSt.key?' class="on"':'')+'>'+d[1]+'</button>';}).join("")+'</div>';
         if(!D){el.innerHTML=h+'<div class="tm-wait">Reading this month\u2026</div>';tmWire(el,null);if(wait&&!tmSt.tick)tmSt.tick=setTimeout(function(){tmSt.tick=0;if(tmSt.open)tmRender();},400);return;}
         n=D.cards.length;if(tmSt.i>=n)tmSt.i=0;
@@ -17526,15 +17535,17 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       var tmCv={};
       function tmDoorHTML(room){
         if(typeof tpToday!=="function")return ""; /* the doors speak only where the app's own clock is in the room */
-        var mon=TM_MON[+tpToday().slice(5,7)-1],D=tmDecks(),row;
-        if(room==="jump")return '<button type="button" class="tm-jb" data-j="-1" data-tmj="1">This month</button>'; /* the fifth jump word: it never takes the light (the chapter on the page keeps it) */
+        var T=tmDay(),pre=T.now<T.today,mon=TM_MON[+T.today.slice(5,7)-1],D=tmDecks(),row;
+        if(room==="jump")return '<button type="button" class="tm-jb" data-j="-1" data-tmj="1">'+(pre?"Next month":"This month")+'</button>'; /* the fifth jump word: it never takes the light (the chapter on the page keeps it) */
         row='<div class="tm-cvs">'+D.map(function(d){return '<button type="button" class="tm-cv" data-tmdoor="'+d[0]+'" aria-label="'+esc(mon+": open the "+d[1]+" deck")+'"><canvas width="216" height="288"></canvas><span>'+esc(d[1])+'</span></button>';}).join("")+'</div>';
-        if(room==="wrap")return pwHiCh("M","This Month",mon+" \u00b7 "+tmNumW(D.length,1)+" decks",0,["deck","decks"])+'<div class="tm-drow">'+row+'</div>';
-        return '<div class="pl-ch tm-pch">This month</div><div class="pl-cal tm-pcard"><div class="k">'+esc(mon)+' at Walt Disney World</div><div class="h">'+tmNumW(D.length)+' decks, one for every park.</div>'+row+'<div class="tm-l">This month at each park: the days, the lines and the nights. Tap a cover to open its deck. Each one is a card you can share.</div></div>';}
+        if(room==="wrap")return pwHiCh("M",pre?"Next Month":"This Month",mon+" \u00b7 "+tmNumW(D.length,1)+" decks",0,["deck","decks"])+'<div class="tm-drow">'+row+'</div>';
+        return '<div class="pl-ch tm-pch">'+(pre?"Next month":"This month")+'</div><div class="pl-cal tm-pcard"><div class="k">'+esc(mon)+' at Walt Disney World</div><div class="h">'+tmNumW(D.length)+' decks, one for every park.</div>'+row+'<div class="tm-l"><span class="tm-lm">'+(pre?"Next month":"This month")+'</span> at each park: the days, the lines and the nights. Tap a cover to open its deck. Each one is a card you can share.</div></div>';}
       function tmDoorPaint(root){
-        var today=tpToday(),pk=tmPk||{},X=null,sig=null;
-        Array.prototype.forEach.call((root||document).querySelectorAll(".tm-cv"),function(b){var key=b.getAttribute("data-tmdoor"),cv=b.querySelector("canvas"),c,D,o,x;if(!cv)return;
-          if(!X){X=tmData(today);if(!X)return;sig=[today,tmPk?1:0,X.C?1:0,pfBase?1:0,(typeof otdData!=="undefined"&&otdData)?1:0,tpSched[X.ym]?1:0].join("|");}
+        var T=tmDay(),today=T.today,pk=tmPk||{},X=null,sig=null,pre=T.now<T.today,mon=TM_MON[+today.slice(5,7)-1],doc=root||document,say=function(q,t){Array.prototype.forEach.call(doc.querySelectorAll(q),function(e){if(e.textContent!==t)e.textContent=t;});};
+        say(".tm-pch",pre?"Next month":"This month");say(".tm-lm",pre?"Next month":"This month");say(".tm-pcard .k",mon+" at Walt Disney World");say(".tm-jb",pre?"Next month":"This month");say("#hiChM .lv-ttl",pre?"Next Month":"This Month");say("#hiChM .w",mon+" \u00b7 "+tmNumW(tmDecks().length,1)+" decks"); /* the doors' words follow the set's month when the photo file lands after the page was painted */
+        Array.prototype.forEach.call(doc.querySelectorAll(".tm-cv"),function(b){var key=b.getAttribute("data-tmdoor"),cv=b.querySelector("canvas"),c,D,o,x;if(!cv)return;
+          if(b.setAttribute)tmDecks().forEach(function(d){if(d[0]===key)b.setAttribute("aria-label",mon+": open the "+d[1]+" deck");});
+          if(!X){X=tmData(T.today,T.now);if(!X)return;sig=[today,T.now,tmPk?1:0,X.C?1:0,pfBase?1:0,(typeof otdData!=="undefined"&&otdData)?1:0,tpSched[X.ym]?1:0].join("|");}
           c=tmCv[key];
           if(!c||c.sig!==sig){D=tmDeck(key,X,{credit:pk.credit||"",own:pk.own||[]});if(!D)return;o=document.createElement("canvas");o.width=216;o.height=288;x=o.getContext("2d");x.scale(.2,.2);tmPaint(x,D.cards[0].L,pk.ph||null);c=tmCv[key]={sig:sig,cv:o};}
           cv.getContext("2d").drawImage(c.cv,0,0);});}
