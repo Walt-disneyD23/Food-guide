@@ -3440,7 +3440,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qr</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qs</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -16928,6 +16928,10 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       /* 0728qr THE NARRATOR IS ON THE CARDS (owner, Sun Nov 29, 2026, 3:24 PM, from his glass of 0728qq: "thoughts on listing the speaker for [the park's nightly show]? For the day? Week ahead?"; sheet 580, 3:28 PM: "Looks great!" - and his ruling N-B of Nov 27,
          a card of the narrators' own in EPCOT's deck, which the set was built without). D: the cover's panel names that night's narrator under the show's times. N: "Who's narrating", a card after The nights to know - the month's runs in order,
          the coming week set apart on top. The names are the events table's (the calendar's own reader, pcNarrOn); a show with no list has no line and no card; the engine still names no event. Not chosen: a name under each day of the week card (it is full). */
+      /* 0728qs THE HOLIDAY DRESSES THE DATE (owner, Mon Nov 30, 2026, 8:30 AM, on the four month cards of sheet 581: "holidays are not marked on these. Thoughts on how we can mark them, and if we should?"; 8:34 AM on sheet 582:
+         "I don't care for the diamond here. What if we just dress the actual number? Like have a circle around the number and fill it?"; 8:39 AM on sheets 583-584: "let's stick with NA"). N-A: on the month card a holiday's date is a white number
+         in a filled circle of the card's blue, and the key shows the same dressed number beside "a holiday". The days are the app's own holiday list (HOLIDAYS, the Plan room's); a name that runs over neighbouring days is a stretch, not a day,
+         and is not dressed. Not chosen: a diamond by the date (H-A, H-B); navy (N-B); a ring (N-C); gold (N-D: it reads as a Moderate ornament); blue with a gold ring (N-E). */
       var TM_W=1080,TM_H=1440;
       var TM_C={ink:"#15304A",soft:"rgba(21,48,74,.84)",mu:"rgba(21,48,74,.62)",acc:"#1B66A8",hair:"rgba(21,48,74,.16)",wire:"rgba(21,48,74,.45)",pan:"#FFFFFF",mod:"#9A6A08"};
       var TM_LC=["#2E9E6B","#D99A1E","#E0702A","#C4302B"],TM_LW=["Light","Moderate","Busy","Packed"];
@@ -17007,6 +17011,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         for(i=0;i<4;i++){var P=TM_PK[i][0],arr=[];for(d=1;d<=n;d++)arr.push(X.day(P,ym+"-"+("0"+d).slice(-2)));X.parks[P]=arr;}
         X.wins=function(type){ /* the month's verified windows of one kind, asked of the calendar's room (pcWins); each with its event and the window itself */
           return pcWins(type,y,m).map(function(w){var a=w.f<ym+"-01"?ym+"-01":w.f;return {id:w.id,name:String(w.name).replace(/'/g,"\u2019"),f:w.f,t:w.t,e:pcEv(w.id),w:pcWinOf(w.id,a)};}).filter(function(w){return w.e&&w.w;});};
+        X.hol=function(ds){var H=(typeof HOLIDAYS==="object"&&HOLIDAYS)||{},h=H[ds];return (h&&H[tmAdd(ds,-1)]!==h&&H[tmAdd(ds,1)]!==h)?h:null;}; /* a holiday by the app's own list: the day's name, when the days beside it do not share it */
         X.ticket=function(P,ds){var nm=window.__pcTicket?window.__pcTicket(P,ds):null;return nm?String(nm).replace(/'/g,"\u2019"):null;}; /* a ticketed night's full name, through the room's door */
         X.C=tmDigC(); /* the past four weeks of day records, when they are in */
         return X;}
@@ -17166,7 +17171,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       function tmRing2(cx,cy,r){ /* the month's ring of lights, left open where the date sits in the corner */
         var o=[],i,a,d;for(i=0;i<16;i++){a=360*i/16-90+360/32;d=Math.abs((((a+135+180)%360)+360)%360-180);if(d<20)continue;o.push(tmCi(+(cx+(r+11)*Math.cos(a*Math.PI/180)).toFixed(1),+(cy+(r+11)*Math.sin(a*Math.PI/180)).toFixed(1),3.5,i%2?"#F2B632":TM_C.acc));}return o;}
       function tmMonth(X,P,nm){ /* the month at one park: a calendar of ornaments, the ring of lights on the month's lightest level */
-        var R=X.parks[P],n=X.n,fd=tmDowN(X.ym+"-01"),rows=Math.ceil((n+fd)/7),lob=9,win=0,pk=[],runs=[],big=null,d,i,o,X0=60,CW=(TM_W-120)/7,y0=412,RY=rows>5?128:153,first=null,pl={},sub,yk,xk,kw,b,ev=false,evn;
+        var R=X.parks[P],n=X.n,fd=tmDowN(X.ym+"-01"),rows=Math.ceil((n+fd)/7),lob=9,win=0,pk=[],runs=[],big=null,d,i,o,X0=60,CW=(TM_W-120)/7,y0=412,RY=rows>5?128:153,first=null,pl={},sub,yk,xk,kw,b,ev=false,evn,h1=0,hs;
         for(d=0;d<n;d++){if(R[d].b==null)continue;if(R[d].b<lob)lob=R[d].b;if(R[d].b===3)pk.push(d+1);if(X.night(P,R[d].ds)){ev=true;if(!first)first=R[d].ds;pl[R[d].b]=1;}}
         for(d=0;d<n;d++)if(R[d].b===lob)win++;
         pk.forEach(function(v){if(runs.length&&v===runs[runs.length-1][1]+1)runs[runs.length-1][1]=v;else runs.push([v,v]);});runs.forEach(function(r){if(!big||r[1]-r[0]>big[1]-big[0])big=r;});
@@ -17176,11 +17181,14 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         ["SUN","MON","TUE","WED","THU","FRI","SAT"].forEach(function(dn,k){var t=tmHv(dn,X0+CW*(k+.5),y0,28,TM_C.ink);t.ls=2.5;o.push(t);});
         for(d=0;d<n;d++){var x=R[d],col=(fd+d)%7,ri=Math.floor((d+fd)/7),cx=X0+CW*(col+.5),cy=y0+98+ri*RY,r,v;
           if(x.b!=null){r=[42,46,50,54][x.b];if(rows>5)r-=6;v=String(Math.round(x.v));if(x.b===lob)o=o.concat(tmRing2(cx,cy,r));o=o.concat(tmOrn(cx,cy,r,x.b,v,"",v.length<3?40:33));if(X.night(P,x.ds))o=o.concat(tmBow(cx,cy-r-11,.70));}
-          o.push(tmT(String(d+1),cx-CW/2+5,cy-52,25,TM_C.ink,700,"start"));}
+          if(X.hol(x.ds)){o.push(tmCi(cx-CW/2+19,cy-63,21,TM_C.acc),tmT(String(d+1),cx-CW/2+19,cy-54.5,24,"#FFFFFF",700));if(!h1)h1=d+1;} /* the holiday dresses the date itself; the number sits in its circle by its own middle */
+          else o.push(tmT(String(d+1),cx-CW/2+5,cy-52,25,TM_C.ink,700,"start"));}
         yk=y0+98+(rows-1)*RY+54+40;kw=ev?330:0;for(b=0;b<4;b++)kw+=40+TM_LW[b].length*13.5+34;xk=(TM_W-kw)/2+10;
         for(b=0;b<4;b++){o.push(tmCi(xk+16,yk-8,[9,11,13,15][b],TM_LC[b]),tmT(TM_LW[b],xk+40,yk,23,TM_C.soft,500,"start"));xk+=40+TM_LW[b].length*13.5+34;}
         if(ev){o=o.concat(tmBow(xk+22,yk-12,.5));o.push(tmT("a "+tmShortNm(evn)+(tmIsParty(evn)?" night":" evening"),xk+48,yk,23,TM_C.soft,500,"start"));}
-        if(lob<9){o=o.concat(tmHalo(300,yk+28,5,8));o.push(tmCi(300,yk+28,8,TM_LC[lob]),tmT("ring of lights: the lightest level this month",334,yk+36,23,TM_C.soft,500,"start"));}
+        hs=h1&&lob<9?-150:0;
+        if(lob<9){o=o.concat(tmHalo(300+hs,yk+28,5,8));o.push(tmCi(300+hs,yk+28,8,TM_LC[lob]),tmT("ring of lights: the lightest level this month",334+hs,yk+36,23,TM_C.soft,500,"start"));}
+        if(h1){xk=lob<9?782:TM_W/2-66;o.push(tmCi(xk,yk+28,19,TM_C.acc),tmT(String(h1),xk,yk+36,22,"#FFFFFF",700),tmT("a holiday",xk+30,yk+36,23,TM_C.soft,500,"start"));} /* the key wears the mark it explains */
         o.push(tmT("Headliner avg: the average wait across "+nm+"\u2019s headline rides",TM_W/2,yk+73,23,TM_C.mu,500,"middle",0,960));
         return o.concat(tmFoot(TM_FP1,"History, never a promise"));}
       var TM_BG={MK:"bg-PA",EP:"bg-EP-own-C",HS:"bg-HS",AK:"bg-AK-elephant"};
