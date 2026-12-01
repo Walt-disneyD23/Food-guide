@@ -493,6 +493,12 @@
   .tm-pcard .h{margin-bottom:13px}
   .tm-pcard .tm-l{font-weight:500;font-size:12.5px;line-height:1.45;color:var(--ink);opacity:.62;margin-top:11px}
   .tm-drow{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--shadow-sm);padding:14px 12px 12px}
+  /* 0728qt THE MONTH, WRAPPED: the wrap's cards in a row that scrolls sideways (seven do not fit a phone at a readable size); each is a door to its card */
+  .tm-wcv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px 1px 2px;margin:-1px}
+  .tm-wcv::-webkit-scrollbar{display:none}
+  .tm-wv{flex:0 0 23.5%;min-width:0;display:block;border:0;padding:0;margin:0;background:none;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tm-wv canvas{width:100%;height:auto;aspect-ratio:3/4;display:block;border-radius:8px;box-shadow:0 1px 3px rgba(20,30,60,.18),0 0 0 1px rgba(20,30,60,.08);background:#101C33}
+  .tm-wv span{display:block;font-weight:700;font-size:10px;line-height:1.2;margin-top:6px;text-align:center;color:var(--ink)}
   .hi-hj .tm-jb,.hi-hj .tm-jb~button,.hi-frame .tm-jb,.hi-frame .tm-jb~button{padding-left:5px;padding-right:5px;letter-spacing:.02em;font-size:10px;flex:0 1 auto;min-width:0}
   /* ===== 0713p: Pulse reports rail + Attractions browse (rp-) — the rail wears
      pg-seg clothing; the park list speaks the quiet typographic grammar
@@ -3440,7 +3446,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qs</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728qt</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -15806,6 +15812,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       var top=tabsHTML("hl")+pwHiHead(C),html=
         '<div class="cw-sentinel" aria-hidden="true"></div><div class="controls-wrap hi-cw" id="hiJump"><div class="controls-inner"><div class="hi-frame">'+(typeof tmDoorHTML==="function"?tmDoorHTML("jump"):"")+'<button type="button" data-j="0" class="on">Yesterday</button><button type="button" data-j="1">'+esc(pwHiMonth(W.m1))+'</button><button type="button" data-j="2">4 weeks</button><button type="button" data-j="3">Long view</button></div></div></div>'+ /* 0728mt THE CHIPS PIN BELOW THE CLOCK (field-born on the owner's glass, IMG_6791/6792, Thu Nov 12, 2026, 7:05 PM: after a chip tap the chips sat under the clock, blurred, and the chapter's title landed under the frost): the row rides Live's sentinel + wrap + inner, as My Rides' chips do (0728jg), so sbSync and the plate read it and the phone's top inset rides as its padding - ONE GRAMMAR, THREE TABS. The older pin (.pg-stick) knew nothing of the status bar; nothing wears it now */
         (typeof tmDoorHTML==="function"?tmDoorHTML("wrap"):"")+ /* 0728qn THE DOORS (W-B): This Month's chapter, above Yesterday - a sub-chapter: it has its own jump word and never takes the light */
+        (typeof tmwDoorHTML==="function"?tmwDoorHTML():"")+ /* 0728qt THE MONTH, WRAPPED: Last Month's chapter under This Month's - a sub-chapter too; it is there once the month's last day is on file */
         pwHiCh(0,"Yesterday",pwHiWd(yd)+" · Final");
       if(g){var m=pwHiDayModel(g),deals=pwHiDeals(g,yd);
         html+=pwHiReceiptHTML(m,yd)+pwHiDealHTML(deals,yd)+pwHiDownHTML(m,yd);
@@ -15815,7 +15822,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       html+=pwHiCh(1,mon,fmtRange([W.m1,yd]),mt.n)+mt.h+pwHiCh(2,"The past four weeks",fmtRange([W.w0,yd]),wt.n)+wt.h+pwHiSetChapter(C)+ /* 0728ps (W-B): the ride sets, a chapter of their own */
         pwLvChapter(C)+ /* 0728ne THE LONG VIEW: the fourth chapter - the 6 / 12 switch and six tiles from the Worker's summary, or a quiet card while it is not there */
         '<div class="pw-foot">History, never a promise · live data from ThemeParks.wiki</div>';
-      wv.innerHTML=top+pwHiHeroHTML(C,g?m:null,g?deals:null,mon,html)+html;pwHiCardRows(wv);wireTabs();pwHiWire();pwHiCardOpen(wv);if(typeof tmDoorWire==="function")tmDoorWire(wv); /* 0728qn THE DOORS: the chapter's covers are painted and wired by the month engine */if(pwHiAt){var a9=pwHiAt;pwHiOpen(a9.key,true,a9.pick);} /* 0728nd: a repaint under an open sheet (a pick, a park, the typical waits landing) seats the fresh summary in it, in place */ /* 0728na: the hero sits under the head and over the pinned row; it is built last because its sentence reads the models the summaries are built from */
+      wv.innerHTML=top+pwHiHeroHTML(C,g?m:null,g?deals:null,mon,html)+html;pwHiCardRows(wv);wireTabs();pwHiWire();pwHiCardOpen(wv);if(typeof tmDoorWire==="function")tmDoorWire(wv); /* 0728qn THE DOORS: the chapter's covers are painted and wired by the month engine */if(typeof tmwDoorWire==="function")tmwDoorWire(wv); /* 0728qt: the wrap's cards, painted small; a card opens the deck at that card */if(pwHiAt){var a9=pwHiAt;pwHiOpen(a9.key,true,a9.pick);} /* 0728nd: a repaint under an open sheet (a pick, a park, the typical waits landing) seats the fresh summary in it, in place */ /* 0728na: the hero sits under the head and over the pinned row; it is built last because its sentence reads the models the summaries are built from */
     }
     function pwHiBaseWait(){ /* the deal waits on the baseline the app is already fetching; it repaints once when it lands */
       if(pwHiIv)return;var n9=0;
@@ -17488,7 +17495,8 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         function fs(){if(o.fill){ctx.fillStyle=o.fill;ctx.fill();}if(o.st&&o.sw){ctx.strokeStyle=o.st;ctx.lineWidth=o.sw;ctx.stroke();}}
         for(i=0;i<L.length;i++){o=L[i];ctx.save();if(o.op!=null)ctx.globalAlpha=o.op;
           if(o.tr){ctx.translate(o.tr[0],o.tr[1]);if(o.tr[3])ctx.rotate(o.tr[3]*Math.PI/180);if(o.tr[2]&&o.tr[2]!==1)ctx.scale(o.tr[2],o.tr[2]);}
-          if(o.k==="bg"){g=ctx.createLinearGradient(0,0,0,TM_H);g.addColorStop(0,"#F7FBFE");g.addColorStop(1,"#DCEAF5");ctx.fillStyle=g;ctx.fillRect(0,0,TM_W,TM_H);}
+          if(o.k==="bg"){if(o.n){g=ctx.createLinearGradient(401,-71,679,1511);g.addColorStop(0,"#18294A");g.addColorStop(.55,"#101C33");g.addColorStop(1,"#0B1526");}else{g=ctx.createLinearGradient(0,0,0,TM_H);g.addColorStop(0,"#F7FBFE");g.addColorStop(1,"#DCEAF5");}ctx.fillStyle=g;ctx.fillRect(0,0,TM_W,TM_H);} /* 0728qt: n = the Wrap's night field (the wrap deck) */
+          else if(o.k==="hat"){rr(o.x,o.y,o.w,o.h,o.rx);ctx.fillStyle=o.alt;ctx.fill();rr(o.x,o.y,o.w,o.h,o.rx);ctx.clip();ctx.strokeStyle=o.fill;ctx.lineWidth=8;ctx.beginPath();for(g=o.x-o.h-8;g<o.x+o.w+8;g+=19.8){ctx.moveTo(g,o.y+o.h+4);ctx.lineTo(g+o.h+8,o.y-4);}ctx.stroke();} /* 0728qt DOWN WEARS THE HATCH on a card too: a bar of time down, hatched inside its own round ends */
           else if(o.k==="r"){rr(o.x,o.y,o.w,o.h,o.rx);fs();}
           else if(o.k==="c"){if(o.dash&&ctx.setLineDash)ctx.setLineDash(o.dash);ctx.beginPath();ctx.arc(o.cx,o.cy,o.r,0,7);fs();}
           else if(o.k==="e"){ctx.beginPath();ctx.ellipse(o.cx,o.cy,o.rx,o.ry,0,0,7);ctx.fillStyle=o.fill;ctx.fill();}
@@ -17503,7 +17511,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
             ctx.fillStyle=o.fill;ctx.fillText(o.s,tx,o.y);le=(o.a==="start")?tx+ctx.measureText(o.s).width:null;LS(0);}
           else if(o.k==="flow"){ /* words set one after another on a line; the flexible ones shrink together until the line fits */
             var sc=1,fx=o.x,fw=function(p,k){return (opt.w700&&p.w>700?700:p.w)+" "+(p.flex?p.sz*k:p.sz)+"px "+fam;},fm=function(k){var t=0;o.it.forEach(function(p,j){ctx.font=fw(p,k);LS(p.ls||0);t+=ctx.measureText(p.s).width+(j<o.it.length-1?p.gap||0:0);});return t;};
-            while(sc>.72&&fm(sc)>o.mw)sc-=.02;if(o.a==="end")fx=o.x-fm(sc);ctx.textAlign="left";ctx.textBaseline="alphabetic";
+            while(sc>.72&&fm(sc)>o.mw)sc-=.02;if(o.a==="end")fx=o.x-fm(sc);else if(o.a==="middle")fx=o.x-fm(sc)/2;ctx.textAlign="left";ctx.textBaseline="alphabetic";
             o.it.forEach(function(p){if(p.pre){ctx.beginPath();ctx.arc(fx-15,o.y,3,0,7);ctx.fillStyle=o.dot;ctx.fill();}ctx.font=fw(p,sc);LS(p.ls||0);ctx.fillStyle=p.fill;ctx.fillText(p.s,fx,o.y+(p.dy||0));fx+=ctx.measureText(p.s).width+(p.gap||0);});LS(0);}
           else if(o.k==="img"){var im=ph&&ph[o.id];if(im){
             if(o.fade&&typeof document!=="undefined"&&document.createElement){var c2=document.createElement("canvas"),x2,gg;c2.width=o.w;c2.height=o.h;x2=c2.getContext("2d");x2.drawImage(im,0,0,o.w,o.h);
@@ -17538,20 +17546,20 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       var TM_GL_SHARE='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',TM_GL_DECK='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="3" width="13" height="16" rx="2.5" stroke="currentColor" stroke-width="2.2"/><path d="M4 7v11.5A2.5 2.5 0 006.5 21H15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
       function tmDecks(){return [["ALL","All parks"]].concat(TM_PK);}
       function tmHost(){var el=$id("pgMonth"),pp;if(el)return el;pp=$id("pgPulse");if(!pp||!pp.parentNode)return null;el=document.createElement("div");el.id="pgMonth";el.className="pg-month";el.hidden=true;pp.parentNode.appendChild(el);return el;}
-      function tmOpen(key){ /* the page takes the open room's place and hands it back (the tab bar stays) */
-        var el=tmHost(),sib,i,c;if(!el)return;tmSt.key=key||"ALL";tmSt.i=0;
+      function tmOpen(key,at){ /* the page takes the open room's place and hands it back (the tab bar stays) */
+        var el=tmHost(),sib,i,c;if(!el)return;tmSt.key=key||"ALL";tmSt.i=at||0;
         if(!tmSt.open){tmSt.hid=[];sib=el.parentNode.children;for(i=0;i<sib.length;i++){c=sib[i];if(c!==el&&/^(wrapView|pgMyRides|pgPulse|pgToday)$/.test(c.id||"")&&!c.hidden){tmSt.hid.push(c);c.hidden=true;}}tmSt.open=true;}
         if(!tmSt.nav){tmSt.nav=true;document.addEventListener("click",function(e){if(tmSt.open&&e.target&&e.target.closest&&e.target.closest("#appNav"))tmClose();},true);} /* a tab is a way out: the room comes back before the tab\u2019s own hand runs */
         el.hidden=false;tmRender();tmWarm();rpTop();}
       function tmClose(){var el=$id("pgMonth"),i;if(!tmSt.open)return;tmSt.open=false;if(el){el.hidden=true;el.innerHTML="";}for(i=0;i<(tmSt.hid||[]).length;i++)tmSt.hid[i].hidden=false;tmSt.hid=null;}
       function tmWarm0(again){var mo=function(){tpFetchMonth(tmDay().today.slice(0,7),again);};pwAlmPrefetch(again);pwSlPrefetch(again);mo();tmPack(function(){mo();again();});} /* the set's month is asked for again once the photo file has said which month that is */ /* what a cover needs: the crowd model, the month's hours, the photos */
-      function tmWarm(){var again=function(){if(tmSt.open)tmRender();};tmWarm0(again);tmDigWarm(again);pfEnsureBase();otdLoad(again);}
+      function tmWarm(){var again=function(){if(tmSt.open)tmRender();};if(tmSt.key==="WRAP"){tmwLoad(again);return;}tmWarm0(again);tmDigWarm(again);pfEnsureBase();otdLoad(again);}
       function tmRender(){
         var el=$id("pgMonth");if(!el||el.hidden)return;
-        var T=tmDay(),today=T.today,wait=tmSt.key!=="ALL"&&tmWaiting(),X=wait?null:tmData(T.today,T.now),pk=tmPk||{},D=X?tmDeck(tmSt.key,X,{credit:pk.credit||"",own:pk.own||[]}):null,n,h;
-        h='<div class="tm-top"><button class="tm-back" type="button">\u2039 Back</button><div><div class="tm-ttl">'+(T.now<T.today?"Next Month":"This Month")+'</div><div class="tm-sub">'+TM_MON[+today.slice(5,7)-1]+' at Walt Disney World</div></div></div>'+
-          '<div class="tm-chips">'+tmDecks().map(function(d){return '<button type="button" data-tmk="'+d[0]+'"'+(d[0]===tmSt.key?' class="on"':'')+'>'+d[1]+'</button>';}).join("")+'</div>';
-        if(!D){el.innerHTML=h+'<div class="tm-wait">Reading this month\u2026</div>';tmWire(el,null);if(wait&&!tmSt.tick)tmSt.tick=setTimeout(function(){tmSt.tick=0;if(tmSt.open)tmRender();},400);return;}
+        var T=tmDay(),today=T.today,wr=tmSt.key==="WRAP",wait=!wr&&tmSt.key!=="ALL"&&tmWaiting(),X=(wait||wr)?null:tmData(T.today,T.now),pk=tmPk||{},D=wr?tmwDeck():X?tmDeck(tmSt.key,X,{credit:pk.credit||"",own:pk.own||[]}):null,n,h;
+        h='<div class="tm-top"><button class="tm-back" type="button">\u2039 Back</button><div><div class="tm-ttl">'+(wr?"Last Month":T.now<T.today?"Next Month":"This Month")+'</div><div class="tm-sub">'+(wr?tmwMon()+', wrapped':TM_MON[+today.slice(5,7)-1]+' at Walt Disney World')+'</div></div></div>'+
+          (wr?'':'<div class="tm-chips">'+tmDecks().map(function(d){return '<button type="button" data-tmk="'+d[0]+'"'+(d[0]===tmSt.key?' class="on"':'')+'>'+d[1]+'</button>';}).join("")+'</div>'); /* 0728qt: the wrap deck has one deck, so no chips */
+        if(!D){el.innerHTML=h+'<div class="tm-wait">'+(wr?'Reading '+tmwMon()+'\u2026':'Reading this month\u2026')+'</div>';tmWire(el,null);if(wait&&!tmSt.tick)tmSt.tick=setTimeout(function(){tmSt.tick=0;if(tmSt.open)tmRender();},400);return;}
         n=D.cards.length;if(tmSt.i>=n)tmSt.i=0;
         h+='<div class="tm-card"><canvas width="'+TM_W+'" height="'+TM_H+'" role="img" aria-label="'+esc(D.cards[tmSt.i].nm)+'"></canvas></div>'+
           '<div class="tm-dots">'+D.cards.map(function(c,j){return '<i data-tmi="'+j+'"'+(j===tmSt.i?' class="on"':'')+'></i>';}).join("")+'</div>'+
@@ -17599,6 +17607,215 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         tmDoorPaint(root);tmWarm0(function(){tmDoorPaint(document);});}
       function tmDoor(ask,a){return ask==="html"?tmDoorHTML(a):ask==="wire"?tmDoorWire(a):ask==="open"?tmOpen(a||"ALL"):null;} /* Plan stands in another room: it asks through this one door - for the chapter, for its wiring */
       window.__tmDoor=tmDoor;
+      /* ===== 0728qt THE MONTH, WRAPPED (owner, Tue Dec 1, 2026, 8:06 AM: "A monthly wrap highlighting anything we could wish to see for the resort... Maybe it doesn't load up until the month ends. Then updates at the next"; 8:13 AM "We should incorporate refurbs too... what's down currently or what went down in November, but both"; 8:35 AM "some of the words are a little small to see on a phone"; 8:59 AM "I like the dark too, so thats settled"; 9:03 AM "I always think of someone seeing these for the first time and wondering what that number means"; 9:06 AM "love it, lets go with CD for the cover" - sheets 595-600; sheet 600 is the spec of the dress).
+             The month just ended, as a deck of the engine's own cards in the Wrap's night dress: the cover (the month's one number, the thirty days, four facts that each say their measure), How it ran, Park by park, The longest lines, Most time down, Refurbishments, The calmest weekday.
+             ONE READ, KEPT: the closed month's day records and the same month a year earlier are asked for once, rolled through the app's own day roll-up (pwDigDay) and month tally (pwHiMonthModel), and the small model is kept on the phone for the month it wraps. The refurbishment card reads the long view the Highlights already holds, so "closed right now" is the record's latest day.
+             THE MONTH IS WRAPPED WHEN ITS LAST DAY IS ON FILE; the deck stays until the next month closes. EVERY NUMBER SAYS ITS MEASURE (the pill under each title, the line under each figure). Cause-neutral: the feed says down, never why. Nothing on a card is under 22. ===== */
+      var TM_N={ink:"#EAF3F2",soft:"rgba(214,226,244,.86)",mu:"rgba(214,226,244,.66)",fine:"rgba(214,226,244,.7)",tick:"rgba(214,226,244,.74)",acc:"#96A1F2",pan:"rgba(255,255,255,.07)",ring:"rgba(255,255,255,.09)",hair:"rgba(214,226,244,.16)",bar:"#3F5B80",deep:"#0B1526",hat:"#7A2C3C",lv:["#3DD68C","#F0B43C","#F58A45","#F2566A"]};
+      var TM_WDF=["Sundays","Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays"];
+      var tmwS={st:null,ym:null,M:null,at:0,busy:false},tmwFc=null,tmwCv={};
+      function tmwYm(){var t=etDate(0),y=+t.slice(0,4),m=+t.slice(5,7)-1;return m?y+"-"+("0"+m).slice(-2):(y-1)+"-12";} /* the month just ended, by the park's own day */
+      function tmwSpan(ym,back){var y=+ym.slice(0,4)-(back||0),n=new Date(Date.UTC(y,+ym.slice(5,7),0)).getUTCDate(),p=y+"-"+ym.slice(5,7)+"-";return {from:p+"01",to:p+("0"+n).slice(-2),n:n};}
+      function tmwDs(M,d){return M.ym+"-"+("0"+d).slice(-2);}
+      function tmwMon(ym){return TM_MON[+(ym||tmwS.ym||tmwYm()).slice(5,7)-1];}
+      function tmwBand(P,v){var c=CC_CUT[P];v=Math.round(v);return v<=c[0]?0:v<=c[1]?1:v<=c[2]?2:3;} /* the crowd calendar's own ruler (CC_CUT), on the rounded figure */
+      function tmwHol(ds){var H=(typeof HOLIDAYS==="object"&&HOLIDAYS)||{},h=H[ds];return (h&&H[tmAdd(ds,-1)]!==h&&H[tmAdd(ds,1)]!==h)?h:null;} /* a holiday by the app's own list (the month deck's rule: a day whose neighbours do not share its name) */
+      function tmwRoll(by,S){ /* a month of day records through the app's own day roll-up: {ds, raw the four parks' headliner average, h each park's, dn, dm} */
+        var out=[],ds,d;
+        for(ds in by){if(ds<S.from||ds>S.to)continue;d=(typeof window.__pwDayRoll==="function")?window.__pwDayRoll(by[ds]):null;if(!d||d.resortHead==null)continue;
+          out.push({ds:ds,raw:d.resortHead,h:TM_PK.map(function(p){var k=d.parks[p[1]];return (k&&k.head!=null)?k.head:null;}),dn:d.dn||0,dm:d.dm||0});}
+        return out.sort(function(a,b){return a.ds<b.ds?-1:1;});}
+      function tmwBuild(ym,by,byP){ /* the wrap's model: small enough to keep. d = [day, the day's printed figure, MK, EP, HS, AK]; every figure is rounded once, here, the way the long view rounds (half up) */
+        var S=tmwSpan(ym),D=tmwRoll(by,S),P=byP?tmwRoll(byP,tmwSpan(ym,1)):[],C={yd:S.to,win:{m1:S.from},by:{}},ds,mm,M;
+        function rh(x){return Math.floor(x+0.5);}
+        function mean(a){var t=0,i;for(i=0;i<a.length;i++)t+=a[i];return a.length?t/a.length:null;}
+        function five(sgn){return D.slice().sort(function(a,b){return sgn*(a.raw-b.raw)||(a.ds<b.ds?-1:1);}).slice(0,5).map(function(x){return [+x.ds.slice(8,10),rh(x.raw)];});}
+        if(!D.length)return null;
+        for(ds in by)if(ds>=S.from&&ds<=S.to)C.by[ds]=by[ds];
+        mm=pwHiMonthModel(C);
+        M={v:1,ym:ym,n:S.n,nd:D.length,d:D.map(function(x){return [+x.ds.slice(8,10),rh(x.raw)].concat(x.h);}),mon:rh(mean(D.map(function(x){return x.raw;}))),monP:P.length>=20?rh(mean(P.map(function(x){return x.raw;}))):null,calm:five(1),busy:five(-1),dn:0,dm:0};
+        D.forEach(function(x){M.dn+=x.dn;M.dm+=x.dm;});
+        M.park=TM_PK.map(function(p,j){
+          var v=D.filter(function(x){return x.h[j]!=null;}),pv=P.filter(function(x){return x.h[j]!=null;}),wk=[[],[],[],[],[],[],[]];
+          v.forEach(function(x){wk[tmDowN(x.ds)].push(x.h[j]);});
+          return {m:v.length?rh(mean(v.map(function(x){return x.h[j];}))):null,mp:pv.length>=20?rh(mean(pv.map(function(x){return x.h[j];}))):null,wk:wk.map(function(a){return a.length?rh(mean(a)):null;})};});
+        M.wn=[0,0,0,0,0,0,0];D.forEach(function(x){M.wn[tmDowN(x.ds)]++;});
+        M.peaks=mm.peaks.map(function(w){return {id:w.id,n:w.n,p:w.p,hi:w.hi,d:+w.hiD.slice(8,10),at:w.hiAt};});
+        M.down=mm.down.map(function(w){return {id:w.id,n:w.n,p:w.p,dm:w.dm,dn:w.dn,dd:w.dd};});
+        return M;}
+      function tmwLoad(cb){ /* asked once for the month it wraps; a month whose last day is not on file yet is asked again later (never a poll: ten minutes between asks) */
+        var ym=tmwYm(),S=tmwSpan(ym),k,C;
+        if(tmwS.ym!==ym){tmwS={st:null,ym:ym,M:null,at:0,busy:false};try{k=(typeof store!=="undefined"&&store)?store.get("tmwM",null):null;if(k&&k.v===1&&k.ym===ym&&k.d&&k.park){tmwS.M=k;tmwS.st="ok";}}catch(e){}}
+        if(tmwS.st==="ok"||tmwS.busy||(tmwS.at&&Date.now()-tmwS.at<10*60*1000))return;
+        tmwS.busy=true;tmwS.at=Date.now();tmwS.st="load";
+        function get(s){return fetch(WRAP_URL+"/digest?from="+s.from+"&to="+s.to).then(function(r){return r.json();}).then(function(j){var by={};(((j||{}).digests)||[]).forEach(function(x){if(x&&x.d&&x.rides)by[x.d]=x;});return by;});}
+        function done(M,keep){tmwS.busy=false;if(M){tmwS.M=M;tmwS.st="ok";tmwS.at=0;if(keep){try{if(typeof store!=="undefined"&&store)store.set("tmwM",M);}catch(e){}}}else tmwS.st="none";if(cb){try{cb();}catch(e){}}}
+        C=tmDigC();
+        ((C&&C.win&&C.win.whole&&C.win.m1===S.from&&C.by)?Promise.resolve(C.by):get(S)).then(function(by){
+          var n=0,d;for(d in by)if(d>=S.from&&d<=S.to)n++;
+          if(!by[S.to]||n<21){done(null);return null;} /* the month is wrapped once its last day is on file */
+          return get(tmwSpan(ym,1)).then(function(bp){done(tmwBuild(ym,by,bp),true);},function(){done(tmwBuild(ym,by,null),false);}); /* a year-earlier read that fails leaves the comparison out, and the model unkept so the next visit asks again */
+        })["catch"](function(){done(null);});}
+      function tmwF(M){ /* what the cards say of the model, counted once: the month's ends, each park's ends and its days at each level */
+        if(tmwFc&&tmwFc.M===M)return tmwFc.F;
+        var F={hi:null,lo:null},cs={},bs={};
+        M.d.forEach(function(q){if(F.hi===null||q[1]>F.hi)F.hi=q[1];if(F.lo===null||q[1]<F.lo)F.lo=q[1];});
+        F.hiD=M.d.filter(function(q){return q[1]===F.hi;}).map(function(q){return q[0];});F.loD=M.d.filter(function(q){return q[1]===F.lo;}).map(function(q){return q[0];});
+        M.calm.forEach(function(c){cs[c[0]]=1;});M.busy.forEach(function(c){if(!cs[c[0]])bs[c[0]]=1;});F.cs=cs;F.bs=bs;
+        F.park=TM_PK.map(function(p,j){var H=null,L=null,cnt=[0,0,0,0],v=M.d.filter(function(q){return q[2+j]!=null;});
+          v.forEach(function(q){var x=q[2+j];if(H===null||x>H)H=x;if(L===null||x<L)L=x;cnt[tmwBand(p[0],x)]++;});
+          return {H:H,L:L,HD:v.filter(function(q){return q[2+j]===H;}).map(function(q){return q[0];}),LD:v.filter(function(q){return q[2+j]===L;}).map(function(q){return q[0];}),cnt:cnt,n:v.length,lv:M.park[j].m==null?null:tmwBand(p[0],M.park[j].m)};});
+        tmwFc={M:M,F:F};return F;}
+      /* --- the words --- */
+      function tmwDays(M,ds){var m=TM_MAB[+M.ym.slice(5,7)-1];return ds.length===1?m+" "+ds[0]:ds.length===2?m+" "+ds[0]+" and "+ds[1]:tmNumW(ds.length,1)+" days";} /* level days are named together: "Nov 23 and 24" */
+      function tmwWMD(M,d){var ds=tmwDs(M,d);return TM_DOW[tmDowN(ds)]+" "+tmMD(ds);}
+      function tmwLog(M,low){var S=tmwSpan(M.ym),sp=tmMD(S.from)+" to "+(+S.to.slice(8,10));return (low?"l":"L")+"ogged waits, "+(M.nd===M.n?"":M.nd+" of "+M.n+" days, ")+sp;} /* the footer's measure: the days the figures were read from */
+      function tmwRun(M,five){ /* the longest run of days in a row among the five (the earliest on a tie); a lone day when none are neighbours */
+        var ds=five.map(function(c){return c[0];}).sort(function(a,b){return a-b;}),best=[ds[0],ds[0]],a=0,i;
+        for(i=1;i<=ds.length;i++)if(i===ds.length||ds[i]!==ds[i-1]+1){if(ds[i-1]-ds[a]>best[1]-best[0])best=[ds[a],ds[i-1]];a=i;}
+        return best;}
+      function tmwNm(id,n){return tmRideNm(pwHiNm(id,n));}
+      function tmwHours(dm){return (dm/60).toFixed(1);} /* hours down, as the Highlights prints them */
+      function tmwNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+      /* --- the marks of the night dress --- */
+      function tmwW(s,sz,fill,w,ls,gap,flex){return {s:String(s),sz:sz,w:w||700,fill:fill,ls:ls||0,gap:gap||0,flex:flex?1:0};}
+      function tmwFl(x,y,a,it,mw){return {k:"flow",x:x,y:y,a:a||"start",mw:mw||2000,it:it,dot:TM_N.mu};}
+      function tmwPan(x,y,w,h){return tmR(x,y,w,h,26,TM_N.pan,TM_N.ring,1.5);}
+      function tmwCaps(s,y,fill){return tmT(String(s).toUpperCase(),TM_W/2,y,24,fill||TM_N.acc,700,"middle",2.4,960);}
+      function tmwHead(kick,title,sub,pill){
+        var o=[{k:"bg",n:1},tmR(54,33,48,48,12,"#0A1120","rgba(255,255,255,.16)",1.5),tmR(64,46,28,9,4.5,"#fff"),tmR(64,60,17,9,4.5,"#3DDC97"),tmT("Ride",117,70,36,TM_N.ink,700,"start"),(function(t){t.af=1;return t;})(tmT("Cue",198,70,36,TM_N.ink,500,"start")),
+          tmT(String(kick).toUpperCase(),TM_W/2,124,26,TM_N.acc,700,"middle",4.5,980),tmHv(title,TM_W/2,212,96,TM_N.ink,"middle",1000),tmT(sub,TM_W/2,272,32,TM_N.soft,500,"middle",0,980)],w;
+        if(pill){w=Math.min(992,pill.length*13.9+60);o.push(tmR(TM_W/2-w/2,298,w,48,24,null,TM_N.acc,2.5),tmT(pill,TM_W/2,330,22,TM_N.acc,700,"middle",1.2,w-44));}
+        return o;}
+      function tmwFoot(f1){return [tmLn(54,1323,1026,1323,TM_N.hair,2),tmT(f1,54,1373,22,TM_N.mu,500,"start",0,720),tmT("Unofficial \u00b7 not affiliated with Disney",54,1404,22,TM_N.mu,500,"start"),tmT("ridecue.live",1026,1370,29,TM_N.acc,700,"end"),tmT("Data: ThemeParks.wiki",1026,1404,22,TM_N.mu,500,"end")];}
+      function tmwBars(M,F,x0,yb,w,hmax){ /* the month's days as bars: the five calmest green and the five busiest red, each with its figure; under them the 1st, 8th, 15th, 22nd and 29th, and every holiday's date dressed */
+        var o=[],p=w/M.n,bw=p-6,hol={},d,x,run;
+        M.d.forEach(function(q){var d=q[0],v=q[1],x=x0+(d-1)*p+3,h=Math.max(8,Math.round(v/F.hi*hmax)),col=F.cs[d]?TM_N.lv[0]:F.bs[d]?TM_N.lv[3]:TM_N.bar;
+          o.push(tmR(x,yb-h,bw,h,7,col));if(F.cs[d]||F.bs[d])o.push(tmT(v,x+bw/2,yb-h-9,23,col,700,"middle",-0.8));});
+        for(d=1;d<=M.n;d++)if(tmwHol(tmwDs(M,d)))hol[d]=1;
+        for(d=1;d<=M.n;d++){x=x0+(d-.5)*p;
+          if(hol[d]){if(!hol[d-1]){run=d;while(hol[run+1])run++;o.push(tmR(x-28,yb+10,(run-d)*p+56,34,17,TM_N.acc));}o.push(tmT(d,x,yb+35,23,TM_N.deep,700,"middle"));}
+          else if(d%7===1&&!hol[d-1]&&!hol[d+1])o.push(tmT(d,x,yb+35,23,TM_N.tick,700,"middle"));}
+        return o;}
+      function tmwHols(M){var o=[],d,h;for(d=1;d<=M.n;d++){h=tmwHol(tmwDs(M,d));if(h)o.push(String(h).replace(/'/g,"\u2019"));}return o;} /* the list's own names, set in type */
+      /* --- the seven cards --- */
+      function tmwCover(M,F,n){
+        var mon=tmwMon(M.ym),o=tmwHead(mon+" at Walt Disney World",mon+", wrapped","All four parks, in "+tmNumW(n,1)+" cards"),pk=M.peaks[0],dw=M.down[0],cols=[],i,cx,c;
+        o.push(tmwFl(TM_W/2,618,"middle",[tmwW(M.mon,384,TM_N.acc,900,-15,14),tmwW("min",94,TM_N.acc,900,-2)],1000));
+        o.push(tmwFl(TM_W/2,721,"middle",[tmwW("the month\u2019s headliner average",34,TM_N.ink,700,0,0,1)].concat(M.monP!=null?[tmwW(" \u00b7 "+M.monP+" last "+mon,34,TM_N.soft,500,0,0,1)]:[]),960));
+        o=o.concat(tmwBars(M,F,60,932,960,140));
+        o.push(tmwPan(44,1006,992,300));
+        cols.push([["BUSIEST",F.hiD.length>1?"DAYS":"DAY"],F.hi,"min",TM_N.lv[3],"headliner average",tmwDays(M,F.hiD)],[["CALMEST",F.loD.length>1?"DAYS":"DAY"],F.lo,"min",TM_N.lv[0],"headliner average",tmwDays(M,F.loD)]);
+        if(pk)cols.push([["LONGEST","LINE"],pk.hi,"min",TM_N.lv[3],"peak wait",tmwNm(pk.id,pk.n)]);
+        if(dw)cols.push([["MOST TIME","DOWN"],tmwHours(dw.dm),"h",TM_N.lv[3],"reported down",tmwNm(dw.id,dw.n)]);
+        for(i=0;i<cols.length;i++){c=cols[i];cx=44+992/cols.length*(i+.5);
+          o.push(tmT(c[0][0],cx,1051,22,TM_N.acc,700,"middle",2.4),tmT(c[0][1],cx,1079,22,TM_N.acc,700,"middle",2.4),tmwFl(cx,1161,"middle",[tmwW(c[1],84,c[3],900,-3,4),tmwW(c[2],28,c[3],700)],236),
+            tmT(c[4],cx,1201,24,TM_N.soft,500,"middle",0,236),tmT(c[5],cx,1243,27,TM_N.ink,700,"middle",-0.3,236));}
+        return o.concat(tmwFoot(mon+" "+M.ym.slice(0,4)+" \u00b7 "+tmwLog(M,1)));}
+      function tmwRan(M,F){
+        var mon=tmwMon(M.ym),mab=TM_MAB[+M.ym.slice(5,7)-1],c=tmwRun(M,M.calm),b=tmwRun(M,M.busy),hs=tmwHols(M),yb=hs.length?708:734,
+          say=function(r,one,many){return r[0]===r[1]?one+" "+mab+" "+r[0]:many+" "+mab+" "+r[0]+" to "+r[1];},
+          o=tmwHead(mon+" \u00b7 day by day","How it ran",say(c,"Calmest day","Calmest stretch")+" \u00b7 "+say(b,"busiest","busiest"),"THE NUMBER: THE FOUR PARKS\u2019 HEADLINER AVERAGE, IN MINUTES");
+        o.push(tmwPan(44,372,992,440));o=o.concat(tmwBars(M,F,78,yb,924,yb-434));
+        if(hs.length)o.push(tmT((hs.length>1?"Dressed dates: ":"Dressed date: ")+hs.join(" \u00b7 "),TM_W/2,790,24,TM_N.fine,500,"middle",0,930)); /* the dressed dates say what they are, where they are */
+        [[44,"THE FIVE CALMEST DAYS",M.calm,TM_N.lv[0]],[550,"THE FIVE BUSIEST DAYS",M.busy,TM_N.lv[3]]].forEach(function(q){
+          o.push(tmwPan(q[0],834,486,470),tmT(q[1],q[0]+30,888,24,q[3],700,"start",2.4));
+          q[2].forEach(function(r,i){var y=957+i*76;o.push(tmT(tmwWMD(M,r[0]),q[0]+30,y,39,TM_N.ink,700,"start",-0.6),tmwFl(q[0]+456,y,"end",[tmwW(r[1],39,q[3],700,-0.6,4),tmwW("min",24,q[3],700)]));});});
+        return o.concat(tmwFoot(tmwLog(M)+" \u00b7 history, never a promise"));}
+      function tmwParks(M,F){
+        var mon=tmwMon(M.ym),sh=0,lg=0,cmp=0,o,sub,i;
+        M.park.forEach(function(p){if(p.m!=null&&p.mp!=null){cmp++;if(p.m<p.mp)sh++;else if(p.m>p.mp)lg++;}});
+        function cnt(n){return n===4?"All four parks":tmNumW(n)+(n===1?" park":" parks");}
+        sub=!cmp?"Each park\u2019s month, on its own scale":sh?cnt(sh)+" ran shorter than last "+mon:lg?cnt(lg)+" ran longer than last "+mon:"Every park ran the same as last "+mon;
+        o=tmwHead(mon+" \u00b7 park by park","Park by park",sub,"THE NUMBER: THE MONTH\u2019S HEADLINER AVERAGE, IN MINUTES");
+        TM_PK.forEach(function(pk,j){var p=M.park[j],f=F.park[j],py=372+j*222,col,x,k,w,segs=[],d,line;if(p.m==null)return;
+          col=TM_N.lv[f.lv];o.push(tmwPan(44,py,992,208),tmCi(127,py+85,59,col),tmHv(p.m,127,py+92,51,"#FFFFFF","middle"),tmT("min",127,py+120,22,"#FFFFFF",700,"middle"),tmT(TM_LW[f.lv],127,py+177,23,col,700,"middle"));
+          d=p.mp==null?null:p.m-p.mp;line=d==null?"the month\u2019s headliner average":d===0?"the same as last "+mon:Math.abs(d)+" min "+(d<0?"shorter":"longer")+" than last "+mon+" ("+p.mp+")";
+          o.push(tmT(pk[1],210,py+58,42,TM_N.ink,700,"start",-0.8,790),tmT(line,210,py+97,27,TM_N.soft,500,"start",0,790));
+          for(k=0;k<4;k++)if(f.cnt[k])segs.push(k);x=210;
+          segs.forEach(function(k,q){w=q===segs.length-1?1010-x:Math.round(800*f.cnt[k]/f.n);
+            o.push(tmR(x,py+110,w,44,12,TM_N.lv[k]));if(q>0)o.push(tmR(x,py+110,Math.min(14,w),44,0,TM_N.lv[k]));if(q<segs.length-1)o.push(tmR(x+w-Math.min(14,w),py+110,Math.min(14,w),44,0,TM_N.lv[k]));
+            if(w>=38)o.push(tmT(f.cnt[k],x+w/2,py+141,26,"#FFFFFF",700,"middle"));x+=w;});
+          o.push(tmwFl(210,py+187,"start",[tmwW("Busiest ",25,TM_N.soft,500,0,0,1),tmwW(tmwDays(M,f.HD)+" \u00b7 "+f.H,25,TM_N.ink,700,0,0,1),tmwW("  \u00b7  Calmest ",25,TM_N.soft,500,0,0,1),tmwW(tmwDays(M,f.LD)+" \u00b7 "+f.L,25,TM_N.ink,700,0,0,1)],800));});
+        o.push(tmT("Days at each level:",148,1289,24,TM_N.ink,700,"start"));
+        [[396,"Light"],[511,"Moderate"],[684,"Busy"],[799,"Packed"]].forEach(function(q,k){o.push(tmR(q[0],1270,22,22,6,TM_N.lv[k]),tmT(q[1],q[0]+30,1289,24,TM_N.ink,700,"start"));});
+        return o.concat(tmwFoot(tmwLog(M)+" \u00b7 each park on its own scale"));}
+      function tmwLines(M){
+        var mon=tmwMon(M.ym),t=M.peaks[0],mx,o;if(!t)return null;mx=t.hi;
+        o=tmwHead(mon+" \u00b7 the longest lines","The longest lines",tmwNm(t.id,t.n)+" reached "+t.hi+" minutes on "+tmwWMD(M,t.d),"THE NUMBER: EACH RIDE\u2019S HIGHEST PEAK WAIT, IN MINUTES");
+        M.peaks.forEach(function(w,i){var py=372+i*177;
+          o.push(tmwPan(44,py,992,163),tmCi(99,py+48,25,null,TM_N.acc,2.5),tmT(i+1,99,py+59,32,TM_N.acc,700,"middle"),tmT(tmwNm(w.id,w.n),150,py+59,41,TM_N.ink,700,"start",-0.8,630),
+            tmT(w.p+" \u00b7 "+tmwWMD(M,w.d)+(w.at!=null?" \u00b7 "+rpClk(w.at):""),150,py+96,26,TM_N.soft,500,"start",0,630),tmwFl(1010,py+93,"end",[tmwW(w.hi,90,TM_N.lv[3],900,-2.5,4),tmwW("min",28,TM_N.lv[3],700)]),
+            tmR(150,py+118,Math.max(20,Math.round(860*w.hi/mx)),20,10,TM_N.lv[3]));});
+        o.push(tmT("One row per ride: its highest day \u00b7 Peak = the highest wait that held 25+ min",TM_W/2,1286,24,TM_N.fine,500,"middle",0,960));
+        return o.concat(tmwFoot(tmwLog(M)+" \u00b7 history, never a promise"));}
+      function tmwDown(M){
+        var mon=tmwMon(M.ym),t=M.down[0],mx,o;if(!t)return null;mx=t.dm;
+        o=tmwHead(mon+" \u00b7 most time down","Most time down",tmwNm(t.id,t.n)+" was reported down "+tmwHours(t.dm)+" hours, "+t.dd+" of "+M.nd+" days","THE NUMBER: TOTAL TIME REPORTED DOWN, IN HOURS");
+        M.down.forEach(function(w,i){var py=372+i*154;
+          o.push(tmwPan(44,py,992,140),tmT(tmwNm(w.id,w.n),72,py+55,39,TM_N.ink,700,"start",-0.8,700),tmT(w.p+" \u00b7 "+w.dn+(w.dn>1?" outages":" outage")+" on "+w.dd+" of "+M.nd+" days",72,py+92,26,TM_N.soft,500,"start",0,700),
+            tmwFl(1010,py+86,"end",[tmwW(tmwHours(w.dm),86,TM_N.lv[3],900,-2.5,4),tmwW("h",28,TM_N.lv[3],700)]),{k:"hat",x:72,y:py+108,w:Math.max(24,Math.round(936*w.dm/mx)),h:18,rx:9,fill:TM_N.lv[3],alt:TM_N.hat});});
+        o.push(tmwPan(44,1146,992,104),tmT("ALL FOUR PARKS",72,1206,23,TM_N.acc,700,"start",2.4),tmT(tmwNum(M.dn)+" outages \u00b7 "+tmwNum(M.dm/60)+" ride-hours lost",1008,1210,34,TM_N.ink,700,"end",-0.4,680));
+        return o.concat(tmwFoot(tmwLog(M)+" \u00b7 the feed says down, never why"));}
+      function tmwRfModel(M){ /* the long view's refurbishment log (closures of three days or more), read against the wrapped month: closed on the record's latest day, closed in the month, back in the month, the last one back */
+        var a=(typeof pwLv!=="undefined"&&pwLv&&pwLv.st==="ok"&&pwLv.a)?pwLv.a:null,W=a&&a.w12,S=tmwSpan(M.ym),R;if(!W||!W.rf||!W.to||W.to<S.to)return null;
+        R=W.rf.map(function(r){return {n:tmRideNm(pwHiNm(r.id,r.n).replace(/^Walt Disney['\u2019]s /,"")),p:r.p,a:r.a,back:r.on?null:tmAdd(r.b,1),days:r.days,on:!!r.on,o0:!!r.open0};});
+        return {to:W.to,now:tmAdd(W.to,1),on:R.filter(function(r){return r.on;}).sort(function(p,q){return p.a<q.a?1:p.a>q.a?-1:(p.n<q.n?-1:1);}),
+          inA:R.filter(function(r){return !r.o0&&r.a>=S.from&&r.a<=S.to;}).sort(function(p,q){return p.a<q.a?-1:1;}),
+          inB:R.filter(function(r){return r.back&&r.back>=S.from&&r.back<=S.to;}).sort(function(p,q){return p.back<q.back?-1:1;}),
+          last:R.filter(function(r){return r.back;}).sort(function(p,q){return p.back<q.back?1:-1;})[0]||null};}
+      function tmwRefurb(M){
+        var X=tmwRfModel(M),mon,S,o,n,rows,h,y0=362,list,yr;if(!X)return null;mon=tmwMon(M.ym);S=tmwSpan(M.ym);n=X.on.length;yr=X.now.slice(0,4);
+        function wmd(ds){return TM_DOW[tmDowN(ds)]+" "+tmMD(ds)+(ds.slice(0,4)!==yr?", "+ds.slice(0,4):"");}
+        function who(L,k){return !L.length?"None":L.length===1?L[0].n+" \u00b7 "+tmMD(L[0][k]):L.length===2?L[0].n+" and "+L[1].n:tmNumW(L.length)+" rides";}
+        function sub1(L,verb,k){return !L.length?null:L.length===1?L[0].n+" "+verb+" "+tmMD(L[0][k]):tmNumW(L.length)+" rides "+verb;}
+        o=tmwHead(mon+" \u00b7 refurbishments","Refurbishments",(function(){var c=sub1(X.inA,"closed","a"),b=sub1(X.inB,"reopened","back");return c&&b?c+" \u00b7 "+b.charAt(0).toLowerCase()+b.slice(1):c?c+" \u00b7 none reopened":b?b+" \u00b7 none closed":"No ride closed or reopened in "+mon;})());
+        o.push(tmwCaps("Closed right now \u00b7 "+(n?tmNumW(n)+(n===1?" ride":" rides"):"none")+" \u00b7 as of "+tmMD(X.now),338));
+        rows=X.on.slice(0,n>4?3:4);h=rows.length<=2?206:Math.floor((428-16*(rows.length+(n>4?1:0)-1))/(rows.length+(n>4?1:0)));
+        if(!n)o.push(tmwPan(44,y0,992,206),tmT("No ride is closed for refurbishment",TM_W/2,y0+96,36,TM_N.ink,700,"middle",-0.6,900),tmT("as of "+wmd(X.now)+", by the feed\u2019s record",TM_W/2,y0+140,27,TM_N.soft,500,"middle",0,900));
+        rows.forEach(function(r,i){var py=y0+i*(h+16),big=h>=200,inM=!r.o0&&r.a>=S.from&&r.a<=S.to,tag=inM?"CLOSED IN "+mon.toUpperCase():"CLOSED BEFORE "+mon.toUpperCase(),tw=tag.length*15.3+40,sub=r.p+" \u00b7 closed since "+(r.o0?"before ":"")+wmd(r.a);
+          o.push(tmwPan(44,py,992,h));
+          if(big){o.push(tmT(r.n,74,py+66,42,TM_N.ink,700,"start",-1,900),tmT(sub,74,py+110,28,TM_N.soft,500,"start",0,620),tmR(74,py+137,tw,42,21,inM?TM_N.acc:null,inM?null:TM_N.acc,inM?0:2.5),tmT(tag,74+tw/2,py+166,22,inM?TM_N.deep:TM_N.acc,700,"middle",1.5,tw-24),
+            tmwFl(1006,py+169,"end",[tmwW(r.days+(r.o0?"+":""),84,TM_N.acc,900,-3,8),tmwW("days so far",27,TM_N.acc,700)]));}
+          else{o.push(tmT(r.n,74,py+Math.round(h*.42),36,TM_N.ink,700,"start",-0.8,640),tmT(sub,74,py+Math.round(h*.42)+36,24,TM_N.soft,500,"start",0,640),tmwFl(1006,py+Math.round(h*.62),"end",[tmwW(r.days+(r.o0?"+":""),60,TM_N.acc,900,-2,8),tmwW("days so far",24,TM_N.acc,700)]));}});
+        if(n>4){list=X.on.slice(3);o.push(tmwPan(44,y0+3*(h+16),992,h),tmT("and "+tmNumW(list.length,1)+" more",74,y0+3*(h+16)+Math.round(h*.42),36,TM_N.ink,700,"start",-0.8),tmT(list.slice(0,3).map(function(r){return r.n;}).join(" \u00b7 ")+(list.length>3?" \u00b7 \u2026":""),74,y0+3*(h+16)+Math.round(h*.42)+36,24,TM_N.soft,500,"start",0,930));}
+        o.push(tmwCaps("In "+mon,840),tmwPan(44,860,992,170),tmT("Closed",74,924,33,TM_N.soft,500,"start"),tmT(who(X.inA,"a"),270,924,33,TM_N.ink,700,"start",0,736),tmT("Reopened",74,987,33,TM_N.soft,500,"start"),tmT(who(X.inB,"back"),270,987,33,TM_N.ink,700,"start",0,736));
+        if(X.last)o.push(tmwCaps("The last one back",1080),tmwPan(44,1100,992,124),tmT(X.last.n,74,1175,35,TM_N.ink,700,"start",-0.6,690),tmT("back "+wmd(X.last.back),1006,1154,27,TM_N.soft,500,"end"),tmT("after "+X.last.days+(X.last.o0?"+":"")+(X.last.days===1?" day":" days"),1006,1189,27,TM_N.soft,500,"end"));
+        o.push(tmT("Closures of three days or more, as the feed reports them",TM_W/2,1267,24,TM_N.fine,500,"middle"),tmT("RideCue doesn\u2019t know reopening dates: check the Disney app",TM_W/2,1300,24,TM_N.fine,500,"middle"));
+        return o.concat(tmwFoot("The feed\u2019s record through "+tmMD(X.to)+" \u00b7 history, never a promise"));}
+      function tmwWeek(M){
+        var mon=tmwMon(M.ym),best=TM_PK.map(function(pk,j){var wk=M.park[j].wk,lo=null,i;for(i=0;i<7;i++)if(wk[i]!=null&&(lo===null||wk[i]<lo))lo=wk[i];return {lo:lo,ds:wk.map(function(v,i){return v===lo&&lo!==null?i:-1;}).filter(function(i){return i>=0;})};}),tally=[0,0,0,0,0,0,0],top=0,tops,o,sub,five=[],c5,c4;
+        if(!best.some(function(b){return b.lo!==null;}))return null;
+        best.forEach(function(b){b.ds.forEach(function(i){tally[i]++;});});tally.forEach(function(t){if(t>top)top=t;});tops=tally.map(function(t,i){return t===top?i:-1;}).filter(function(i){return i>=0;});
+        sub=(top>=2&&tops.length===1)?TM_WDF[tops[0]]+" ran calmest at "+(top===4?"all four":tmNumW(top,1))+" parks":"Each park\u2019s own calmest weekday";
+        o=tmwHead(mon+" \u00b7 by weekday","The calmest weekday",sub,"THE NUMBER: HEADLINER AVERAGE BY WEEKDAY, IN MINUTES");
+        TM_PK.forEach(function(pk,j){var wk=M.park[j].wk,b=best[j],py=372+j*222,mx=0,i,nm=pk[1].split(" "),say;if(b.lo===null)return;
+          for(i=0;i<7;i++)if(wk[i]!=null&&wk[i]>mx)mx=wk[i];
+          o.push(tmwPan(44,py,992,208));if(nm.length>1)o.push(tmT(nm[0],70,py+54,38,TM_N.ink,700,"start",-0.8),tmT(nm.slice(1).join(" "),70,py+96,38,TM_N.ink,700,"start",-0.8));else o.push(tmT(pk[1],70,py+54,38,TM_N.ink,700,"start",-0.8));
+          say=b.ds.length===1?TM_WDF[b.ds[0]]:b.ds.length===2?TM_DOW[b.ds[0]]+" and "+TM_DOW[b.ds[1]]:tmNumW(b.ds.length)+" weekdays";
+          o.push(tmT("Calmest",70,py+146,25,TM_N.soft,500,"start"),tmT(say+" \u00b7 "+b.lo,70,py+181,29,TM_N.lv[0],700,"start",0,276));
+          for(i=0;i<7;i++){var x=362+i*94,v=wk[i],h,calm;o.push(tmT(TM_DOW[i].toUpperCase(),x+34,py+190,22,TM_N.fine,700,"middle"));if(v==null)continue;h=Math.max(10,Math.round(v/mx*96));calm=v===b.lo;
+            o.push(tmR(x,py+158-h,68,h,9,calm?TM_N.lv[0]:TM_N.bar),tmT(v,x+34,py+158-h-9,27,calm?TM_N.lv[0]:TM_N.ink,700,"middle"));}});
+        c5=M.wn.map(function(n,i){return n===5?TM_WDF[i]:null;}).filter(Boolean);c4=M.wn.filter(function(n){return n===4;}).length;
+        if(M.nd===M.n)o.push(tmT(!c5.length?"Four of every weekday":"Five "+(c5.length===1?c5[0]:c5.slice(0,-1).join(", ")+" and "+c5[c5.length-1])+(c4?", four of every other weekday":""),TM_W/2,1289,24,TM_N.fine,500,"middle",0,960));
+        return o.concat(tmwFoot(tmwLog(M)+" \u00b7 history, never a promise"));}
+      function tmwDeck(){ /* the wrap's cards in the order they are shared; a card whose read is not in hand is left out, and the cover counts what is there */
+        var M=tmwS.st==="ok"?tmwS.M:null,F,mon,cards;if(!M)return null;F=tmwF(M);mon=tmwMon(M.ym);
+        cards=[{id:"cover",nm:"Cover",L:null},{id:"how-it-ran",nm:"How it ran",L:tmwRan(M,F)},{id:"park-by-park",nm:"Park by park",L:tmwParks(M,F)},{id:"longest-lines",nm:"The longest lines",L:tmwLines(M)},{id:"most-time-down",nm:"Most time down",L:tmwDown(M)},{id:"refurbishments",nm:"Refurbishments",L:tmwRefurb(M)},{id:"calmest-weekday",nm:"The calmest weekday",L:tmwWeek(M)}].filter(function(c){return c.id==="cover"||c.L;});
+        cards[0].L=tmwCover(M,F,cards.length);
+        return {key:"WRAP",wrap:1,nm:mon+", wrapped",mon:mon+" "+M.ym.slice(0,4),title:"RideCue \u2014 "+mon+", wrapped",stem:"ridecue-"+mon.toLowerCase()+"-wrapped-",cards:cards};}
+      /* --- the wrap's door: a sub-chapter of the Highlights, under This Month's - Last Month, its cards in a row; a card opens the deck at that card --- */
+      function tmwDoorHTML(){ /* the chapter is on the page once the month is wrapped; while the month is being read, or when its last day is not on file yet, there is no chapter (the page is painted again when the model lands) */
+        var mon,D;tmwLoad(function(){if(tmwS.st==="ok"&&active&&curTab==="hl"&&$id("hiJump"))pwHiRepaint();});
+        D=tmwDeck();if(!D)return "";mon=tmwMon(tmwS.ym);
+        return pwHiCh("W","Last Month",mon+", wrapped",D.cards.length,["card","cards"])+'<div class="tm-drow"><div class="tm-wcv">'+D.cards.map(function(c,i){return '<button type="button" class="tm-wv" data-tmw="'+i+'" aria-label="'+esc(mon+", wrapped: open "+c.nm)+'"><canvas width="216" height="288"></canvas><span>'+esc(c.nm)+'</span></button>';}).join("")+'</div></div>';}
+      function tmwDoorWire(root){
+        var bs=root?root.querySelectorAll(".tm-wv"):[],D,sig;if(!bs.length)return;D=tmwDeck();if(!D)return;sig=D.mon+"|"+D.cards.map(function(c){return c.id;}).join(",")+"|"+((typeof pwLv!=="undefined"&&pwLv&&pwLv.a&&pwLv.a.w12)?pwLv.a.w12.to:"");
+        Array.prototype.forEach.call(bs,function(b){var i=+b.getAttribute("data-tmw"),cv=b.querySelector("canvas"),c=D.cards[i],k,o,x;if(!c||!cv)return;
+          b.addEventListener("click",function(){tmOpen("WRAP",i);});
+          k=tmwCv[c.id];if(!k||k.sig!==sig){o=document.createElement("canvas");o.width=216;o.height=288;x=o.getContext("2d");x.scale(.2,.2);tmPaint(x,c.L,null);k=tmwCv[c.id]={sig:sig,cv:o};}
+          cv.getContext("2d").drawImage(k.cv,0,0);});}
+      /* ===== end 0728qt THE MONTH, WRAPPED ===== */
       /* ===== end 0728ql THIS MONTH: THE MONTH ENGINE ===== */
       function pwHiDraw(ctx,D){ /* the family frame and the footer are drawCard's bytes (the 36 px mat, the navy field, the mark and wordmark, the kicker at the right, ONE FOOTER HAND); the middle is the summary's own picture */
       var W=D.W,H=D.H,C=PW_CARD_ALT,L=94,R=W-94,CW=R-L,fy=H-36-86,i,j,y,P,n;
