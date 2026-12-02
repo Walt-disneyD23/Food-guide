@@ -3493,7 +3493,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver">1.1<small id="setBuild">build 0728rb</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rc</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -3995,10 +3995,19 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     p.classList.remove("show");sc.classList.remove("show");
     setTimeout(function(){if(!p.classList.contains("show")){p.setAttribute("hidden","");sc.setAttribute("hidden","");}},290);
     document.body.classList.remove("set-open");$("setBtn").classList.remove("active");}
+  /* 0728rc THE LABEL READS THE SHELL (V-B, put to the owner Nov 3-4, 2026; asked again Dec 2, 2026, 1:52 PM as App Store 1.2 nears: the row's "1.1" was a literal in the page, so a 1.2 build would still have read 1.1 - LABELS MOVE WITH VALUES). The Version row's number is the shell's own word: the App plugin's getInfo() where the shell carries it, else a "RideCue/x.y" tag the shell appends to its user agent. Where neither speaks - the open web, and a shell older than 1.2 - no number is printed and the build stamp stands alone, still the scoreboard. A reader that throws or answers anything but a dotted number prints nothing */
+  function setVerRead(done){var ua9=function(){try{var m=/(?:^|\s)RideCue\/(\d+(?:\.\d+){1,2})(?:\s|$)/.exec(String(navigator.userAgent||""));return m?m[1]:"";}catch(e){return "";}};
+    try{var C=window.Capacitor;
+      if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.isPluginAvailable&&C.isPluginAvailable("App")&&C.Plugins&&C.Plugins.App&&typeof C.Plugins.App.getInfo==="function"){
+        C.Plugins.App.getInfo().then(function(i){var v=String((i&&i.version)||"");done(/^\d+(?:\.\d+){1,2}$/.test(v)?v:ua9());},function(){done(ua9());});return;}
+    }catch(e){}
+    done(ua9());}
+  function setVerPaint(){var el=$("setVer");if(!el)return;setVerRead(function(v){el.textContent=v||"";});}
   function openSetSheet(){closeStatusPop();closeIgSheet(); /* 0724q: one sheet at a time — the shared set-open lock stays honest */
     var p=$("setPop"),sc=$("setScrim");
     p.removeAttribute("hidden");sc.removeAttribute("hidden");sheetEdge(p); /* 0728kf: a re-opened Settings keeps its scroll, so the plate is read at the open */
     if(typeof mrNotifPaint==="function"){var sn9=$("setNotif");if(sn9)setOn(sn9,!!(settings.notif&&notifGranted()));} /* 0728kw: the row reads the one state at the open */
+    setVerPaint(); /* 0728rc: the Version row asks the shell at the open */
     var sd9=$("setDnup");if(sd9)setOn(sd9,!!settings.dnup);var st9=$("setOtd");if(st9)setOn(st9,!!settings.otd);setDnupFace();setGoPaint(); /* 0728ld: the two rows read their state at the open, like the master; 0728le: the blanket's face too; 0728lf: the GO NOW row and its scope */
     requestAnimationFrame(function(){p.classList.add("show");sc.classList.add("show");});
     document.body.classList.add("set-open");$("setBtn").classList.add("active");}
@@ -10179,7 +10188,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(C)h+='<div class="pw-alm-key kt"><span class="kc k1"><b><i></i>Light</b><em>'+C[0]+' and under</em></span><span class="kc k2"><b><i></i>Moderate</b><em>'+(C[0]+1)+'\u2013'+C[1]+'</em></span><span class="kc k3"><b><i></i>Busy</b><em>'+(C[1]+1)+'\u2013'+C[2]+'</em></span><span class="kc k4"><b><i></i>Packed</b><em>'+(C[2]+1)+' and up</em></span></div>'; /* the key prints the park's own ruler, in the ruled reading: Light is the first figure and under */
     var hasLg=D.some(function(q){return q.lg;}),hasAh=D.some(function(q){return !q.lg&&q.b!=null;}),ps=esc(ccPoss(p)); /* EVERY RENDERED CLAUSE EARNS ITS SLOT: a finished month explains no pips, a month ahead explains no figure, and Today is in the key only on its own month */
     var lg=(ym===cur)?'<span class="lgx"><i><b class="sw"></b></i>Today</span>':'',lgr8=[]; /* 0728qz: the marks a tile wears - today's fill, a logged day's figure, the pips of a typical day - are ONE centered line under the band key, each mark with its name (EVERY RENDERED CLAUSE EARNS ITS SLOT holds: Today on its own month, the figure where a day is logged, the pips where a day is ahead). Was: a left-set note (cc-kl) and, under it, small rows for Today and the nights */
-    if(hasLg)lg+='<span class="lgx"><b class="nvk">27</b>Logged: the headliner average, min</span>';
+    if(hasLg)lg+='<span class="lgx"><b class="nvk">'+Math.round(D.filter(function(q){return q.lg;})[0].v)+'</b>Logged: the headliner average, min</span>' /* 0728rc THE KEY WEARS THE MONTH'S OWN FIGURE (ruled Dec 2, 2026, 9:06 AM): the example figure is the month's own first logged day, the same number its tile wears - was a fixed 27, a number a first-time reader could look for on the grid and not find */;
     if(hasAh)lg+='<span class="lgx"><span class="pp"></span>Typical for a day like it</span>';
     if(pset["\ud83c\udf83"]&&!wgl8["\ud83c\udf83"])lgr8.push('<div class="ev"><i><span class="em">\ud83c\udf83</span></i><span>Halloween party night</span><small>select nights</small></div>'); /* a night the tiles mark that has no row of its own joins What's on, in its row grammar (0728qx's rule on Hours & events) */
     if(pset["\ud83c\udf84"]&&!wgl8["\ud83c\udf84"])lgr8.push('<div class="ev"><i><span class="em">\ud83c\udf84</span></i><span>Christmas party night</span><small>select nights</small></div>');
