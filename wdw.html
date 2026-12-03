@@ -264,7 +264,7 @@
   /* 0728fw: .pw-typl retired with its label (the legend names) */
   .pw-legend .pw-typk::before{content:"";display:inline-block;width:14px;border-top:1.5px dashed var(--pwh-sub);margin-right:4px;vertical-align:middle}
   /* 0728gc THE STAR IS ENOUGH (owner-ruled on the glass, Oct 12: "a starred ride highlights the whole row… I think the gold star is enough"): the starred row's fill and outline retire; the row's colour is the wait's alone. */
-  .ride.rs-on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow-sm)}
+  .ride.rc-press,.td-sl.rc-press,.rc-press.rc-press.ux-card{background:var(--accent-soft);transition:none} /* 0728ri EVERY ROW ANSWERS THE FINGER: the park list's row, Today's row and the Live shows lead fill inside their own borders. 0728gc's outline (.rs-on) is retired with it: it went on as the sheet opened, so the sheet's dim hid it (owner glass Dec 3, 12:01 PM, IMG_8437) */
   .mr-bell.sh-on,.flagbtn.sh-on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),0 0 0 3.5px var(--accent)} /* 0728gv THE BELL ANSWERS THE TAP (owner-ruled R-2): the halo on the bell whose sheet is open, both surfaces */ /* 0728gc THE OUTLINE ANSWERS THE TAP (owner's idea, Oct 12): the row you tapped wears the accent outline while its sheet is open, and gives it back when the sheet closes */
   .ride .wt{font-family:var(--font-display);font-weight:700;font-size:var(--fs-wait);line-height:1;
     font-variant-numeric:tabular-nums;min-width:60px;text-align:center;color:var(--closed)}
@@ -1250,8 +1250,8 @@
   .hl-bar{flex:1;min-width:0} .hl-bar i{display:block;height:8px;border-radius:999px} .hl-row .pf-now{font-size:var(--fs-title);margin-left:auto;white-space:nowrap}
   /* 0728rg THE LINE IS A DOOR (sheet 661): a ride's row on Hot lines opens its sheet, as its row does on every other list; the tapped row wears the outline (0728gc's answer, drawn clear of the row's words); L-B: one closing line when the six rows stop inside a tie */
   .hl-row[data-rs]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .hl-row.hl-press{background:var(--accent-soft);box-shadow:0 0 0 7px var(--accent-soft);border-radius:8px;border-color:transparent} /* 0728rh THE ROW ANSWERS THE FINGER (P-A, sheet 664; a trial on Hot lines): the row fills with the soft accent while the finger is down and until its sheet covers it. 0728rg's outline on this row is retired: it was put on as the sheet opened, so the sheet's own dim hid it */
-  .hl-row.hl-press+.hl-row,.hl-row.hl-press+.hl-more{border-top-color:transparent}
+  .hl-row.rc-press,.mr-rw.rc-press.rc-press,.ux-row.rc-press{background:var(--accent-soft);box-shadow:0 0 0 7px var(--accent-soft);border-radius:8px;border-color:transparent!important} /* 0728rh THE ROW ANSWERS THE FINGER (P-A, sheet 664; the trial on Hot lines) · 0728ri EVERY ROW ANSWERS THE FINGER (sheet 666; owner-ruled Thu Dec 3, 2026, 12:40 PM: "Sounds good let's do it"): a row that opens a sheet fills with the soft accent while the finger is down and until its sheet covers it. A row in a list - Hot lines, My Rides, Live shows - takes the fill a little past its own edges and gives up its hairlines; a row that is its own card (below) takes it inside its border */
+  .hl-row.rc-press+.hl-row,.hl-row.rc-press+.hl-more,.mr-rw.rc-press+.mr-rw,.ux-row.rc-press.rc-press+.ux-row{border-top-color:transparent}
   .hl-more{padding:10px 2px 4px;border-top:1px solid var(--line);font-size:var(--fs-title);font-weight:600;color:var(--muted)}
 
   .state{text-align:center;padding:54px 20px;color:var(--muted)}
@@ -3517,7 +3517,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rh</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728ri</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5165,6 +5165,17 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
      the transient no-base beat it rides the Hot lines head so scope never
      vanishes. hlScope keeps its persisted life (the Jul-10 re-feel note
      stands - session-only remains a two-line change). */
+  function rcPress(w,go){ /* 0728ri EVERY ROW ANSWERS THE FINGER - the one binder for every row that opens a sheet (the park lists, Hot lines, Today, My Rides, Live shows). w the row, go what its tap opens. The finger down tints the row after 80 ms - a scroll that starts sooner never tints it - and a finger that travels 10 px, a cancelled touch or a lift that brings no tap leaves it plain. A tap tints at once, opens 110 ms later and drops the tint 320 ms after that; taps that land meanwhile are ignored. A control of its own inside the row (a star, a bell, a tick, a grip) is not the row: it neither tints nor opens. Enter and Space open at once */
+    var t=null,x=0,y=0,busy=false;
+    function own(ev){var c=(ev.target&&ev.target.closest)?ev.target.closest('button,a,input,select,[role="button"],.st,[data-tdpx]'):null;return !!c&&c!==w&&w.contains(c);}
+    function off(){clearTimeout(t);t=null;w.classList.remove("rc-press");}
+    w.addEventListener("touchstart",function(ev){var p=ev.touches&&ev.touches[0];if(!p||busy||own(ev))return;x=p.clientX;y=p.clientY;clearTimeout(t);t=setTimeout(function(){t=null;w.classList.add("rc-press");},80);},{passive:true});
+    w.addEventListener("touchmove",function(ev){var p=ev.touches&&ev.touches[0];if(p&&!busy&&(Math.abs(p.clientX-x)>10||Math.abs(p.clientY-y)>10))off();},{passive:true});
+    w.addEventListener("touchcancel",function(){if(!busy)off();},{passive:true});
+    w.addEventListener("touchend",function(){if(!busy)setTimeout(function(){if(!busy)off();},350);},{passive:true}); /* a lift that brings no tap leaves no tint behind */
+    w.addEventListener("click",function(ev){if(busy||own(ev))return;busy=true;clearTimeout(t);t=null;w.classList.add("rc-press");setTimeout(function(){go();setTimeout(function(){busy=false;w.classList.remove("rc-press");},320);},110);});
+    w.addEventListener("keydown",function(ev){if((ev.key==="Enter"||ev.key===" ")&&!own(ev)){ev.preventDefault();go();}});
+  }
   function lvHead(k,t,r){return '<div class="lv-ch"><div class="lv-l"><div class="lv-kick">'+k+'</div><div class="lv-ttl">'+t+'</div></div>'+(r?'<div class="lv-r">'+r+'</div>':'')+'</div>';} /* 0728lj LIVE GETS CHAPTERS: the one chapter head - kicker, title, and what rides the title's line (a legend, a Share door) */
   function renderCrowdPulse(){
     var el=document.getElementById("cpCard");if(!el)return;
@@ -5186,15 +5197,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     el.innerHTML=(feed?'<section class="lv-box b-horn">'+feed+'</section>':'')+'<section class="lv-box b-flame">'+lvHead(tabs,'Hot lines'+((typeof ptNm==="function")?ptNm(hlScope):""),items.length?'<button class="lv-shr hl-share" type="button" aria-label="Share Hot lines"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></button>':'')+'<div class="favcard pg-list">'+(feed?'':seg)+body+'</div></section>'; /* 0728qw: each chapter in its own box - Callouts (when it speaks), then Hot lines */ /* 0728lj H-A: the lens switch sits in the kicker seat */
     el.querySelectorAll(".hl-tab").forEach(function(b){b.addEventListener("click",function(){
       hlLens=b.getAttribute("data-lens");renderCrowdPulse();});});
-    el.querySelectorAll(".hl-row[data-rs]").forEach(function(w){ /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) · 0728rh THE ROW ANSWERS THE FINGER (owner glass 12:01 PM: "there is no feedback on the tap"; P-A ruled 12:15 PM on sheet 664, a trial on these rows first): the row is tinted 80 ms after the finger lands - a scroll that starts sooner never tints it - and loses the tint if the finger travels; a tap shows the tint, and 110 ms later the sheet opens over it. The keyboard opens at once */
-      var go9=function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"));},t9=null,x9=0,y9=0,busy9=false;
-      function off9(){clearTimeout(t9);t9=null;w.classList.remove("hl-press");}
-      w.addEventListener("touchstart",function(ev){var p=ev.touches&&ev.touches[0];if(!p||busy9)return;x9=p.clientX;y9=p.clientY;clearTimeout(t9);t9=setTimeout(function(){t9=null;w.classList.add("hl-press");},80);},{passive:true});
-      w.addEventListener("touchmove",function(ev){var p=ev.touches&&ev.touches[0];if(p&&!busy9&&(Math.abs(p.clientX-x9)>10||Math.abs(p.clientY-y9)>10))off9();},{passive:true});
-      w.addEventListener("touchcancel",function(){if(!busy9)off9();},{passive:true});
-      w.addEventListener("touchend",function(){if(!busy9)setTimeout(function(){if(!busy9)off9();},350);},{passive:true}); /* a lift that brings no tap leaves no tint behind */
-      w.addEventListener("click",function(){if(busy9)return;busy9=true;clearTimeout(t9);t9=null;w.classList.add("hl-press");setTimeout(function(){go9();setTimeout(function(){busy9=false;w.classList.remove("hl-press");},320);},110);});
-      w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go9();}});}); /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) */
+    el.querySelectorAll(".hl-row[data-rs]").forEach(function(w){rcPress(w,function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"));});}); /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM; ruled 11:21 AM on sheet 661) · 0728rh the trial of the press answer on these rows (P-A, 12:15 PM) · 0728ri: the one binder */ /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) */
     var hs9=el.querySelector(".hl-share");if(hs9)hs9.addEventListener("click",function(){hlShare();}); /* 0728rg: the share door on the title's line, where Callouts' sits (S-A) */ /* 0728rh: the re-seat of the outline left this room with the outline */
     el.querySelectorAll("[data-cpscope]").forEach(function(b){b.addEventListener("click",function(){ /* scoped binder - the 0719r lesson; hlScope keeps its name + persistence */
       hlScope=b.getAttribute("data-cpscope");store.set("hlScope",hlScope);renderCrowdPulse();});});
@@ -5310,7 +5313,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     el.querySelectorAll('[data-uxall]').forEach(function(b){b.addEventListener("click",function(){uxState.all=this.getAttribute("data-uxall")==="1";store.set("uxAll",uxState.all);renderUpNext();});});
     var mo=el.querySelector(".ux-more");if(mo)mo.addEventListener("click",function(){uxState.open=!uxState.open;renderUpNext();});
     var ush=el.querySelector(".ux-share");if(ush)ush.addEventListener("click",function(){uxShareCard();});
-    el.querySelectorAll("[data-rs]").forEach(function(uxd9){var go9=function(){if(typeof rsOpen==="function")rsOpen(uxd9.getAttribute("data-rs"));};uxd9.addEventListener("click",go9);uxd9.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go9();}});}); /* 0728np THE SHOW'S ROW IS A DOOR ON UP NEXT TOO (owner glass Sun Nov 15, 2026, 7:52 AM: "they don\u2019t have to go back to the park then scroll down to shows"; ruled 7:58 AM: "Good with all those leans \u2026 Nothing new invented"): the lead's card, each row and a Just Started row open the show's own sheet (rsOpen) - its bell and its share glyph are the sheet's, as from a park's page; no chevron, as the park rows wear none */
+    el.querySelectorAll("[data-rs]").forEach(function(uxd9){rcPress(uxd9,function(){if(typeof rsOpen==="function")rsOpen(uxd9.getAttribute("data-rs"));});}); /* 0728ri: the one binder */ /* 0728np THE SHOW'S ROW IS A DOOR ON UP NEXT TOO (owner glass Sun Nov 15, 2026, 7:52 AM: "they don\u2019t have to go back to the park then scroll down to shows"; ruled 7:58 AM: "Good with all those leans \u2026 Nothing new invented"): the lead's card, each row and a Just Started row open the show's own sheet (rsOpen) - its bell and its share glyph are the sheet's, as from a park's page; no chevron, as the park rows wear none */
   }
 
   /* ===== 0728ec THE UP NEXT SHARE CARD (UpNext-Card-Spec R1\u2013R8, owner-ruled Oct 3; the six open items ruled Oct 4 on upnext-real-mock.html from his 12:46 PM frames).
@@ -12414,7 +12417,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
   function rsOpen(rid){
     if(!roster[rid])return;
     if(!rsEl){rsEl=document.createElement("div");rsEl.id="rsHost";document.body.appendChild(rsEl);}
-    rsId=rid;rsData=undefined;rsY=undefined;rsOpenAt=Date.now();rsMark(); /* 0728jv THE SHEET FINISHES ITS SLIDE: the open stamps its clock; a repaint inside the slide waits for it */
+    rsId=rid;rsData=undefined;rsY=undefined;rsOpenAt=Date.now(); /* 0728ri: the outline is retired - the row answers before the sheet (rcPress) */ /* 0728jv THE SHEET FINISHES ITS SLIDE: the open stamps its clock; a repaint inside the slide waits for it */
     var leaf9=(roster[rid].kind==="show"||roster[rid].kind==="walk");
     if(!leaf9){rpEnsureDigs();if(typeof tyEnsureSched==="function")tyEnsureSched();rsHold=true;try{rsFetch();}finally{rsHold=false;}} /* 0728jw THE SHEET OPENS WHOLE (owner glass 3:19 PM Nov 3: "bounces up half way, pauses quickly, then finishes" - the slide and the grow were still two motions): the day is asked for BEFORE the first paint; the Wrap's fresh cache answers synchronously, so the sheet's first paint already holds the chart and slides up once at its full height. Only a true fetch takes the short-then-grow path */
     rsPaint(true);rsWarm(); /* 0728kc: the open warms the copy for the next tap too */
@@ -12422,17 +12425,13 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     clearInterval(rsPoll); /* 0728jw: the fetch moved above the first paint */
     if(!rpDigs){var n9=0;rsPoll=setInterval(function(){n9++;if(rsId!==rid||n9>20){clearInterval(rsPoll);return;}if(rpDigs){clearInterval(rsPoll);rsFetch();}},500);} /* the read and the typical line arrive with the day ledger */
   }
-  function rsMark(){ /* 0728gc: the tapped row's outline, re-seated after every Live render */
-    try{var L=document.querySelectorAll(".ride[data-rs]"),i;for(i=0;i<L.length;i++)L[i].classList.toggle("rs-on",!!rsId&&L[i].getAttribute("data-rs")===rsId);}catch(e){}
-  }
+  /* 0728ri EVERY ROW ANSWERS THE FINGER: rsMark (0728gc THE OUTLINE ANSWERS THE TAP) is retired. Its outline went on as the sheet opened and sat behind the sheet's dim; the press tint answers the finger itself */
   var rsOpenAt=0,rsGrowT=null,rsHold=false; /* 0728jv: the open's clock; the pending repaint. 0728jw: the open holds the fetch's paint */
-  function rsClose(){rsId=null;rsTok++;clearInterval(rsPoll);clearTimeout(rsGrowT);rsGrowT=null;if(rsEl)rsEl.innerHTML="";rsMark();}
+  function rsClose(){rsId=null;rsTok++;clearInterval(rsPoll);clearTimeout(rsGrowT);rsGrowT=null;if(rsEl)rsEl.innerHTML=""; /* 0728ri: no outline to clear */}
   function rsBind(scope){ /* every Live render re-binds its rows; an open sheet repaints so its wait and its read keep up with the poll */
     if(scope===rsEl)return;
-    Array.prototype.forEach.call(scope.querySelectorAll(".ride[data-rs]"),function(el){
-      el.addEventListener("click",function(){rsOpen(el.getAttribute("data-rs"));});
-      el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();rsOpen(el.getAttribute("data-rs"));}});});
-    if(rsId){rsMark();rsPaint();}
+    Array.prototype.forEach.call(scope.querySelectorAll(".ride[data-rs]"),function(el){rcPress(el,function(){rsOpen(el.getAttribute("data-rs"));});}); /* 0728ri: the one binder */
+    if(rsId)rsPaint(); /* 0728ri: no outline to re-seat */
     if(mrShId)mrShMark(mrShId); /* 0728gv: Live re-renders on every poll while the rule sheet is up \u2014 the halo is re-seated as rs-on is */
   }
   function starTap(id){ /* 0728hm ONE ORGAN, TWO DOORS (THE STAR ROUND, owner-ruled S-E + U-1, Oct 16): the star's one path — star, or un-star with its rule, reminder and watch (breadcrumbed, undoable, the Today seat following) — called by Live's .star button AND My Rides' ★ (bindMyRides). The body is 0719w's, moved whole; nothing here changed hands. */
@@ -13200,7 +13199,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       tdQ=tdq.value;var q2=tdQ.trim().toLowerCase();
       el.querySelectorAll(".td-rrow").forEach(function(rw){rw.style.display=(!q2||rw.textContent.toLowerCase().indexOf(q2)>=0)?"":"none";});});
     var tdd=el.querySelector(".td-done");if(tdd)tdd.addEventListener("click",function(){tdPk=false;renderTodayPage();});
-    el.querySelectorAll("[data-tdpd]").forEach(function(b){b.addEventListener("click",function(){
+    el.querySelectorAll("[data-tdpd]").forEach(function(b){rcPress(b,function(){ /* 0728ri: the one binder - the tick, the grip and a badge's \u2715 keep their own taps */
       var rid=b.getAttribute("data-tdpd");
       if(typeof rsOpen==="function"){rsOpen(rid);return;} /* 0728ju S-A THE TODAY ROW OPENS THE RIDE SHEET (owner-ruled Tue Nov 3, 2026, 1:37 PM: "so they're not jumping around between different boards while walking in the park"): body -> ride sheet, as Live and My Rides (M-1); the pin is a door inside it. The Plan page's trip-day rows keep the pin tap - the sheet is about today */
       var p0=tdPins(tr||tyT(),ds)[rid]||null;
@@ -13764,7 +13763,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     each(".mr-chip",function(b){b.addEventListener("click",function(){if(b.classList.contains("dim"))return;mrLens=b.getAttribute("data-p");renderMyRidesPage();mrPinLand();});}); /* 0728jg: the lens lands under the row */
     each(".mr-clear",function(b){b.addEventListener("click",function(ev){ev.stopPropagation();var id=b.getAttribute("data-id");clearedTs[id]=Date.now();saveClearedTs();delete resolved[id];saveResolved();updateAlertBadge();renderMyRidesPage();});});
     var ca=el.querySelector("[data-clrall]");if(ca)ca.addEventListener("click",function(ev){ev.stopPropagation();var nw=Date.now();Object.keys(resolved).forEach(function(id){clearedTs[id]=nw;});saveClearedTs();resolved={};saveResolved();updateAlertBadge();renderMyRidesPage();}); /* 0721e: still the hand-clear law - just the whole hand */
-    each(".mr-rw[data-rs]",function(w){w.addEventListener("click",function(ev){if(ev.target&&ev.target.closest&&(ev.target.closest(".mr-bell")||ev.target.closest(".st")))return;rsOpen(w.getAttribute("data-rs"));});}); /* 0728hm: the ★ is fenced off the body tap as the bell is */
+    each(".mr-rw[data-rs]",function(w){rcPress(w,function(){rsOpen(w.getAttribute("data-rs"));});}); /* 0728ri: the one binder - it fences the bell and the \u2605 off the body's tap, as this line did */ /* 0728hm: the ★ is fenced off the body tap as the bell is */
     each(".mr-rw .st",function(st){st.addEventListener("click",function(ev){ev.stopPropagation();var w=st.closest(".mr-rw");if(w)starTap(w.getAttribute("data-rs"));});}); /* 0728hm U-1 (owner-ruled Oct 16): the ★ on My Rides un-stars — Live's own path (starTap): the rule, the reminder and the watch go with it, the toast offers Undo */ /* 0728gs M-1: the body is the ride sheet's door (0720z's pill door retired \u2014 the bell opens the rule sheet) */
     var lg=el.querySelector(".mr-log");if(lg)lg.querySelector(".hd2").addEventListener("click",function(){mrLogOpen=!mrLogOpen;lg.classList.toggle("open",mrLogOpen);});
     if(lg)lg.querySelectorAll(".mr-dayhd.fold").forEach(function(h){h.addEventListener("click",function(){ /* 0721u pick B: tap a day header to fold/unfold; state keyed by date, poll-rebuild safe */
