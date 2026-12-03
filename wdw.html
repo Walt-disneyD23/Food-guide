@@ -2223,6 +2223,21 @@
   .hi-tile.wide .k{grid-column:1/-1}
   .hi-tile.wide .mini{display:flex;align-items:flex-end;gap:2px;height:74px;align-self:end;margin-bottom:2px}
   .hi-tile.wide .mini i{flex:1;border-radius:2px 2px 1px 1px;display:block}
+  /* 0728rf YESTERDAY'S REPORTS FOLD INTO TILES (Y-A, sheet 656): the chapter's grid is one column of wide tiles; each tile's own small picture sits where Typical day's bars sit */
+  .hi-grid.hi-yd{grid-template-columns:1fr}
+  .hi-yd .hi-tile.wide{grid-template-columns:1.35fr 1fr;min-height:118px}
+  .hi-tile .v.lg{font-size:34px}
+  .hi-ybars{display:flex;align-items:flex-end;gap:7px;height:78px;align-self:end}
+  .hi-ybars.two{padding:0 18%}
+  .hi-ybars>span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .hi-ybars b{font-family:var(--font-display);font-weight:800;font-size:13px;line-height:1;margin-bottom:3px;font-variant-numeric:tabular-nums}
+  .hi-ybars b.typ{color:var(--muted)}
+  .hi-ybars i{display:block;width:100%;border-radius:4px 4px 2px 2px}
+  .hi-ybars i.typ{background:var(--line)}
+  .hi-ybars em,.hi-ytp small{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.06em;color:var(--muted);margin-top:4px;text-transform:uppercase;white-space:nowrap}
+  .hi-ytp{align-self:end;margin-bottom:2px}
+  .hi-ytp .hi-tape{display:block;margin-top:0}
+  .hi-ytp small{display:flex;justify-content:space-between}
   .hi-tile.wide>span:nth-of-type(3){align-self:end}
   .hi-wdl{display:flex;gap:7px;margin-top:6px}.hi-wdl span{flex:1;text-align:center;font-size:var(--fs-micro);font-weight:700;letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase}
   .hi-mn{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line)}
@@ -3497,7 +3512,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728re</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rf</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -15911,7 +15926,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         (typeof tmwDoorHTML==="function"?tmwDoorHTML():"")+ /* 0728qt THE MONTH, WRAPPED: Last Month's chapter under This Month's - a sub-chapter too; it is there once the month's last day is on file */
         pwHiCh(0,"Yesterday",pwHiWd(yd)+" · Final");
       if(g){var m=pwHiDayModel(g),deals=pwHiDeals(g,yd);
-        html+=pwHiReceiptHTML(m,yd)+pwHiDealHTML(deals,yd)+pwHiDownHTML(m,yd);
+        html+=pwHiYdTiles(m,deals,pwHiReceiptHTML(m,yd)+pwHiDealHTML(deals,yd),pwHiDownHTML(m,yd)); /* 0728rf: Yesterday's three reports are tiles too; the reports wait in the stow */
         if(deals===null)pwHiBaseWait();}
       else html+=pwHiQuiet("Not enough data logged for this day yet.");
       var mt=pwHiTiles(C,pwHiMonthHTML(C)),wt=pwHiTiles(C,pwHiWeeksHTML(C)); /* 0728nd THE TAB BECOMES TILES (P-C): the summaries are built as ever; a chapter shows a tile for each and keeps the summaries in its stow, for the sheet */
@@ -16661,7 +16676,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     function pwHiWeeksHTML(C){var W=pwHiWeeksModel(C);if(!W.days.length)return pwHiQuiet("Not enough days on file yet.");return pwHiDayByDayHTML(C)+pwHiGoFirstHTML(C)+pwHiEarlyHTML(C)+pwHiThenNowHTML(C)+pwHiTypicalHTML(C);} /* 0728ph: Go first or go last in Morning or night's seat */ /* 0728pe: Typical day last - its wide tile sits under the two */
     function pwHiRepaint(){var y=null;try{y=window.ppShl().scrollTop;}catch(e){}pwHiRender();if(y!=null){try{window.ppShl().scrollTop=y;}catch(e){}pwHiSync();}}
     /* ===== 0728nd THE TAB BECOMES TILES; A TILE OPENS ITS SUMMARY IN A SHEET (P-C · K-A · S-A · G-B · D-A · W-A) ===== */
-    var PW_HI_TK={top5:"Five longest lines",mdown:"Most time down",wd:"Day by day",mn:"Go first or go last",ee:"Early Entry payoff",tn:"Then and now",td:"Typical day",lvx:"Two extremes",lvbw:"Best weekday",lvll:"Five longest lines",lvdn:"Most time down",lvmo:"Month by month",lvrf:"Refurbishment log",lvtn:"Then and now"};PW_SETS.forEach(function(S){PW_HI_TK["set"+S.k]=S.alone||S.name;}); /* 0728pv: a set whose name leans on its article says it where the name stands alone (alone: "The big ones") */ /* 0728ps: each set's tile and sheet say the set's own name, from the table */
+    var PW_HI_TK={receipt:"The day’s receipt",deal:"Best deal of the day",down:"Down the longest",top5:"Five longest lines",mdown:"Most time down",wd:"Day by day",mn:"Go first or go last",ee:"Early Entry payoff",tn:"Then and now",td:"Typical day",lvx:"Two extremes",lvbw:"Best weekday",lvll:"Five longest lines",lvdn:"Most time down",lvmo:"Month by month",lvrf:"Refurbishment log",lvtn:"Then and now"};PW_SETS.forEach(function(S){PW_HI_TK["set"+S.k]=S.alone||S.name;}); /* 0728pv: a set whose name leans on its article says it where the name stands alone (alone: "The big ones") */ /* 0728ps: each set's tile and sheet say the set's own name, from the table */
     function pwHiWdV(r){return r.wd.map(function(a){if(!a.length)return null;var s=0;a.forEach(function(x){s+=x;});return Math.floor(s/a.length+0.5);});}
     function pwHiFace(C,key){ /* A TILE'S HEADLINE FIGURE comes from its summary's own model, in the summary's own words: {v, u the unit, b the band, s its two lines}. Level rows are named as the summary's sentence names them and drop the day (SUPERLATIVES SHOW TRUE WINNERS). D-A: Day by day leads with the picked ride's calmest weekday average */
       var m,w,r,v,lo=-1,hi=-1,i,DF=["Mondays","Tuesdays","Wednesdays","Thursdays","Fridays","Saturdays","Sundays"];
@@ -16689,6 +16704,24 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       if(key==="tn"){var t7=pwTnModel(C);if(!t7||!t7.n)return null;var b7=t7.bigS?t7.S.length:t7.L.length,a7=t7.S.length+t7.L.length; /* 0728pi: the bigger side's count; a quiet month says how few moved */
         return a7<3?{v:a7,u:"",b:"",s:[a7===1?'ride moved':'rides moved','little has changed']}:{v:b7,u:"",b:"",s:[(b7===1?'ride ':'rides ')+(t7.bigS?'shorter':'longer'),'than a month ago']};}
       return null;
+    }
+    function pwHiYdTiles(m,deals,hA,hD){ /* 0728rf YESTERDAY'S REPORTS FOLD INTO TILES (Y-A, owner-ruled Thu Dec 3, 2026, 8:45 AM on sheet 656: "Love YA as well! Definitely my pick"; the sheet a tap opens ruled 8:49 AM on sheet 657: "Looks great, let’s build"). Three wide tiles, one a row, each read from its report's own model: the number, what it is, and a small picture of the report - the four parks' highest waits, the deal beside its typical, the day's tape. The reports are built as ever (hA the receipt and the deal, hD down the longest) and wait in the stow for the sheet. Level parks are named together (SUPERLATIVES SHOW TRUE WINNERS); a report with nothing to show keeps its tile - a dash and the report's own words - and still opens. The tape runs 8 AM to 11 PM, as in the report, and says so. Not chosen: Y-B the share card's thumbnail on the tile; Y-C one strip of the three cards */
+      var PC={"Magic Kingdom":"MK","EPCOT":"EP","Hollywood Studios":"HS","Animal Kingdom":"AK"},t="",ps,k,w,d,r,tp,tm;
+      function bg(x){return pwHiBand(x).replace("hi-","hi-bg-");}
+      function tile(key,b,v,s,mn,lg){return '<button type="button" class="hi-tile wide" data-hk="'+key+'"><span class="go" aria-hidden="true">›</span><span class="k">'+PW_HI_TK[key]+'</span><span><span class="v '+(b||'hi-none')+(lg?' lg':'')+'">'+v+'</span><span class="s">'+s.join('<br>')+'</span></span>'+(mn||'')+'</button>';}
+      if(m.parks.length){ps=m.parks.filter(function(p){return p.peak===m.top;});k=ps.length;
+        t+=tile("receipt",pwHiBand(m.top),m.top+'<small>m</small>',[k===1?esc(ps[0].park):k===2?esc(ps[0].park)+' and '+esc(ps[1].park):k+' parks','highest wait that held 25+ min'],
+          '<span class="hi-ybars" aria-hidden="true">'+MAIN.map(function(p){var x=m.parks.filter(function(q){return q.park===p;})[0];return '<span>'+(x?'<b class="'+pwHiBand(x.peak)+'">'+x.peak+'</b><i class="'+bg(x.peak)+'" style="height:'+Math.max(4,Math.round(46*x.peak/m.top))+'px"></i>':'<b class="hi-none">–</b>')+'<em>'+PC[p]+'</em></span>';}).join("")+'</span>');}
+      else t+=tile("receipt","",'–',['No wait held 25+ minutes']);
+      if(deals===null)t+=tile("deal","",'–',['Typical waits haven’t loaded yet.']);
+      else if(!deals.length)t+=tile("deal","",'–',['No standout deal']);
+      else{d=deals[0];t+=tile("deal",pwHiBand(d.w),d.w+'<small>m</small>',[esc(d.nm),d.under+' under typical · '+rpClk(d.t)],
+          '<span class="hi-ybars two" aria-hidden="true"><span><b class="typ">'+d.typ+'</b><i class="typ" style="height:46px"></i><em>Typical</em></span><span><b class="'+pwHiBand(d.w)+'">'+d.w+'</b><i class="'+bg(d.w)+'" style="height:'+Math.max(4,Math.round(46*d.w/d.typ))+'px"></i><em>'+rpClk(d.t)+'</em></span></span>');}
+      if(!m.down.length)t+=tile("down","",'–',['No outage on record.']);
+      else{r=m.down[0];w=pwHiWho(m.down,function(a,b){return a.downMinutes===b.downMinutes;},function(x){return pwHiNm(x.id,x.name);});tm=rpDtFmt(r.downMinutes);tp=/<div class="hi-tape">[\s\S]*?<\/div>/.exec(hD);
+        t+=tile("down","hi-packed",tm.replace(/([a-z]+)/g,'<small>$1</small>'),w.k>1?[w.s]:[w.s,r.downEvents+(r.downEvents>1?' outages':' outage')+' · '+esc(r.park)],
+          tp?'<span class="hi-ytp" aria-hidden="true">'+tp[0].replace('<div class="hi-tape">','<span class="hi-tape">').replace(/<\/div>$/,'</span>')+'<small><span>8 AM</span><span>11 PM</span></small></span>':'',tm.indexOf(" ")>0);}
+      return '<div class="hi-grid hi-yd">'+t+'</div><div class="hi-stow" hidden>'+hA+hD+'</div>';
     }
     function pwHiTiles(C,h){ /* a chapter's summaries as tiles. The summaries are built as ever and wait in the chapter's stow (hidden), so the hero still counts them, the cards still read them and the sheet shows the summary itself - nothing is composed twice. W-A: a summary that is waiting keeps its tile - a dash and the summary's own sentence. A chapter with no summary to show keeps its quiet card */
       var ps=h.split('<div class="hi-card">'),t="",n=0,i;
