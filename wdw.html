@@ -3497,7 +3497,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rd</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728re</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4365,7 +4365,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function rcOff(){return !!usingFallback&&liveState==="error";}
   window.__rcOff=rcOff;
   window.__rcWait=function(){return usingFallback?(rcOff()?"Waits fill in when you’re back on a network.":"Reading the live waits…"):"";}; /* the one sentence a row may say when the page has no read (empty when it has one) */
-  function offLnSync(){var e=$("offLn");if(e)e.hidden=!rcOff();}
+  function offLnSync(){var e=$("offLn"),k=document.querySelector(".banner-eb");if(e)e.hidden=!rcOff();if(k)k.textContent="Walt Disney World \u00b7 "+(rcOff()?"Offline":"Live");} /* 0728re: Live's kicker flips whole with the box (owner-ruled Dec 3, 2026, 7:53 AM) */
   var wkLast=null;
   function wkKeep(){if(usingFallback)return;try{var m={},k=Object.keys(watch),i,r;for(i=0;i<k.length;i++){r=roster[k[i]];if(r&&r.name)m[k[i]]=[r.name,r.park,r.kind||"ride"];}
     var j=JSON.stringify(m);if(j===wkLast)return;wkLast=j;store.set("watchNm",m);}catch(e){}}
@@ -4387,11 +4387,11 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   /* ---- live data ---- */
   function load(manual){
     if(manual){var b=$("refreshBtn");if(b){b.disabled=true;setTimeout(function(){b.disabled=false;},1500);}}
-    setPulse("ok");
+    if(!rcOff())setPulse("ok"); /* 0728re: a retry from the Offline face keeps it until a read lands - the box already says retrying */
     var done9=false,slow9=setTimeout(function(){if(done9||!usingFallback)return;setPulse("error");elStatusText.textContent="Lineup";render();},(typeof navigator!=="undefined"&&navigator.onLine===false)?0:12000); /* 0728fo OFFLINE SAYS OFFLINE (owner glass 11:57 AM Oct 7, the shell review: a minute in airplane mode and the status still read “Live — Wait times are connected and refreshing automatically”). In the shell a request made with no connection never fails — it waits — so the catch below never ran and the pulse set above stood. While the board has nothing but the lineup, a load that has not answered in 12 seconds (at once when the phone itself says it is offline) wears the catch’s own face: Offline, the lineup without wait times, still retrying. The waiting request is left alone; when it lands the pulse returns. A board that already holds waits is untouched (the 6-minute “Catching up” is its judge). */
     var chain=parks.length?Promise.resolve():(discoverParks().then(function(){return Promise.all([fetchRoster(),fetchSchedule()]);}));
     return chain.then(fetchLive).then(function(){
-      done9=true;clearTimeout(slow9);if(liveState==="error")setPulse("ok");
+      done9=true;clearTimeout(slow9);if(rcOff()&&window.__pwBack)setTimeout(window.__pwBack,3000); /* 0728re: back from offline - the Wrap keeps its sentence's word */if(liveState==="error")setPulse("ok");
       usingFallback=false;lastUpdated=new Date();scheduleNext();pfTick();rdLtgTick();if(typeof tyPollTick==="function")tyPollTick();render();checkAlerts();sbSweep();updateAlertBadge();scheduleConfirm();if(typeof pfRecTick==="function")pfRecTick(); /* 0721f: the badge counts the REAL roster - the boot count ran against static ids and nothing re-counted when the live roster landed (the 5:20 blank-badge specimen) */ /* 0718s: the lightning feed rides the poll, self-throttled */
       if(navTab==="myrides"&&typeof renderMyRidesPage==="function")renderMyRidesPage();
       rsWarm(); /* 0728kc THE DAY IS WARM BEFORE THE TAP: every live poll warms the ride sheet's day copy (the file is 40-130 KB; the poll already pulls ~230 KB a cycle); nothing in the background */
@@ -4404,6 +4404,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     });
   }
   window.__retry=function(){load(true);};
+  window.addEventListener("online",function(){setTimeout(function(){if(rcOff())load(false);},4000);}); /* 0728re: the phone says it is back - one try, four seconds on, only if the page is still offline (in the shell the request that was waiting lands by itself first) */
 
   function discoverParks(){
     return fetch(API+"/destinations").then(function(r){return r.json();}).then(function(d){
@@ -13849,6 +13850,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   function setPulse(state){liveState=state;elPill.className="status-pill "+(state==="error"?"error":state==="stale"?"stale":"ok");}
   function rsWarm(){try{if(window.__ppRideWarm&&document.visibilityState!=="hidden")window.__ppRideWarm();}catch(e){}} /* 0728kc THE DAY IS WARM BEFORE THE TAP: the live poll and the boards warm the ride sheet's day copy; nothing when the app is in the background */
   function refreshDelay(){ /* 0724c THE 3-MINUTE BASELINE (owner-lettered): faster only for someone actually looking during operating hours \u2014 a calm 5 stays the ceiling; courteous to the free API */
+    if(rcOff())return 30000; /* 0728re OFFLINE RETRIES ON THE HALF MINUTE (owner-ruled Dec 3, 2026, 7:53 AM): only while the page holds no waits after a failed read */
     var vis=(typeof document!=="undefined"&&document.visibilityState==="visible"),op=false,k9;
     if(vis&&typeof isOpenNow==="function"){for(k9 in parkInfo){if(isOpenNow(parkInfo[k9])===true){op=true;break;}}}
     return (vis&&op)?3*60*1000:REFRESH_MS;
@@ -14601,7 +14603,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       curTab="profile";
       function land(d){renderWrap(d,"visit:profile:"+ds);if(rid)showRide(rid,park);}
       if(pwDayCache[ds]){land(pwDayCache[ds]);return;}
-      var wv=$id("wrapView");if(wv){wv.innerHTML=tabsHTML("profile")+'<div class="pw-msg">Loading the day\u2026</div>';wireTabs();}
+      var wv=$id("wrapView");if(wv){wv.innerHTML=tabsHTML("profile")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you\u2019re back on a network.":"Loading the day\u2026")+'</div>';wireTabs();}
       Promise.all([fetch(WRAP_URL+"/history?date="+ds).then(function(r){return r.json();}),pwPrevFetch(pwLeadPrev(ds))]).then(function(rs9){var d=rs9[0]; /* 0728ml: a visited day reads its day before too */
         pwCleanData(d);
         pwDayCache[ds]=d;
@@ -15688,7 +15690,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
          stays the origin on purpose: a visit is an overlay on its zoom. */
       var wv=$id("wrapView");if(!wv)return;
       if(pwDayCache[ds]){renderWrap(pwDayCache[ds],"visit:"+from+":"+ds);if(park){pwWayIn=wayIn?{kind:"park",key:park,tab:"visit:"+from+":"+ds,label:wayIn.label,go:wayIn.go}:null;showDetail(park);}return;}
-      wv.innerHTML=tabsHTML(from)+'<div class="pw-msg">Loading the day\u2026</div>';wireTabs();
+      wv.innerHTML=tabsHTML(from)+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you\u2019re back on a network.":"Loading the day\u2026")+'</div>';wireTabs();
       Promise.all([fetch(WRAP_URL+"/history?date="+ds).then(function(r){return r.json();}),pwPrevFetch(pwLeadPrev(ds))]).then(function(rs9){var d=rs9[0]; /* 0728ml: a visited day reads its day before too */
         pwCleanData(d);
         pwDayCache[ds]=d;
@@ -15965,7 +15967,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       try{pwHiY=window.ppShl().scrollTop;}catch(e){pwHiY=null;}
       function land(d){renderWrap(d,tab);pwWayIn={kind:"ride",key:rid,tab:tab,label:"Highlights",go:function(){var y=pwHiY;pwHiKeep=true;loadTab("hl");if(y!=null){try{window.ppShl().scrollTop=y;}catch(e){}pwHiSync();}if(at)pwHiOpen(at,true);}};showRide(rid,park);}
       if(pwDayCache[ds]){land(pwDayCache[ds]);return;}
-      wv.innerHTML=tabsHTML("hl")+'<div class="pw-msg">Loading the day…</div>';wireTabs();
+      wv.innerHTML=tabsHTML("hl")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Loading the day…")+'</div>';wireTabs();
       Promise.all([fetch(WRAP_URL+"/history?date="+ds).then(function(r){return r.json();}),pwPrevFetch(pwLeadPrev(ds))]).then(function(rs9){var d=rs9[0];
         pwCleanData(d);pwDayCache[ds]=d;
         if(active&&curTab==="hl")land(d);
@@ -15980,7 +15982,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       if(typeof pfEnsureBase==="function")pfEnsureBase();
       pwLvLoad(yd); /* 0728ne: the long view is asked for beside the one read; the first three chapters never wait on it */
       if(pwHiC&&pwHiC.yd===yd){pwHiRender();return;}
-      wv.innerHTML=tabsHTML("hl")+pwHiHead(null)+pwHiQuiet("Loading the Highlights…");wireTabs();
+      wv.innerHTML=tabsHTML("hl")+pwHiHead(null)+pwHiQuiet(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Loading the Highlights…");wireTabs();
       fetch(WRAP_URL+"/digest?from="+W.from+"&to="+W.to).then(function(r){return r.json();}).then(function(dig){
         var by={};(((dig||{}).digests)||[]).forEach(function(x){if(x&&x.d&&x.rides)by[x.d]=x;});
         pwHiC={yd:yd,win:W,by:by};
@@ -18201,12 +18203,14 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     }
     /* ===== end 0728ms HIGHLIGHTS: THE CARDS ===== */
     /* ===== end 0728mq HIGHLIGHTS ===== */
+    window.__pwBack=function(){var wv=$id("wrapView"); /* 0728re: the read that ends an offline spell asks the Wrap again, only if it is open and still standing on its offline sentence */
+      if(active&&wv&&String(wv.textContent||"").indexOf("The Wrap loads when you")>=0&&/^(yesterday|today|week|month|hl)$/.test(curTab))loadTab(curTab);};
     function loadTab(tab){
       pwWayIn=null; /* 0728hx: a new tab forgets the way in */
       curTab=tab;var wv=$id("wrapView");if(!wv)return;
       if(tab==="hl"){pwHiLoad();return;} /* 0728mq HIGHLIGHTS: its own read when its tab opens, never the day's */
       if(cache[tab]){renderWrap(cache[tab],tab);if(tab==="today")pwTodayFresh(false);return;}
-      wv.innerHTML=tabsHTML(tab)+'<div class="pw-msg">Loading the day…</div>';wireTabs();
+      wv.innerHTML=tabsHTML(tab)+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Loading the day…")+'</div>';wireTabs();
       if(tab==="week"){pwLoadWeek();return;} /* 0713a: calendar week = digests + today live */
       if(tab==="month"){pwLoadMonth();return;} /* 0713i: calendar month from digests, ‹ › paged */
       var url=WRAP_URL+"/history";
