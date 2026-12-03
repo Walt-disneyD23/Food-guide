@@ -1630,6 +1630,9 @@
   .sp-head{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:var(--fs-lead);color:var(--ink)}
   .sp-dot{width:11px;height:11px;border-radius:50%;background:var(--short);flex:none}
   .sp-dot.stale{background:var(--medium)} .sp-dot.error{background:var(--packed)}
+  /* 0728rd OFFLINE SAYS SO ON EVERY PAGE (A-1, owner-ruled Dec 3, 2026, 7:13 AM: "It should always have its on box above, on every page. This way it can't be missed"; the dress is sheet 653's bytes): one line in its own box under the header while the live feed cannot be reached; the dot and the word together (COLOR NEVER CARRIES ALONE). A wait the page does not have is a dash in the quiet ink */
+  .off-ln{display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:11px 14px;border-radius:14px;background:var(--card);box-shadow:var(--sh-soft);font-weight:600;font-size:13.5px;line-height:1.3;color:var(--muted)} .off-ln[hidden]{display:none} .off-ln b{color:var(--ink)}
+  .mr-w.t-dash{color:var(--muted-2)}
   .sp-desc{font-size:var(--fs-body);color:var(--muted);margin:8px 0 14px;line-height:1.45}
   .sp-grid{display:flex;gap:26px;flex-wrap:wrap}
   .sp-k{font-size:var(--fs-caps);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-2);font-weight:600}
@@ -3400,6 +3403,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
       <button class="icon-btn" id="setBtn" title="Settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.12-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10.13 3V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.87z"/></svg></button>
     </div>
   </header>
+  <div class="off-ln" id="offLn" role="status" hidden><i class="sp-dot error"></i><span><b>Offline</b> · can’t reach live waits · retrying</span></div><!-- 0728rd OFFLINE SAYS SO ON EVERY PAGE: shown by offLnSync() only while the page stands on its bundled lineup after a failed read; above every page -->
 
 
   <!-- 0719w: the alerts sheet retired into MY RIDES -->
@@ -3493,7 +3497,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rc</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rd</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4357,12 +4361,25 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function resetAlerts(){alertState={};saveAlertState();}
 
   /* ---- fallback roster ---- */
+  /* ===== 0728rd OFFLINE SAYS SO ON EVERY PAGE · THE STARS KEEP THEIR NAMES (field-born Dec 2, 2026 on the 1.2 shell's kept copy; C ruled Dec 2, A-1 ruled Dec 3). rcOff(): the feed could not be read and the page stands on its bundled lineup - the status pill's own "Offline". offLnSync() shows the one box. wkKeep() keeps each starred ride's name, park and kind on the phone at every good read (store watchNm; written only when it changes). wkSeat() seats those stars in the bundled lineup under their OWN ids and lifts the same ride's "static:" twin, so a star resolves on every page with no feed. Nothing here invents a wait. ===== */
+  function rcOff(){return !!usingFallback&&liveState==="error";}
+  window.__rcOff=rcOff;
+  window.__rcWait=function(){return usingFallback?(rcOff()?"Waits fill in when you’re back on a network.":"Reading the live waits…"):"";}; /* the one sentence a row may say when the page has no read (empty when it has one) */
+  function offLnSync(){var e=$("offLn");if(e)e.hidden=!rcOff();}
+  var wkLast=null;
+  function wkKeep(){if(usingFallback)return;try{var m={},k=Object.keys(watch),i,r;for(i=0;i<k.length;i++){r=roster[k[i]];if(r&&r.name)m[k[i]]=[r.name,r.park,r.kind||"ride"];}
+    var j=JSON.stringify(m);if(j===wkLast)return;wkLast=j;store.set("watchNm",m);}catch(e){}}
+  function wkSeat(){try{var m=store.get("watchNm",null);if(!m||typeof m!=="object")return;Object.keys(m).forEach(function(id){var a=m[id];if(!watch[id]||!a||!a[0]||roster[id])return;
+    var nm=String(a[0]),pk=String(a[1]||""),kind=String(a[2]||"ride"),nn=normName(nm);
+    Object.keys(roster).forEach(function(sid){var t=roster[sid];if(sid.indexOf("static:")===0&&t.park===pk&&normName(t.name)===nn)delete roster[sid];});
+    roster[id]={id:id,name:nm,park:pk,kind:kind,category:categoryFor(nm,kind)};});}catch(e){}}
   function buildFallbackRoster(){
     roster={};
     PARK_DEF.forEach(function(p){
       (p.rides||[]).forEach(function(n){addStatic(n,p.key,"ride");});
       (p.shows||[]).forEach(function(n){addStatic(n,p.key,"show");});
     });
+    wkSeat(); /* 0728rd: the stars sit in the bundled lineup under their own ids */
   }
   function addStatic(name,park,kind){var id="static:"+park+":"+name;
     roster[id]={id:id,name:name,park:park,kind:kind,category:categoryFor(name,kind)};}
@@ -5590,7 +5607,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var n=st.filter(function(v){return v===true;}).length;
     if(n>0)return {open:true,txt:n+" of "+PARK_DEF.length+" parks open"};
     if(st.every(function(v){return v===false;})){var cb=clBack("all");return {open:false,txt:"Parks closed",tail:cb?cb.tail:null};} /* 0728jp: the hero says when the first park opens */
-    return {open:false,txt:"Live"};
+    return {open:false,txt:(typeof window!=="undefined"&&window.__rcOff&&window.__rcOff())?"Offline":"Live"}; /* 0728rd: under the Offline box the hero does not say Live (TENSE FLIPS WHOLE) */
   }
   /* 0728qe THE WORD NEEDS TWO PARKS (owner C-A, Fri Nov 27, 2026 10:03 AM, from his own glass of 7:43 AM - "1 of 4 parks open · 3 rides open · crowd Light · est.", Animal Kingdom alone in its Early Entry: "I think C-A is the way to go for now"; the numbers ruled Sat Nov 28, 8:39 AM: "good with these leans, lets do it"). A park COUNTS when the clock is inside its regular hours - its open to its close, never Early Entry, Extended Evening or a ticketed party - and, of its rides the feed lists as running, at least half post a wait and at least three do. The All Parks crowd word and the All headliner number stand only when two parks count; under the floor the clause is not written and the number is the dash - each park's own chip carries its own. Measured against the rides LISTED AS RUNNING, never the roster: Animal Kingdom routinely has three or four of its eight posting in its first hour and after 5 PM. Evidence at the ruling: 41 rides posting on a normal morning, 4 during the blank of Nov 25, 3 in that Early Entry; over Nov 13-26 the word ran from 7:30 AM to as late as midnight (party hours) and with the floor stands from 8 or 9 AM to 9 PM. Told to the owner and accepted: after 9 PM, with Magic Kingdom alone, All shows the dash. Not chosen: C-B the word says its scope; C-C the typical day before opening and C-D a ruler by the hour stay later rounds. */
   function lvParkCounts(pk){var inf=parkInfo[pk],now=Date.now(),run=0,post=0;
@@ -8503,7 +8520,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
         var lvd=(!ip.dead&&clmp&&ip.anchor>=ct);if(lvd)ip.dead=true; /* 0719h: the before-start dim\u2019s after-leave twin */
         ip.why=lvd?"This sits after your leave \u2014 the plan can\u2019t reach it.":(ip.dead?"Your window sits before this start \u2014 the plan can\u2019t reach it.":"Your window \u2014 the plan flows around it.");
         (ip.dead?D:P).push(ip);continue;} /* a pinned ride leaves the flexible pool */
-      if(!r.cvx){N.push({id:r.id,nm:r.nm,why:"Not enough history to place this one yet."});continue;}
+      if(!r.cvx){N.push({id:r.id,nm:r.nm,why:(typeof window!=="undefined"&&window.__rcWait&&window.__rcWait())||"Not enough history to place this one yet." /* 0728rd: with no read the board does not blame history */});continue;}
       var cv=r.cvx.cv,rem=[],remL=[];
       for(q=0;q<cv.bs.length;q++){var b0=cv.bs[q];if(b0.t>=startMin&&(ct===null||b0.t<ct))rem.push(b0);else if(clmp&&b0.t>=ct&&b0.t<fullCt)remL.push(b0);} /* 0719h: the after-leave tail, read only under a clamp */
       var al9=null;for(q=0;q<remL.length;q++)if(al9===null||remL[q].med<al9.m)al9={m:remL[q].med,t:remL[q].t}; /* 0728kx THE AFTER-LEAVE WHISPER: the deepest after-leave bucket, read only under a clamp - one inert field (al) on every row the engine seats, the dissolved ones too; nothing here reads it, the premise row does */
@@ -9846,7 +9863,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       if(G){if(!mm[ym]){mm[ym]={};G.month(G.M,p,ym,today).forEach(function(q){mm[ym][q.ds]=q;});}x=mm[ym][ds]||null;}
       if(x&&x.ev)em=ccEm(p,ds);
       tiles+='<span class="pl-t'+(x&&x.b!=null?' l'+(x.b+1):'')+(ds===today?' now':'')+'"><b>'+(+ds.slice(8))+'</b>'+(x&&x.lg?'<i class="n">'+Math.round(x.v)+'</i>':'<i class="p"></i>')+(em?(em==="ring"?'<em class="pty"></em>':'<em>'+em+'</em>'):'')+'</span>';}
-    h='<div class="pl-cal"><div class="k">'+esc(ccNm(p))+' \u00b7 this week</div><div class="h">'+(G?ccSay(G,p,today.slice(0,7),today).hl:'Reading the record\u2026')+'</div>';
+    h='<div class="pl-cal"><div class="k">'+esc(ccNm(p))+' \u00b7 this week</div><div class="h">'+(G?ccSay(G,p,today.slice(0,7),today).hl:(window.__rcOff&&window.__rcOff()?"The record loads when you\u2019re back on a network.":"Reading the record\u2026"))+'</div>';
     h+='<button type="button" class="pl-wk" data-pl="ccal" aria-label="Open the crowd calendar"><span class="wh"><i>S</i><i>M</i><i>T</i><i>W</i><i>T</i><i>F</i><i>S</i></span><span class="w">'+tiles+'</span></button>';
     return h+'<div class="b"><button type="button" class="x1" data-pl="ccal">Crowd calendar \u203a</button><button type="button" class="x2" data-pl="cal">Hours &amp; events \u203a</button></div></div>';}
   function plLandingHTML(){ /* 0728oa L-D (owner-ruled Nov 17, 2026, 6:48 AM on sheet 141): three chapters - Pick your dates (the calendar card, Trip planner), Plan your day (My park day, Rope Drop Board), Know the rides (Ride profiles, Compare rides). My park day is a half cell; Hours & events is the calendar card's second door. Was two doors over a four-cell grid (0719r) */
@@ -10161,7 +10178,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       if(!((typeof window.__ccM==="function")&&window.__ccM())){var cb=function(){if(rpView==="ccal")renderPulsePage();};
         if(typeof window.__avGo==="function")window.__avGo(cb);if(typeof window.__slGo==="function")window.__slGo(cb);}}
     G=(typeof window.__ccM==="function")?window.__ccM():null;
-    var a=ccYM.split("-"),y=+a[0],m=+a[1]-1,p=ccPk,nm=ccNm(p),say=G?ccSay(G,p,ccYM,today):{hl:"Reading the record\u2026",sub:"Each day\u2019s headliner average, and what is typical ahead."};
+    var a=ccYM.split("-"),y=+a[0],m=+a[1]-1,p=ccPk,nm=ccNm(p),say=G?ccSay(G,p,ccYM,today):{hl:(window.__rcOff&&window.__rcOff()?"The record loads when you\u2019re back on a network.":"Reading the record\u2026"),sub:"Each day\u2019s headliner average, and what is typical ahead."};
     h='<div class="pw-nav"><button class="pw-back plx" type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M11 18l-6-6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Plan</button></div>';
     h+='<div class="tph pl-tph cal-hero"><div class="eb">Plan \u00b7 Crowd calendar \u00b7 '+esc(nm)+'</div><h2>'+say.hl+'</h2><div class="sub">'+say.sub+'</div></div>';
     h+='<div class="cc-prow">'+CC_PN.map(function(q){return '<button type="button" data-ccpk="'+q[0]+'"'+(q[0]===p?' class="on"':'')+'>'+q[1]+'</button>';}).join('')+'</div>';
@@ -11146,6 +11163,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
   }
 
   function render(){
+    offLnSync();wkKeep();if(!Object.keys(roster).length)buildFallbackRoster(); /* 0728rd OFFLINE SAYS SO ON EVERY PAGE: the box follows the state at every paint; the stars' names are kept at every good read; the bundled lineup stands before the pages ask it */
     /* renderDownFlow() retired — L-32 Cut 3 (0718h): the card-banner is absorbed into the hero’s down door. The function body and #dnFlow stay for one build as the reverse path; removal in a later sweep. */
     if(typeof renderTodayPage==="function"&&!(navTab==="today"&&(tdPk||tdPin!==null)))renderTodayPage(); /* 0720b: TODAY drinks the same poll - waits and tiers refresh on any tab; an open sheet on-screen is never stomped */
     renderMyRidesPage(); /* Cut 3 (0719w): before the away-guard — polls refresh MY RIDES on any tab; the room skips repaints while its rule sheet is open */
@@ -13278,7 +13296,13 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     if(r&&isOpenNow(parkInfo[r.park])===false)return false;
     return true;
   }
-  function mrHeroHTML(ids){ /* 0721v: Voice A recap — "Watching your starred rides live —" + the situation */
+  function mrHeroOffHTML(ids){ /* 0728rd: the hero without a read. Offline: the kicker flips whole (TENSE FLIPS WHOLE) and the sentence says what is true - the stars are kept, the waits are not here. With bells armed and notifications on it adds the offline page's own sentence (SAME QUESTION SAME SENTENCE). Before the first read lands it only says it is reading */
+    var off=rcOff(),bells=ids.filter(function(id){return armed[id];}).length;
+    var sub=off?"Your stars are saved on this phone. Their waits fill in when you\u2019re back on a network.":"Reading the live waits\u2026";
+    if(off&&bells>0&&settings.notif&&notifGranted())sub+=" Alerts you\u2019ve armed keep watching from our side.";
+    return '<div class="pwh mr-hero"><div class="eb">My Rides \u00b7 '+(off?"Offline":"Live")+'</div><h2>Your '+mrW(ids.length)+' <span class="fs">\u2605</span></h2><div class="sub">'+sub+'</div></div>';
+  }
+  function mrHeroHTML(ids){if(usingFallback)return mrHeroOffHTML(ids); /* 0721v: Voice A recap — "Watching your starred rides live —" + the situation */
     var run=0,down=0,downIds=[];
     ids.forEach(function(id){var lv=liveById[id];if(mrOpNow(id))run++;else if(lv&&lv.status==="DOWN"){down++;downIds.push(id);}}); /* 0722p: run counted through mrOpNow */
     var back=Object.keys(resolved).filter(function(id){return roster[id];}).length;
@@ -13303,6 +13327,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     return '<div class="pwh mr-hero"><div class="eb">My Rides · Live</div><h2>Your '+mrW(ids.length)+' <span class="fs">★</span></h2><div class="sub">'+sub+'</div></div>';
   }
   function mrWaitHTML(lv,opNow){ /* 0722p V1-a (owner-ratified): an open ride never reads CLOSED - the OPEN chip joins the word family (LIVE board + Wrap card dialect); a stale OPERATING while the park is closed falls to CLOSED, honest to the schedule */
+    if(usingFallback)return '<span class="mr-w t-dash">\u2013</span>'; /* 0728rd: no read, no wait and no word - a dash (never CLOSED: the page does not know) */
     if(opNow===undefined)opNow=!!(lv&&lv.status==="OPERATING");
     if(opNow&&lv.wait!==null)return '<span class="mr-w t-'+tierOf(lv)+'">'+lv.wait+'<small> MIN</small></span>';
     if(opNow)return '<span class="mr-w word t-open">OPEN</span>';
@@ -13499,9 +13524,11 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   }
   function mrPageHTML(){
     var all=mrStars();
+    if(usingFallback&&!all.length&&Object.keys(watch).length)return mrHeroOffHTML(Object.keys(watch))+mrLogHTML()+mrRulesHTML()+mrPlanDoorHTML(); /* 0728rd: stars with no kept names yet (the first open after this build, with no signal) - never the first-run page, never "Your zero" */
     if(!all.length&&!Object.keys(resolved).length)return mrEmptyHTML();
     if(mrLens!=="ALL"&&!all.some(function(id){return roster[id].park===mrLens;}))mrLens="ALL"; /* the lens self-heals when its park loses its last star */
     var ids=mrLens==="ALL"?all:all.filter(function(id){return roster[id].park===mrLens;});
+    if(usingFallback)return mrHeroHTML(all)+mrChipsHTML()+mrSilentHTML(all)+mrGroupsHTML(ids)+mrLogHTML()+mrRulesHTML()+mrPlanDoorHTML(); /* 0728rd: without a read the shelf and the callouts have nothing true to say */
     return mrHeroHTML(all)+mrChipsHTML()+mrSilentHTML(all)+mrShelfHTML()+mrPulseHTML(ids)+mrGroupsHTML(ids)+mrLogHTML()+mrRulesHTML()+mrPlanDoorHTML(); /* 0721b: THE INBOX OUTRANKS THE READOUT - the shelf (buttons, hand-clear) seats above the pulse (a glance); conditional furniture, absent on clean days */
   }
   /* ===== Stage 2 (0719z): THE PULSE + THE LENS. Chips filter the page (pulse ·
@@ -14450,7 +14477,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         pwCleanData(d);
         cache.week=d;cacheAt.week=Date.now();if(active&&curTab==="week")renderWrap(d,"week");
       })["catch"](function(){
-        if(active&&curTab==="week"){wv.innerHTML=tabsHTML("week")+'<div class="pw-msg">Couldn’t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab==="week"){wv.innerHTML=tabsHTML("week")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Couldn’t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     }
     /* ===== monthly wrap 0713i ==================================================
@@ -14581,7 +14608,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(active&&curTab==="profile")land(d);
       })["catch"](function(){
         var w2=$id("wrapView");
-        if(active&&curTab==="profile"&&w2){w2.innerHTML=tabsHTML("profile")+'<div class="pw-msg">Couldn\u2019t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab==="profile"&&w2){w2.innerHTML=tabsHTML("profile")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you\u2019re back on a network.":"Couldn\u2019t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     };
     var PW_MONTH_MIN="2021-07"; /* 0715w: archive floor \u2014 the vault begins Jul 2021 */
@@ -15667,7 +15694,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         pwDayCache[ds]=d;
         if(active&&curTab===from){renderWrap(d,"visit:"+from+":"+ds);if(park){pwWayIn=wayIn?{kind:"park",key:park,tab:"visit:"+from+":"+ds,label:wayIn.label,go:wayIn.go}:null;showDetail(park);}}
       })["catch"](function(){
-        if(active&&curTab===from){wv.innerHTML=tabsHTML(from)+'<div class="pw-msg">Couldn\u2019t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab===from){wv.innerHTML=tabsHTML(from)+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you\u2019re back on a network.":"Couldn\u2019t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     }
     var PW_QUIET_TIERS=[null,'#243244','#3a4b5f','#6a8197','#a7bacb']; /* 0728kk Quiet: slate, lighter = busier (the sheet the owner ruled on, cq-sheet.png) */
@@ -15685,7 +15712,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(active&&curTab==="month")pwRenderMonth(m);
       })["catch"](function(){
         var wv=$id("wrapView");
-        if(active&&curTab==="month"){wv.innerHTML=tabsHTML("month")+'<div class="pw-msg">Couldn\u2019t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab==="month"){wv.innerHTML=tabsHTML("month")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you\u2019re back on a network.":"Couldn\u2019t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     }
     /* ===== 0728fl TODAY KEEPS UP (owner glass 12:52 PM Oct 6: the Wrap’s weather card read “as of 12:17 PM”
@@ -15943,7 +15970,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         pwCleanData(d);pwDayCache[ds]=d;
         if(active&&curTab==="hl")land(d);
       })["catch"](function(){
-        if(active&&curTab==="hl"){wv.innerHTML=tabsHTML("hl")+'<div class="pw-msg">Couldn’t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab==="hl"){wv.innerHTML=tabsHTML("hl")+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Couldn’t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     }
     function pwHiLoad(){ /* ONE READ, cached for the day it was read on */
@@ -15959,7 +15986,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         pwHiC={yd:yd,win:W,by:by};
         if(active&&curTab==="hl")pwHiRender();
       })["catch"](function(){
-        if(active&&curTab==="hl"){wv.innerHTML=tabsHTML("hl")+pwHiHead(null)+pwHiQuiet("Couldn’t load the Wrap just now. Tap a tab to retry.");wireTabs();}
+        if(active&&curTab==="hl"){wv.innerHTML=tabsHTML("hl")+pwHiHead(null)+pwHiQuiet(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Couldn’t load the Wrap just now. Tap a tab to retry.");wireTabs();}
       });
     }
     /* 0728mr HIGHLIGHTS - THE MONTH'S TWO AND THE FOUR WEEKS' TWO (owner-ruled Thu Nov 12, 2026: the picker, C - "I like C with your leans, nice to have the option"; every ride in the Day by day list, headliners on Morning or night - "agree with all of that"). THE DATE PICKS THE START, THE GUEST MAY CHANGE IT, A PICK DOES NOT STICK: untouched, the ride and the park take turns by the date (the ride's turn walks the headliners only); a pick holds while the tab is open and the next visit starts from the day's turn again */
@@ -18189,7 +18216,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         pwCleanData(d);
         cache[tab]=d;cacheAt[tab]=Date.now();if(active&&curTab===tab)renderWrap(d,tab);
       })["catch"](function(){
-        if(active&&curTab===tab){wv.innerHTML=tabsHTML(tab)+'<div class="pw-msg">Couldn’t load the Wrap just now. Tap a tab to retry.</div>';wireTabs();}
+        if(active&&curTab===tab){wv.innerHTML=tabsHTML(tab)+'<div class="pw-msg">'+(window.__rcOff&&window.__rcOff()?"The Wrap loads when you’re back on a network.":"Couldn’t load the Wrap just now. Tap a tab to retry.")+'</div>';wireTabs();}
       });
     }
 
