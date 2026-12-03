@@ -1248,6 +1248,11 @@
   .hl-rr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none} /* 0721t: Hot Lines right rail — park over number, the Crowd Pulse rhyme minus the share seat */
   .hl-row .fc-nm{flex:0 0 54%;display:block;overflow:visible} .hl-row.hl-nb .fc-nm{flex:1 1 auto} .hl-row .fc-nm .pf-pk{font-size:var(--fs-caps);margin-left:3px;white-space:nowrap} /* 0728lw: the name whole, the park beside it */
   .hl-bar{flex:1;min-width:0} .hl-bar i{display:block;height:8px;border-radius:999px} .hl-row .pf-now{font-size:var(--fs-title);margin-left:auto;white-space:nowrap}
+  /* 0728rg THE LINE IS A DOOR (sheet 661): a ride's row on Hot lines opens its sheet, as its row does on every other list; the tapped row wears the outline (0728gc's answer, drawn clear of the row's words); L-B: one closing line when the six rows stop inside a tie */
+  .hl-row[data-rs]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hl-row.rs-on{border-radius:12px;outline:1.5px solid var(--accent);outline-offset:3px;border-color:transparent;box-shadow:none}
+  .hl-row.rs-on+.hl-row,.hl-row.rs-on+.hl-more{border-top-color:transparent}
+  .hl-more{padding:10px 2px 4px;border-top:1px solid var(--line);font-size:var(--fs-title);font-weight:600;color:var(--muted)}
 
   .state{text-align:center;padding:54px 20px;color:var(--muted)}
   .state h3{font-family:var(--font-display);color:var(--ink);font-size:var(--fs-head);margin-bottom:8px}
@@ -3512,7 +3517,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rf</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rg</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5164,7 +5169,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function renderCrowdPulse(){
     var el=document.getElementById("cpCard");if(!el)return;
     if(typeof pfEnsureBase==="function")pfEnsureBase();
-    var items=hlModel(hlScope,hlLens);
+    var hlA9=hlAll(hlScope,hlLens),items=hlA9.slice(0,6),hlTie9=hlTies(hlA9,6); /* 0728rg: the six rows and what stands level with the sixth, from the one list */
     var seg='<div class="ux-pks cp-seg">'+["all"].concat(PARK_DEF.map(function(p){return p.key;})).map(function(k){
       var closed=k!=="all"&&isOpenNow(parkInfo[k])===false;
       return '<button type="button" class="'+(hlScope===k?'on':'')+(closed?' dim':'')+'" data-cpscope="'+esc(k)+'">'+(k==="all"?"ALL":esc(BANNER_MONO[k]||k))+'</button>';}).join("")+'</div>';
@@ -5173,14 +5178,17 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       '<button class="hl-tab'+(hlLens==="short"?' on':'')+'" data-lens="short" type="button">\u25bd Shortest</button></span>';
     var hlBar9=hlLens!=="short",hlMx9=(items.length&&items[0].wait)||1; /* 0728lw THE LINES ARE BARS (B, cut 3 of 4; owner-ruled H-D Tue Nov 10, 2026, 3:53 PM: "I like HD as well! looks nice! and will break the page up a bit" - and bars only, no hero, 5:28 PM: "lets cut with your leans for now, with the option of re introducing the hero"): each line is its name whole (it wraps, never cuts) with its park beside it, a bar scaled to the longest line in the list, and its wait. The longest bar is the true longest - the chapter needs no enlarged first row, and cannot repeat Callouts' lead. Bars on Longest only: five rides at 5 minutes would draw five identical bars. */
     var body=items.length?items.map(function(it){
-      return '<div class="fc-row hl-row'+(hlBar9?'':' hl-nb')+'"><span class="fc-nm">'+esc(it.nm)+'\u00a0<span class="pf-pk">'+it.pk+'</span></span>'+ /* 0728mf THE TAG RIDES WITH THE LAST WORD (G-1, owner-ruled Tue Nov 10, 2026, 10:59 PM on tag-letters; field-born on IMG_6622 - Seven Dwarfs Mine Train with MK alone on a second line): the name and its park are joined by a no-break space, so where the row is too narrow the last word comes down with the tag; the bars keep their length */
+      return '<div class="fc-row hl-row'+(hlBar9?'':' hl-nb')+'"'+(it.door?' data-rs="'+esc(it.id)+'" role="button" tabindex="0"':'')+'><span class="fc-nm">'+esc(it.nm)+'\u00a0<span class="pf-pk">'+it.pk+'</span></span>'+ /* 0728mf THE TAG RIDES WITH THE LAST WORD (G-1, owner-ruled Tue Nov 10, 2026, 10:59 PM on tag-letters; field-born on IMG_6622 - Seven Dwarfs Mine Train with MK alone on a second line): the name and its park are joined by a no-break space, so where the row is too narrow the last word comes down with the tag; the bars keep their length */
         (hlBar9?'<span class="hl-bar"><i style="width:'+Math.max(6,Math.round(it.wait/hlMx9*100))+'%;background:var(--'+it.tier+')"></i></span>':'')+
         '<span class="pf-now '+it.tier+'">'+it.wait+'<small> MIN</small></span></div>';
-    }).join(""):'<div class="hl-empty">'+hlEmptyLine(hlScope)+'</div>';
+    }).join("")+(hlTie9?'<div class="hl-more">and '+hlTie9+' more at '+items[5].wait+' min</div>':''):'<div class="hl-empty">'+hlEmptyLine(hlScope)+'</div>'; /* 0728rg L-B: the list never hides a tie - when the sixth row is one of several at its wait, one line says how many more */
     var feed=pfFeedHTML(hlScope,seg);
-    el.innerHTML=(feed?'<section class="lv-box b-horn">'+feed+'</section>':'')+'<section class="lv-box b-flame">'+lvHead(tabs,'Hot lines'+((typeof ptNm==="function")?ptNm(hlScope):""),'')+'<div class="favcard pg-list">'+(feed?'':seg)+body+'</div></section>'; /* 0728qw: each chapter in its own box - Callouts (when it speaks), then Hot lines */ /* 0728lj H-A: the lens switch sits in the kicker seat */
+    el.innerHTML=(feed?'<section class="lv-box b-horn">'+feed+'</section>':'')+'<section class="lv-box b-flame">'+lvHead(tabs,'Hot lines'+((typeof ptNm==="function")?ptNm(hlScope):""),items.length?'<button class="lv-shr hl-share" type="button" aria-label="Share Hot lines"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></button>':'')+'<div class="favcard pg-list">'+(feed?'':seg)+body+'</div></section>'; /* 0728qw: each chapter in its own box - Callouts (when it speaks), then Hot lines */ /* 0728lj H-A: the lens switch sits in the kicker seat */
     el.querySelectorAll(".hl-tab").forEach(function(b){b.addEventListener("click",function(){
       hlLens=b.getAttribute("data-lens");renderCrowdPulse();});});
+    el.querySelectorAll(".hl-row[data-rs]").forEach(function(w){var go9=function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"));};w.addEventListener("click",go9);w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go9();}});}); /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) */
+    var hs9=el.querySelector(".hl-share");if(hs9)hs9.addEventListener("click",function(){hlShare();}); /* 0728rg: the share door on the title's line, where Callouts' sits (S-A) */
+    if(typeof rsMark==="function")rsMark(); /* the room is rebuilt on every poll: the tapped row's outline is re-seated */
     el.querySelectorAll("[data-cpscope]").forEach(function(b){b.addEventListener("click",function(){ /* scoped binder - the 0719r lesson; hlScope keeps its name + persistence */
       hlScope=b.getAttribute("data-cpscope");store.set("hlScope",hlScope);renderCrowdPulse();});});
     el.querySelectorAll(".pf-shr").forEach(function(b){b.addEventListener("click",function(){ /* 0711f: story door */
@@ -6133,19 +6141,95 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     });
   }
 
-  function hlModel(scope,lens){
+  function hlAll(scope,lens){ /* 0728rg: every line that posts a wait, in the lens's order - the page's six rows (hlModel), the page's closing line and the card's rows (hlCardModel) all read this one list. door = the row opens a sheet, by the park list's own test (0728fr, 0728hq T-2): a ride, a show or a walk-through - a meet that posts a wait is listed as one of these there, so it is a door here too */
     var items=[];
     Object.keys(roster).forEach(function(id){
       var r=roster[id];if(scope!=="all"&&r.park!==scope)return;
       var lv=liveById[id];if(!lv||lv.status!=="OPERATING"||lv.wait===null||lv.wait===undefined)return;
       if(isOpenNow(parkInfo[r.park])===false)return; /* park closed per schedule: stale OPERATING never posts here, same rule as groupOf */
-      items.push({id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",wait:lv.wait,tier:tierOf(lv)});
+      items.push({id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",wait:lv.wait,tier:tierOf(lv),door:(r.kind==="ride"||r.kind==="show"||r.kind==="walk")});
     });
     items.sort(function(a,b){
       if(a.wait!==b.wait)return lens==="short"?a.wait-b.wait:b.wait-a.wait;
       return a.nm.localeCompare(b.nm);
     });
-    return items.slice(0,6); /* 0711i: 3 -> 6 — the top of a resort board was the same three headliners every day; three more slots buy variety (or honestly prove there is none) */
+    return items;
+  }
+  function hlTies(all,n){ /* 0728rg L-B (owner-ruled Thu Dec 3, 2026, 11:21 AM on sheet 661): how many more lines stand at the last shown row's wait, when n rows stop inside a tie; 0 when the cut is clean */
+    if(all.length<=n||all[n].wait!==all[n-1].wait)return 0;
+    var w=all[n-1].wait,k=0,i;for(i=n;i<all.length&&all[i].wait===w;i++)k++;return k;
+  }
+  function hlCardModel(scope,lens){ /* 0728rg THE CARD NEVER CUTS A TIE (R-2, owner-ruled Thu Dec 3, 2026, 11:14 AM on sheet 660: "agree, thats the winner"): the card's rows are WAITS, not rides - up to six, each with every line standing at it, so no row is one pick out of a tie and the Shortest card is true ("5 min · 10 lines"). "lines", not "rides": the list holds meets (11:21 AM on sheet 661). Names are the family's short names; resort-wide, each wears its park's code as on the page. The words under the title are the park's posted hours, or how many parks are open */
+    var all=hlAll(scope,lens),rows=[],i,it,g,now=new Date(),info=scope==="all"?null:(parkInfo[scope]||{}),nOpen=0,sub="right now",o,c;
+    for(i=0;i<all.length;i++){it=all[i];g=rows[rows.length-1];
+      if(!g||g.w!==it.wait){if(rows.length===6)break;g={w:it.wait,tier:it.tier,names:[]};rows.push(g);}
+      g.names.push({nm:rcShortNm(it.id,it.nm),pk:scope==="all"?it.pk:""});}
+    if(scope==="all"){PARK_DEF.forEach(function(p){if(isOpenNow(parkInfo[p.key])!==false)nOpen++;});sub+=nOpen===PARK_DEF.length?" · all four parks":" · "+nOpen+" of "+PARK_DEF.length+" parks open";}
+    else{o=info.open?fmtClock(info.open):null;c=info.close?fmtClock(info.close):null;if(o&&c)sub+=" · park open "+o+" – "+c;}
+    return {W:1080,scope:scope,lens:lens,rows:rows,kick:"HOT LINES · "+(scope==="all"?"WALT DISNEY WORLD":String(scope).toUpperCase()),title:lens==="short"?"Shortest lines":"Longest lines",sub:sub,
+      time:now.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit",timeZone:"America/New_York"}),
+      date:now.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/New_York"}),
+      fname:"ridecue-hot-lines.png",shareTitle:"RideCue — Hot lines"};
+  }
+  function hlDrawCard(ctx,D,H){ /* 0728rg THE CARD NEVER CUTS A TIE - the painter (sheet 660's R-2 in sheet 659's H-A dress; THE MOCK'S BYTES ARE THE SPEC OF THE DRESS): the chunky family's head on the dark field, then one row per wait - the wait at 100 px in its band's ink, and beside it the line that stands there; a tie says how many lines and names the first that fit, "+ N more" kept whole; a name and its park's code never part. Self-sized, the family's way: returns where the card ends */
+    var W=D.W,C=PW_CARD_ALT;
+    function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function SG(w,s){return w+" "+s+'px ui-rounded,system-ui,sans-serif';}
+    function IN(w,s){return w+" "+s+'px -apple-system,BlinkMacSystemFont,system-ui,sans-serif';}
+    function LS(v){if("letterSpacing" in ctx)ctx.letterSpacing=v;}
+    function TR(f){var m=/^(\d+) (\d+)px/.exec(f);return (m&&m[1]==="900"&&+m[2]>=30)?(-(+m[2])*0.03).toFixed(2)+"px":"";}
+    function T(s,x,y,f,c,a,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);ctx.fillStyle=c;ctx.textAlign=a||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);if(k)LS("0px");}
+    function MW(s,f,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);var w=ctx.measureText(s).width;if(k)LS("0px");return w;}
+    function hair(yy){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();}
+    function atoms(names,more,f,pf){ /* the words that may not part: a name's last word, its park's code and the dot after it; "+ N more" */
+      var A=[],sp=MW(" ",f),i,k,ws,a;
+      for(i=0;i<names.length;i++){ws=String(names[i].nm).split(" ");
+        for(k=0;k<ws.length;k++){a=[{s:ws[k],f:f,c:C.ink,g:0}];
+          if(k===ws.length-1){if(names[i].pk)a.push({s:names[i].pk,f:pf,c:C.muted2,g:10});if(i<names.length-1)a.push({s:"·",f:f,c:C.ink,g:sp*2});}
+          A.push({ch:a,g:(k===0&&i>0)?sp*2:sp});}}
+      if(more>0)A.push({ch:[{s:"+ "+more+" more",f:f,c:C.ink,g:0}],g:sp*2});
+      return A;}
+    function aw(a){var w=0,j;for(j=0;j<a.ch.length;j++)w+=(j?a.ch[j].g:0)+MW(a.ch[j].s,a.ch[j].f);return w;}
+    function lines(A,mw){var out=[],cur=[],x=0,i,w;for(i=0;i<A.length;i++){w=aw(A[i]);if(cur.length&&x+A[i].g+w>mw){out.push(cur);cur=[];x=0;}x+=(cur.length?A[i].g:0)+w;cur.push(A[i]);}if(cur.length)out.push(cur);return out;}
+    function put(ln,x,yb){var i,j,a;for(i=0;i<ln.length;i++){a=ln[i];if(i)x+=a.g;for(j=0;j<a.ch.length;j++){if(j)x+=a.ch[j].g;T(a.ch[j].s,x,yb,a.ch[j].f,a.ch[j].c);x+=MW(a.ch[j].s,a.ch[j].f);}}}
+    ctx.clearRect(0,0,W,H);
+    var cx=36,cy=36,cw=W-72,ch=H-72;
+    rr(cx,cy,cw,ch,60);ctx.save();ctx.clip();
+    var g=ctx.createLinearGradient(cx,cy,cx+Math.round(ch*0.27),cy+ch);g.addColorStop(0,"#173039");g.addColorStop(.45,"#122438");g.addColorStop(1,"#0f1a33");ctx.fillStyle=g;ctx.fillRect(cx,cy,cw,ch);
+    var gl=ctx.createRadialGradient(W/2,cy-40,40,W/2,cy-40,cw*0.8);gl.addColorStop(0,"rgba(61,214,140,0.10)");gl.addColorStop(1,"rgba(61,214,140,0)");ctx.fillStyle=gl;ctx.fillRect(cx,cy,cw,ch);
+    var L=cx+58,R=cx+cw-58,RH=132,X=L+268,MX=R-X,y=404,nf=SG("900",100),uf=SG("900",30);
+    var wx=rcMark(ctx.raw||ctx,L,102,54);T("Ride",wx,143,SG("700",45),C.ink);T("Cue",wx+MW("Ride",SG("700",45)),143,SG("500",45),C.muted);
+    rcPill(ctx,R,"LIVE · "+D.time,"rgba(61,214,140,0.16)","#9fe8c4",C.green); /* 0728ir ONE PILL */
+    T(D.date,R,184,IN("700",28),C.ink,"right");
+    LS("3px");T(D.kick,L,236,IN("800",28),C.accent);LS("0px");
+    T(D.title,L,328,SG("900",84),C.ink);T(D.sub,L,378,IN("600",32),C.muted);
+    D.rows.forEach(function(q,i){
+      var top=y+i*RH,mid=top+RH/2,c=pfTcol(q.tier),n=q.names.length,ln,f,k,z,sz=[40,36,32,28];
+      hair(top);
+      T(String(q.w),L-4,mid+36,nf,c,"left","-5px");T("min",L-4+MW(String(q.w),nf,"-5px")+6,mid+36,uf,c);
+      if(n===1){ /* one line at this wait: its name, stepping down before it loses a word */
+        for(z=0;z<sz.length;z++){f=SG("900",sz[z]);ln=lines(atoms(q.names,0,f,IN("700",26)),MX);if(ln.length<=(z?2:1))break;}
+        if(ln.length>2){ln=ln.slice(0,2);ln[1][ln[1].length-1].ch.push({s:"…",f:f,c:C.ink,g:0});}
+        ln.forEach(function(l,j){put(l,X,mid+14-(ln.length-1)*20+j*40);});}
+      else{ /* a tie: how many lines, then the first names that fit on two lines with the count of the rest */
+        f=SG("800",32);for(k=Math.min(3,n);k>=1;k--){ln=lines(atoms(q.names.slice(0,k),n-k,f,IN("700",22)),MX);if(ln.length<=2)break;}
+        if(ln.length>2){f=SG("800",28);ln=lines(atoms(q.names.slice(0,1),n-1,f,IN("700",20)),MX).slice(0,2);} /* the count above the names is whole whatever the names do */
+        T(n+" lines",X,mid-(ln.length>1?34:18),IN("800",26),C.muted2,"left","2px");
+        ln.forEach(function(l,j){put(l,X,mid+(ln.length>1?6:24)+j*38);});}
+    });
+    y+=D.rows.length*RH;hair(y); /* ONE FOOTER HAND */
+    T("Posted standby waits at the time shown",L,y+59,IN("500",24),C.muted2);
+    T("ridecue.live",R,y+62,IN("700",31),C.green,"right");
+    T("Data: ThemeParks.wiki",R,y+98,IN("500",25),C.muted2,"right");
+    ctx.restore();
+    return y+98+52+36;
+  }
+  function hlShare(){ /* 0728rg: the chapter's share door - the card of what is on the glass: this scope, this lens. The preview sheet first, as every card (0728hz) */
+    var D=hlCardModel(hlScope,hlLens);if(!D.rows.length)return;
+    pfEmitCard(D,hlDrawCard);
+  }
+  function hlModel(scope,lens){
+    return hlAll(scope,lens).slice(0,6); /* 0711i: 3 -> 6 — the top of a resort board was the same three headliners every day; three more slots buy variety (or honestly prove there is none) */
   }
   function hlNextOpen(info){ /* soonest future admission the schedule proves, stamped with its kind (""=regular open) (0709l) */
     if(!info)return null;var now=Date.now(),best=null;
@@ -12330,7 +12414,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(!rpDigs){var n9=0;rsPoll=setInterval(function(){n9++;if(rsId!==rid||n9>20){clearInterval(rsPoll);return;}if(rpDigs){clearInterval(rsPoll);rsFetch();}},500);} /* the read and the typical line arrive with the day ledger */
   }
   function rsMark(){ /* 0728gc: the tapped row's outline, re-seated after every Live render */
-    try{var L=document.querySelectorAll(".ride[data-rs]"),i;for(i=0;i<L.length;i++)L[i].classList.toggle("rs-on",!!rsId&&L[i].getAttribute("data-rs")===rsId);}catch(e){}
+    try{var L=document.querySelectorAll(".ride[data-rs],.hl-row[data-rs]"),i;for(i=0;i<L.length;i++)L[i].classList.toggle("rs-on",!!rsId&&L[i].getAttribute("data-rs")===rsId);}catch(e){}
   }
   var rsOpenAt=0,rsGrowT=null,rsHold=false; /* 0728jv: the open's clock; the pending repaint. 0728jw: the open holds the fetch's paint */
   function rsClose(){rsId=null;rsTok++;clearInterval(rsPoll);clearTimeout(rsGrowT);rsGrowT=null;if(rsEl)rsEl.innerHTML="";rsMark();}
