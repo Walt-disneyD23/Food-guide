@@ -1250,8 +1250,8 @@
   .hl-bar{flex:1;min-width:0} .hl-bar i{display:block;height:8px;border-radius:999px} .hl-row .pf-now{font-size:var(--fs-title);margin-left:auto;white-space:nowrap}
   /* 0728rg THE LINE IS A DOOR (sheet 661): a ride's row on Hot lines opens its sheet, as its row does on every other list; the tapped row wears the outline (0728gc's answer, drawn clear of the row's words); L-B: one closing line when the six rows stop inside a tie */
   .hl-row[data-rs]{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .hl-row.rs-on{border-radius:12px;outline:1.5px solid var(--accent);outline-offset:3px;border-color:transparent;box-shadow:none}
-  .hl-row.rs-on+.hl-row,.hl-row.rs-on+.hl-more{border-top-color:transparent}
+  .hl-row.hl-press{background:var(--accent-soft);box-shadow:0 0 0 7px var(--accent-soft);border-radius:8px;border-color:transparent} /* 0728rh THE ROW ANSWERS THE FINGER (P-A, sheet 664; a trial on Hot lines): the row fills with the soft accent while the finger is down and until its sheet covers it. 0728rg's outline on this row is retired: it was put on as the sheet opened, so the sheet's own dim hid it */
+  .hl-row.hl-press+.hl-row,.hl-row.hl-press+.hl-more{border-top-color:transparent}
   .hl-more{padding:10px 2px 4px;border-top:1px solid var(--line);font-size:var(--fs-title);font-weight:600;color:var(--muted)}
 
   .state{text-align:center;padding:54px 20px;color:var(--muted)}
@@ -3517,7 +3517,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rg</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rh</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5186,9 +5186,16 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     el.innerHTML=(feed?'<section class="lv-box b-horn">'+feed+'</section>':'')+'<section class="lv-box b-flame">'+lvHead(tabs,'Hot lines'+((typeof ptNm==="function")?ptNm(hlScope):""),items.length?'<button class="lv-shr hl-share" type="button" aria-label="Share Hot lines"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></button>':'')+'<div class="favcard pg-list">'+(feed?'':seg)+body+'</div></section>'; /* 0728qw: each chapter in its own box - Callouts (when it speaks), then Hot lines */ /* 0728lj H-A: the lens switch sits in the kicker seat */
     el.querySelectorAll(".hl-tab").forEach(function(b){b.addEventListener("click",function(){
       hlLens=b.getAttribute("data-lens");renderCrowdPulse();});});
-    el.querySelectorAll(".hl-row[data-rs]").forEach(function(w){var go9=function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"));};w.addEventListener("click",go9);w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go9();}});}); /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) */
-    var hs9=el.querySelector(".hl-share");if(hs9)hs9.addEventListener("click",function(){hlShare();}); /* 0728rg: the share door on the title's line, where Callouts' sits (S-A) */
-    if(typeof rsMark==="function")rsMark(); /* the room is rebuilt on every poll: the tapped row's outline is re-seated */
+    el.querySelectorAll(".hl-row[data-rs]").forEach(function(w){ /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) · 0728rh THE ROW ANSWERS THE FINGER (owner glass 12:01 PM: "there is no feedback on the tap"; P-A ruled 12:15 PM on sheet 664, a trial on these rows first): the row is tinted 80 ms after the finger lands - a scroll that starts sooner never tints it - and loses the tint if the finger travels; a tap shows the tint, and 110 ms later the sheet opens over it. The keyboard opens at once */
+      var go9=function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"));},t9=null,x9=0,y9=0,busy9=false;
+      function off9(){clearTimeout(t9);t9=null;w.classList.remove("hl-press");}
+      w.addEventListener("touchstart",function(ev){var p=ev.touches&&ev.touches[0];if(!p||busy9)return;x9=p.clientX;y9=p.clientY;clearTimeout(t9);t9=setTimeout(function(){t9=null;w.classList.add("hl-press");},80);},{passive:true});
+      w.addEventListener("touchmove",function(ev){var p=ev.touches&&ev.touches[0];if(p&&!busy9&&(Math.abs(p.clientX-x9)>10||Math.abs(p.clientY-y9)>10))off9();},{passive:true});
+      w.addEventListener("touchcancel",function(){if(!busy9)off9();},{passive:true});
+      w.addEventListener("touchend",function(){if(!busy9)setTimeout(function(){if(!busy9)off9();},350);},{passive:true}); /* a lift that brings no tap leaves no tint behind */
+      w.addEventListener("click",function(){if(busy9)return;busy9=true;clearTimeout(t9);t9=null;w.classList.add("hl-press");setTimeout(function(){go9();setTimeout(function(){busy9=false;w.classList.remove("hl-press");},320);},110);});
+      w.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();go9();}});}); /* 0728rg THE LINE IS A DOOR (owner, Thu Dec 3, 2026, 11:14 AM: "we should make the rides on the live view tappable, no? Then it will open the rides card"; ruled 11:21 AM on sheet 661) */
+    var hs9=el.querySelector(".hl-share");if(hs9)hs9.addEventListener("click",function(){hlShare();}); /* 0728rg: the share door on the title's line, where Callouts' sits (S-A) */ /* 0728rh: the re-seat of the outline left this room with the outline */
     el.querySelectorAll("[data-cpscope]").forEach(function(b){b.addEventListener("click",function(){ /* scoped binder - the 0719r lesson; hlScope keeps its name + persistence */
       hlScope=b.getAttribute("data-cpscope");store.set("hlScope",hlScope);renderCrowdPulse();});});
     el.querySelectorAll(".pf-shr").forEach(function(b){b.addEventListener("click",function(){ /* 0711f: story door */
@@ -6186,11 +6193,13 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       for(i=0;i<names.length;i++){ws=String(names[i].nm).split(" ");
         for(k=0;k<ws.length;k++){a=[{s:ws[k],f:f,c:C.ink,g:0}];
           if(k===ws.length-1){if(names[i].pk)a.push({s:names[i].pk,f:pf,c:C.muted2,g:10});if(i<names.length-1)a.push({s:"·",f:f,c:C.ink,g:sp*2});}
-          A.push({ch:a,g:(k===0&&i>0)?sp*2:sp});}}
-      if(more>0)A.push({ch:[{s:"+ "+more+" more",f:f,c:C.ink,g:0}],g:sp*2});
+          A.push({ch:a,g:(k===0&&i>0)?sp*2:sp,n:i,h:k===0});}}
+      if(more>0)A.push({ch:[{s:"+ "+more+" more",f:f,c:C.ink,g:0}],g:sp*2,n:-1,h:true});
       return A;}
     function aw(a){var w=0,j;for(j=0;j<a.ch.length;j++)w+=(j?a.ch[j].g:0)+MW(a.ch[j].s,a.ch[j].f);return w;}
     function lines(A,mw){var out=[],cur=[],x=0,i,w;for(i=0;i<A.length;i++){w=aw(A[i]);if(cur.length&&x+A[i].g+w>mw){out.push(cur);cur=[];x=0;}x+=(cur.length?A[i].g:0)+w;cur.push(A[i]);}if(cur.length)out.push(cur);return out;}
+    function linesW(A,mw){ /* 0728rh A NAME KEEPS ITS LINE (N-A, owner-ruled Thu Dec 3, 2026, 12:11 PM on sheet 663: "agree with NA as well"; field-born on his own cards - "Winnie the / Pooh", "The / Barnstormer"): as lines(), but a name that would run out of line and can sit whole on the next one starts there. h marks a name's first word, n its name */
+      var out=[],cur=[],x=0,i,j,w,nw;for(i=0;i<A.length;i++){w=aw(A[i]);if(A[i].h&&cur.length){nw=w;for(j=i+1;j<A.length&&A[j].n===A[i].n&&!A[j].h;j++)nw+=A[j].g+aw(A[j]);if(x+A[i].g+nw>mw&&nw<=mw){out.push(cur);cur=[];x=0;}}if(cur.length&&x+A[i].g+w>mw){out.push(cur);cur=[];x=0;}x+=(cur.length?A[i].g:0)+w;cur.push(A[i]);}if(cur.length)out.push(cur);return out;}
     function put(ln,x,yb){var i,j,a;for(i=0;i<ln.length;i++){a=ln[i];if(i)x+=a.g;for(j=0;j<a.ch.length;j++){if(j)x+=a.ch[j].g;T(a.ch[j].s,x,yb,a.ch[j].f,a.ch[j].c);x+=MW(a.ch[j].s,a.ch[j].f);}}}
     ctx.clearRect(0,0,W,H);
     var cx=36,cy=36,cw=W-72,ch=H-72;
@@ -6212,7 +6221,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
         if(ln.length>2){ln=ln.slice(0,2);ln[1][ln[1].length-1].ch.push({s:"…",f:f,c:C.ink,g:0});}
         ln.forEach(function(l,j){put(l,X,mid+14-(ln.length-1)*20+j*40);});}
       else{ /* a tie: how many lines, then the first names that fit on two lines with the count of the rest */
-        f=SG("800",32);for(k=Math.min(3,n);k>=1;k--){ln=lines(atoms(q.names.slice(0,k),n-k,f,IN("700",22)),MX);if(ln.length<=2)break;}
+        f=SG("800",32);for(k=Math.min(3,n);k>=1;k--){var A9=atoms(q.names.slice(0,k),n-k,f,IN("700",22));ln=linesW(A9,MX);if(ln.length<=2)break;ln=lines(A9,MX);if(ln.length<=2)break;} /* 0728rh N-A: whole names first; the same names by the word when that is what fits - never fewer names than before */
         if(ln.length>2){f=SG("800",28);ln=lines(atoms(q.names.slice(0,1),n-1,f,IN("700",20)),MX).slice(0,2);} /* the count above the names is whole whatever the names do */
         T(n+" lines",X,mid-(ln.length>1?34:18),IN("800",26),C.muted2,"left","2px");
         ln.forEach(function(l,j){put(l,X,mid+(ln.length>1?6:24)+j*38);});}
@@ -12414,7 +12423,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(!rpDigs){var n9=0;rsPoll=setInterval(function(){n9++;if(rsId!==rid||n9>20){clearInterval(rsPoll);return;}if(rpDigs){clearInterval(rsPoll);rsFetch();}},500);} /* the read and the typical line arrive with the day ledger */
   }
   function rsMark(){ /* 0728gc: the tapped row's outline, re-seated after every Live render */
-    try{var L=document.querySelectorAll(".ride[data-rs],.hl-row[data-rs]"),i;for(i=0;i<L.length;i++)L[i].classList.toggle("rs-on",!!rsId&&L[i].getAttribute("data-rs")===rsId);}catch(e){}
+    try{var L=document.querySelectorAll(".ride[data-rs]"),i;for(i=0;i<L.length;i++)L[i].classList.toggle("rs-on",!!rsId&&L[i].getAttribute("data-rs")===rsId);}catch(e){}
   }
   var rsOpenAt=0,rsGrowT=null,rsHold=false; /* 0728jv: the open's clock; the pending repaint. 0728jw: the open holds the fetch's paint */
   function rsClose(){rsId=null;rsTok++;clearInterval(rsPoll);clearTimeout(rsGrowT);rsGrowT=null;if(rsEl)rsEl.innerHTML="";rsMark();}
