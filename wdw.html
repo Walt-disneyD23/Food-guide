@@ -3521,7 +3521,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rl</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rm</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -17523,20 +17523,28 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         if(M.rows.length>=14){ /* a long list (Magic Kingdom): the longer lines in two rows of ornaments, the others as a two-column list */
           var n1=nb>6?Math.floor(nb/2):nb,g1=big.slice(0,n1),g2=big.slice(n1),w1=n1>=5,w2=g2.length>=6,y0=w1?758:754,per=Math.ceil(nr/2),PIT=Math.min(62,Math.floor(296/Math.max(per,1))),lf=PIT>=56?27.5:PIT>=46?25.5:23.5,y,yc,colw=(TM_W-120)/2; /* the list takes the room it has: fewer rides, bigger lines */
           o=o.concat(tmSec(354,secB));
+          if(nb>12){ /* 0728rm A NAME KEEPS ITS SIZE (N-B, sheet 701; owner Dec 6, 9:50 PM "I like your suggestions, let's do it"): more than twelve longer lines sit in three rows - two rows of eight squeezed names to 14-16, under THE CARD IS READ SMALL's floor - and the other group is the two-column list, as three rows leave no room for its ornaments */
+            var a3=Math.ceil(nb/3),b3=Math.ceil((nb-a3)/2),G3=[big.slice(0,a3),big.slice(a3,a3+b3),big.slice(a3+b3)],k3,q3,yy,R3,pit3;per=Math.ceil(nr/2);
+            for(k3=1;k3>.62;k3-=.04){q3=[];yy=354+40*k3;G3.forEach(function(g,gi){var rf=function(v){return (22+v*.3)*k3;},fs=gi?20.5:21.5;R3=row(g,yy+rmax(g,rf,1),16,fs,gi?"#2F7DBF":"#1B66A8",rf,gi?0:1,fs+7,fs+3.5,1);q3=q3.concat(R3.o);yy=R3.bot+24*k3;});
+              y0=yy+26;pit3=per>1?Math.min(46,(1064-(y0+42))/(per-1)):46;if(!nr||pit3>=38)break;}
+            o=o.concat(q3);if(nr){o=o.concat(tmSec(y0,secR));rest.forEach(function(x,i){var xx=60+Math.floor(i/per)*colw,yy2=y0+42+(i%per)*pit3;o=o.concat(tmBall(xx+22,yy2-8,18.5,"#5E9FD2",String(x.v),19.5));o.push(tmT(x.n,xx+54,yy2,23.5,TM_C.ink,500,"start",0,colw-64));});}
+            y0=758;}
+          else{
           if(n1)o=o.concat(row(g1,w1?426:430,w1?16:13,w1?21.5:24,"#1B66A8",function(v){return w1?26+v*.38:30+v*.44;},1,w1?29:33,(w1?21.5:24)+4,1).o);
           if(g2.length)o=o.concat(row(g2,w1?598:602,w2?13:17,w2?20:21.5,"#2F7DBF",function(v){return w2?27+v*.34:30+v*.36;},0,w2?28:31,w2?23.5:25,1).o);
           y=y0+40+(PIT-39)*.45;if(nr&&nr<=7){var r7=Math.min(58,(TM_W-120)/nr/2-14),f7=nr>6?21:23.5;o=o.concat(tmSec(y0,secR),row(rest,y0+50+r7,nr>6?12:14,f7,"#5E9FD2",function(){return r7;},false,f7+13,f7+5,1).o);}else if(nr){o=o.concat(tmSec(y0,secR));rest.forEach(function(x,i){var xx=60+Math.floor(i/per)*colw,yy=y+(i%per)*PIT,br=18.5*lf/23.5;o=o.concat(tmBall(xx+br+3.5,yy-lf*.34,br,"#5E9FD2",String(x.v),19.5*lf/23.5));o.push(tmT(x.n,xx+br*2+17,yy,lf,TM_C.ink,500,"start",0,colw-br*2-27));});}
+          }
           yc=y0+40+296;if(M.closed.length)o=o.concat(tmClosed(yc,52,M.closed));
           o=o.concat(tmLinesStrip(M,yc+(M.closed.length?82:50),false));
         }else{ /* a short list: every ride an ornament, sized by its wait */
-          var lim=M.closed.length?1080:1146,fills=["#1B66A8","#2F7DBF","#2F7DBF"];
+          var lim=M.closed.length?1054:1120, /* 0728rm (owner glass Dec 6, 9:25 PM, IMG_8554, Animal Kingdom: "those lower bulbs ... can come up a touch to make a little breathing room from the below"): the last name ends clear of the strip beneath, and the gap above the other group no longer grows past 1.15 with the zoom */fills=["#1B66A8","#2F7DBF","#2F7DBF"];
           var lay=function(k){var q=[],rows2,rf,fsn,mxc,gap,y1,y,h,R,n,r,fs2,mx2,ys2,bot=0;
             if(!nr){rows2=[];h=nb>9?4:3;for(n=0;n<nb;n+=h)rows2.push(big.slice(n,n+h));rf=function(v){return 34+v*.48;};fsn=23;mxc=nb>9?15:19;gap=46;y1=360;}
             else if(nb<=3){rows2=nb?[big]:[];rf=function(v){return 50+v*.95;};fsn=30;mxc=16;gap=34;y1=378;}
             else if(nb<=5){rows2=[big];rf=function(v){return 40+v*.62;};fsn=23;mxc=nb===4?17:14;gap=34;y1=372;}
             else{h=Math.floor(nb/2);rows2=[big.slice(0,h),big.slice(h)];rf=function(v){return 34+v*.48;};fsn=21;mxc=14;gap=30;y1=360;}
             fsn=+(fsn*Math.min(1.24,Math.max(1,k*.86))).toFixed(1);y=y1;if(nb){q=q.concat(tmSec(y1,secB));y=y1+44;rows2.forEach(function(grp,ki){R=row(grp,y+rmax(grp,rf,k),mxc,fsn,fills[Math.min(ki,2)],rf,1,fsn+12,fsn+5,k);q=q.concat(R.o);bot=R.bot;y=bot+gap*k;});}
-            if(nr){ys2=nb?y+(nr>3?58:80)*k:y1;q=q.concat(tmSec(ys2,secR));n=nr;r=(n>6?Math.min(46,(TM_W-120)/n/2-12):n>3?46:54)*(nb?1:1.15);fs2=n>6?20:n>3?22:27;mx2=n>6?11:n>3?13:22;
+            if(nr){ys2=nb?y+(nr>3?58:80)*Math.min(k,1.15):y1;q=q.concat(tmSec(ys2,secR));n=nr;r=(n>6?Math.min(46,(TM_W-120)/n/2-12):n>3?46:54)*(nb?1:1.15);fs2=n>6?20:n>3?22:27;mx2=n>6?11:n>3?13:22;
               R=row(rest,ys2+52+r,mx2,fs2,"#5E9FD2",function(){return r;},false,fs2+12,fs2+5,1);q=q.concat(R.o);bot=R.bot;}
             return {o:q,bot:bot};};
           for(k=1.6;k>.6;k-=.04){L=lay(k);if(L.bot<=lim)break;} /* the ornaments take the room the card has: up to a third bigger, or smaller until they fit */
@@ -17642,7 +17650,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         shows.forEach(function(s){var a0=s.w.from<=m1,z0=s.w.to>=mz,tm=(s.w.times||[]).map(function(x){return String(x).replace(":00","");}),note=fest?"With the "+String(fest.name)+(fest.w.to>=mz?"":(fest.w.to===s.w.to?", also":"")+" to "+tmMD(fest.w.to)):"";
           B.push({h:note?292:248,say:s.name.split(" ")[0]+" every night"+(z0?"":" to "+tmMD(s.w.to)),draw:function(y,tight,Z){
             var o=tmBlock(y,this.h*Z,"Every night"+(a0?"":" from "+tmMD(s.w.from))+(z0?"":" to "+tmMD(s.w.to)),s.name,tm.length?tmNumW(tm.length)+" show"+(tm.length>1?"s":"")+" each night":null,Z);
-            tm.slice(0,3).forEach(function(t,i){o=o.concat(tmTpill(92+i*251.7*Z,y+142*Z,t,233*Z,84*Z,36*Z));});if(note)o.push(tmT(note,92,y+262*Z,Math.max(24,20.8*Z),TM_C.mu,500,"start",0,896));return o;}});});
+            var n3=Math.min(tm.length,3),g3=18.7*Z,w3=Math.min(233*Z,(896-(n3-1)*g3)/n3);tm.slice(0,3).forEach(function(t,i){o=o.concat(tmTpill(92+i*(w3+g3),y+142*Z,t,w3,84*Z,36*Z));}); /* 0728rm NOTHING PAST ITS PANEL (owner glass Dec 6, 2026, 9:18 PM, IMG_8552: "8pm tile falling off the edge"): the tiles share the panel's inner width - three end at its edge, in line with the tile in the block below; the blocks' growth to 1.28 (0728rk) had carried the third past it */if(note)o.push(tmT(note,92,y+262*Z,Math.max(24,20.8*Z),TM_C.mu,500,"start",0,896));return o;}});});
         /* Extended Evening */
         if(ee.length){(function(){var W=uniq(ee,function(k){return tmSpan(H[k].eeh.o,H[k].eeh.c);}),DW=uniq(ee,function(k){return tmDowN(tmDs(X,k));}),DU=uniq(ee,function(k){return H[k].eeh.c-H[k].eeh.o;}),atc=ee.every(function(k){return H[k].eeh.o===H[k].c;}),one=W.length===1;
           B.push({h:one?240:306,say:tmNumW(ee.length,1)+" Extended Evening"+(DW.length===1?" "+TM_DOWS[+DW[0]]:"s"),draw:function(y,tight,Z){
