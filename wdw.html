@@ -3521,7 +3521,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rk</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rl</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4415,7 +4415,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var done9=false,slow9=setTimeout(function(){if(done9||!usingFallback)return;setPulse("error");elStatusText.textContent="Lineup";render();},(typeof navigator!=="undefined"&&navigator.onLine===false)?0:12000); /* 0728fo OFFLINE SAYS OFFLINE (owner glass 11:57 AM Oct 7, the shell review: a minute in airplane mode and the status still read “Live — Wait times are connected and refreshing automatically”). In the shell a request made with no connection never fails — it waits — so the catch below never ran and the pulse set above stood. While the board has nothing but the lineup, a load that has not answered in 12 seconds (at once when the phone itself says it is offline) wears the catch’s own face: Offline, the lineup without wait times, still retrying. The waiting request is left alone; when it lands the pulse returns. A board that already holds waits is untouched (the 6-minute “Catching up” is its judge). */
     var chain=parks.length?Promise.resolve():(discoverParks().then(function(){return Promise.all([fetchRoster(),fetchSchedule()]);}));
     return chain.then(fetchLive).then(function(){
-      done9=true;clearTimeout(slow9);if(rcOff()&&window.__pwBack)setTimeout(window.__pwBack,3000); /* 0728re: back from offline - the Wrap keeps its sentence's word */if(liveState==="error")setPulse("ok");
+      done9=true;clearTimeout(slow9);if(rcOff()&&window.__pwBack)setTimeout(window.__pwBack,3000); /* 0728re: back from offline - the Wrap keeps its sentence's word */if(liveState!=="ok")setPulse("ok"); /* 0728rl A READ THAT LANDS CLEARS THE DOT (owner glass Sun Dec 6, 2026, 5:54 PM, IMG_8538: "Catching up" in amber over "Updated just now"): back from the background the app reads at once, but the second-by-second judge marks the board stale again while that read is in the air - and a read that landed cleared only the Offline face. The amber dot then stood over fresh waits until the next read began, three minutes on. A read that lands is the proof the board is live: it clears either face. */
       usingFallback=false;lastUpdated=new Date();scheduleNext();pfTick();rdLtgTick();if(typeof tyPollTick==="function")tyPollTick();render();checkAlerts();sbSweep();updateAlertBadge();scheduleConfirm();if(typeof pfRecTick==="function")pfRecTick(); /* 0721f: the badge counts the REAL roster - the boot count ran against static ids and nothing re-counted when the live roster landed (the 5:20 blank-badge specimen) */ /* 0718s: the lightning feed rides the poll, self-throttled */
       if(navTab==="myrides"&&typeof renderMyRidesPage==="function")renderMyRidesPage();
       rsWarm(); /* 0728kc THE DAY IS WARM BEFORE THE TAP: every live poll warms the ride sheet's day copy (the file is 40-130 KB; the poll already pulls ~230 KB a cycle); nothing in the background */
@@ -14774,7 +14774,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       return pwDigDay(g,tmp);
     };
     window.__pwDayLvl=pwDayLvl;
-    window.__avL=function(){return (pwAlmData&&pwAlmData.cells&&pwAlmData.cells.length)?__avLens(pwAlmData.cells):null;};window.__avTier=pwAlmTier;window.__avKey=pwAlmKeyHTML;window.__avGo=pwAlmPrefetch;window.__slGo=pwSlPrefetch;window.__slOrd=slOrd;window.__slAnchorOf=slAnchorOf;window.__slAnchors=function(){return pwSlData?pwSlData.anchors:null;};window.__tfL=__tfDLens;window.__ccM=__ccGet; /* L2 Cut 1: the predicate + the day lens join the export seam \u2014 one function each, every consumer */ /* Cut D (D-1): the alm-pool export (__pwDayRoll precedent) \u2014 ONE lens, one tier fn, the key verbatim, and the session\u2019s own /almanac warm. The funnel speaks ONLY this number family (Funnel-Spec Laws 2+3); the mock\u2019s re-implementation is dead. */
+    window.__avL=function(){return (pwAlmData&&pwAlmData.cells&&pwAlmData.cells.length)?__avLens(pwAlmData.cells):null;};window.__avTier=pwAlmTier;window.__avKey=pwAlmKeyHTML;window.__avGo=pwAlmPrefetch;window.__slGo=pwSlPrefetch;window.__slOrd=slOrd;window.__slAnchorOf=slAnchorOf;window.__slAnchors=function(){return pwSlData?pwSlData.anchors:null;};window.__tfL=__tfDLens;window.__ccM=function(){pwRcdFresh(false);return __ccGet();}; /* 0728rl THE RECORD FOLLOWS THE DAY: the crowd model's one door is where a stale record is noticed */ /* L2 Cut 1: the predicate + the day lens join the export seam \u2014 one function each, every consumer */ /* Cut D (D-1): the alm-pool export (__pwDayRoll precedent) \u2014 ONE lens, one tier fn, the key verbatim, and the session\u2019s own /almanac warm. The funnel speaks ONLY this number family (Funnel-Spec Laws 2+3); the mock\u2019s re-implementation is dead. */
     function pwMonthGrid(cur){
       var a=cur.split("-"),y=+a[0],m=+a[1];
       var first=cur+"-01",lastD=new Date(y,m,0).getDate(),last=cur+"-"+("0"+lastD).slice(-2);
@@ -15462,6 +15462,23 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         var q=pwAlmPrefetch.__q;pwAlmPrefetch.__q=[];
         if(pwAlmData)for(var i=0;i<q.length;i++)q[i]();
       })["catch"](function(){pwAlmPrefetch.__busy=0;});}
+    /* ===== 0728rl THE RECORD FOLLOWS THE DAY (owner glass Fri Dec 4, 2026, 2:03-2:04 AM, IMG_8466-8467: Plan's week strip sat on dots for Dec 3 until a hard close; Sun Dec 6, 9:04 PM "the previous day won't fill in ... a hard close and open fixes it"). The session read /almanac once and kept that copy, so a session that outlived the night held a record that ended two days back - Plan's week, the crowd calendar, and since 0728rk the month card's finished days all read it. The Worker rolls yesterday into the record between 12:10 and 12:39 AM ET. So: when the copy held ends before yesterday, the record is asked for again - when the app comes back to the front, or when a page asks for the crowd model; never on a timer (no page redraws under a thumb), not before 12:40 AM, and at most once in fifteen minutes. A copy that is no newer changes nothing. When a newer one lands, /seasonal is read with it (the two build one model, as on a fresh open), the models built on the old copy are dropped, and the screen that is open is redrawn only if it reads the record: the This Month page, Plan's landing, the crowd calendar. A failed read keeps the copy held. ===== */
+    var pwRcdAt=0,pwRcdChk=0,pwRcdBusy=false,PW_RCD_GAP=900000;
+    function pwRcdLast(a){var d=a&&a.days,i;if(!d)return null;for(i=d.length-1;i>=0;i--)if(d[i].h)return d[i].d;return null;} /* the last day a copy of the record holds a headliner figure for */
+    function pwRcdPaint(){try{
+      if(tmSt.open){tmRender();return;}
+      if(navTab==="pulse"&&((rpView==="plan"&&!rpDest)||rpView==="ccal")&&typeof renderPulsePage==="function")renderPulsePage();
+      pwAlmDoorPatch();}catch(e){}}
+    function pwRcdFresh(back){ /* back: the app has just come to the front */
+      var now=Date.now(),was;
+      if(pwRcdBusy||!pwAlmData||(!back&&now-pwRcdChk<30000))return;pwRcdChk=now;
+      was=pwRcdLast(pwAlmData);if(!was||!(was<etDate(1))||rcEtMin(new Date(now))<40||now-pwRcdAt<PW_RCD_GAP)return;
+      pwRcdBusy=true;pwRcdAt=now;
+      fetch(WRAP_URL+"/almanac").then(function(r){return r.json();}).then(function(d){
+        if(!(d&&d.ok&&d.cells&&d.cells.length&&pwRcdLast(d)>was)){pwRcdBusy=false;return;} /* no newer day yet: the copy held stands */
+        return fetch(WRAP_URL+"/seasonal").then(function(r){return r.json();}).then(function(v){return (v&&v.ok&&v.seeded&&v.sv&&v.sv.anchors)?v.sv:null;},function(){return null;}).then(function(sv){
+          pwAlmData=d;if(sv)pwSlData=sv;__ccC=null;__tfLC=null;pwRcdBusy=false;pwRcdPaint();});
+      })["catch"](function(){pwRcdBusy=false;});}
     function pwAlmDoorPatch(){var d=$id("pwAlmDoor");if(!d||!pwAlmData)return;
       var sp=d.querySelector(".pw-alm-spark");if(sp)sp.innerHTML=pwAlmSparkBars(pwAlmData.cells);}
     function pwAlmWireDoor(){var d=$id("pwAlmDoor");if(!d)return;
@@ -15855,6 +15872,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     }
     window.__pwTodayFresh=pwTodayFresh;
     document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")pwTodayFresh(false);});
+    document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")pwRcdFresh(true);});window.addEventListener("pageshow",function(e){if(e&&e.persisted)pwRcdFresh(true);}); /* 0728rl THE RECORD FOLLOWS THE DAY: back at the front, the record is judged at once (hung here, beside the recap's own return, so the record's functions above stay free of the page) */
     /* ===== 0728mq HIGHLIGHTS - THE WRAP'S FIFTH TAB (owner-ruled Thu Nov 12, 2026, 4:14-5:20 PM on the wrap-new-tab sheets and the phone specimen: "I like the highlights tab" - A, The Reel: "just tried the tab you made, A is the way to go" - "yes, chips on" - the best deal's two guards: "im ok with those guards, and make sure its readable in simple terms" - rows are doors - the month's first day shows the month just ended). Blueprint: Highlights-Spec.md. ONE READ when the tab opens, never on every Wrap open (Wrap-Doctrine 1.2): /digest from the earlier of yesterday's month's first day and yesterday - 27, to yesterday; the baseline is the one the app already holds (pfBase). No Worker change. Every measure is one the Wrap already prints: the sustained peak (su.pk), the 20 / 45 / 70 bands (tierOfWait), a stop is an outage, the pool is the month board's (realRides, not pwExcluded, not pwShow). The chips JUMP; they never filter. This cut: the pill, the read, the head, the chips, the three chapters, Yesterday's three ===== */
     var pwHiC=null,pwHiY=null,pwHiOn=false,pwHiIv=null,pwHiRide=null,pwHiPark=null,pwHiEeAll=false,pwHiKeep=false,pwHiAt=null,pwHiTap=null,pwHiJmp=0;
     var pwLv=null,pwLvWin="6",PW_LV_K=["lvx","lvbw","lvll","lvdn","lvmo","lvrf"]; /* 0728ne THE LONG VIEW: the Worker's answer {yd, st load|ok|build|miss, a}, the picked window, the six summaries in their order */
