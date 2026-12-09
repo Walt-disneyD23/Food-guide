@@ -3525,7 +3525,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rp</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rq</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -12334,6 +12334,9 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(rd.why||rd.brg)return (rd.brg?'<span class="td-brg">'+esc(rd.brg)+'</span> ':'')+esc(rd.why);
     return "";
   }
+  function lrcPlain(w){ /* 0728rq THE BOARD'S WORDS STAY ON THE BOARD: the card's own door on the engine's sentence. A refurbishment's line ends by telling a board owner about the ride's seat; the card stops before it. The engine's sentence is not touched */
+    return String(w||"").replace(/ ?Its seat returns when it reopens\.$/,"");
+  }
   function lrcModel(rid){ /* 0728gj THE LIVE RIDE CARD (Live-Ride-Card-Spec v1, owner-ruled Oct 13 on live-ride-card-mock.png and live-card-head-mock.png): the ride AS OF THE MOMENT YOU PRESS SHARE. The live parts of the card, read from the seats the sheet reads — liveById, rsRead, rsFeedHit, the lane record; the Wrap module's own builders add the day (__ppLiveRideCard). {rid,name,line,lead,pill,sub,ll} or null. The headline's number wears its band and the pill carries the feed's judgement in words (COLOR NEVER CARRIES ALONE); the box says what the sheet's box says. */
     var r=roster[rid],lv=liveById[rid];if(!r)return null;
     var st=lv?lv.status:null,has=!!(lv&&st==="OPERATING"&&lv.wait!==null),rd=rsRead(rid),o={rid:rid,name:r.name,line:"",lead:null,pill:null,sub:"",ll:null};
@@ -12347,9 +12350,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(c&&c.kind!=="re"){var t9=(typeof pfMetaTail==="function")?pfMetaTail(c).replace(/^\s+/,""):"",r9=(typeof pfMetaR3==="function")?pfMetaR3(c).replace(/^\s*\u00b7\s*/,""):"",lb9=["typically this half-hour"];if(t9)lb9.push(t9);if(r9)lb9.push(r9); /* 0728nl THE LIVE RIDE CARD JOINS THE CHUNKY FAMILY (owner-ruled Sat Nov 14, 2026 on sheets 88\u201392: L-C 9:20 PM "LC looks great"; the cases 9:30 PM "those look wonderful!!"): the single callout card's hero, from the same feed card - the typical with its label (a clause a line, as pfCardModel's lab says it), struck only on a GO NOW (X-A), the receipt, the kind's ink; the basis line only where the feed names its window */
       o.hero={typ:String(c.typ),lab:lb9,strike:c.kind==="go",d:o.pill.rec,ink:o.pill.c};o.basis=c.bw?("Typical = this half-hour over "+c.bw+" of live waits"):null;}
     if(st==="DOWN"){if(rd.why){var w9=rsDownWhy(rd.why);o.sub=w9.charAt(0).toUpperCase()+w9.slice(1);}} /* the sheet's own sentence after "Down right now ·", standing alone under the headline that already says it */
-    else{var rr9=(typeof tyRowRead==="function")?tyRowRead(rid):null; /* 0728ks THE CARD COPIES THE SHEET'S BOX: a ride seated on today's board sends the row's own sentence and its TYPICAL LOW footer, as the sheet shows them (THE SHEET REPEATS THE ROW, 0728ju); an unseated ride reads as before */
-      if(rr9&&rr9.text){o.sub=rr9.text;o.fl=rr9.fl||null;}
-      else o.sub=(rd.why||rd.brg)?(((rd.brg&&!c&&has)?rd.brg+" ":"")+rd.why):"";} /* the sheet's box, verbatim: the bridge leads only where it leads on the sheet (a posted wait, the feed quiet); with the feed's verdict in the pill, the typical read stands alone */
+    else{var q9=lrcPlain(rd.why),b9=(rd.brg&&!c&&has)?rd.brg:"";o.sub=q9?(q9+(b9?" "+b9:"")):b9;} /* 0728rq THE BOARD'S WORDS STAY ON THE BOARD (owner, Wed Dec 9, 2026, 4:22 PM, on his own glass of the card: "the share card does still have the today board language... Just the cards though if we do, don't want to affect the today board itself in any way"; 4:40 PM "It's still helpful to someone to see that, just not the today board verbiage"): a card is read by someone who has no board, so it says the engine's own sentence for the ride (rsRead: the ride alone, no order, no leave, no seat) for every ride, seated or not - the sentence first, then the bridge where the feed is quiet, the order the row gives them. 0728ks's copy of the row (THE CARD COPIES THE SHEET'S BOX) and its TYPICAL LOW footer retire from the card; the sheet in the app and the Today board are untouched and still repeat the row */
     var l=lv&&lv.lane;if(l)o.ll={k:l.k,at:l.at||null,price:l.price||null,full:!!l.full,stamp:lastUpdated?(fmtClock(lastUpdated.toISOString())||null):null}; /* the lane as posted (rsLL's record and clock) */
     return o;
   }
@@ -20461,6 +20462,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         function hair(yy){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();}
         function wr(t,mw,f,n){n=n||2;var ws=String(t).split(" "),ln=[],cur="",q,u,e;for(q=0;q<ws.length;q++){u=cur?cur+" "+ws[q]:ws[q];if(MW(u,f)>mw&&cur){ln.push(cur);cur=ws[q];}else cur=u;}if(cur)ln.push(cur);if(ln.length>n){e=ln.slice(n-1).join(" ");while(e.length>1&&MW(e+"…",f)>mw)e=e.slice(0,-1);ln=ln.slice(0,n-1).concat([e+"…"]);}return ln;} /* the painter's own wrap: a width is the width that is drawn (the 900 lines are tracked tighter) */
         function fit(t,mw,FN,wt,sz){var q;for(q=0;q<sz.length-1;q++)if(MW(t,FN(wt,sz[q]))<=mw)break;return sz[q];}
+        function balW(t,mw,f,n){var a=wr(t,mw,f,99),lo=0,hi=mw,md,q;if(a.length<2||a.length>n)return wr(t,mw,f,n);for(q=0;q<12;q++){md=(lo+hi)/2;if(wr(t,md,f,99).length<=a.length)hi=md;else lo=md;}return wr(t,hi,f,n);} /* 0728rq: the same number of lines, as even as they go - the narrowest width that still holds that count */
         function big(t,x,top,sz,c,side,sc){var q,sw=0,nw,g=sc||18;for(q=0;q<side.length;q++)sw=Math.max(sw,MW(side[q][0],side[q][1]));
           for(;;){nw=MW(t,SG("900",sz),(-sz*0.05).toFixed(1)+"px");if(x+nw+g+sw<=R||sz<=120)break;sz-=10;}
           var base=top+Math.round(sz*0.74),x0=x-Math.round(sz*0.03);
@@ -20491,13 +20493,9 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         else if(X.num!==null)y=big(X.num,L,y+34,330,X.numCol,mn,22);
         else if(X.tail)y=big(X.word,L,y+34,200,X.numCol,rn,22); /* the status word in the number's seat, "right now" where "min now" stands */
         else{var wz=fit(X.word,CW,SG,"900",[100,92,84,76]);y+=40+wz;P(X.word,L,y,SG("900",wz),X.numCol);}
-        if(X.sub){var sf=IN("500",31),sl=wr(X.sub,CW-52,sf,4),bh=33+sl.length*42+(X.fl?66:0),by=y+40;
-          rr(L,by,CW,bh,20);ctx.fillStyle="rgba(255,255,255,0.05)";ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="rgba(255,255,255,0.10)";ctx.stroke();
-          for(i=0;i<sl.length;i++)P(sl[i],L+26,by+53+i*42,sf,"#c9d3e6");
-          if(X.fl){var fy=by+33+sl.length*42,fl1=String(X.fl.l).toUpperCase(),flw=MW(fl1,IN("800",24),"2.4px"),fz=fit(String(X.fl.c),CW-52-flw-24,IN,"800",[28,26,24,22]);
-            ctx.strokeStyle="rgba(255,255,255,0.10)";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,fy);ctx.lineTo(R,fy);ctx.stroke();
-            P(fl1,L+26,fy+42,IN("800",24),C.muted,"left","2.4px");P(String(X.fl.c),R-26,fy+43,IN("800",fz),"#b3bbf7","right");}
-          y=by+bh;}
+        if(X.sub){var sf=SG("700",36),sl=balW(String(X.sub).replace(/ \u2014/g,"\u00a0\u2014").replace(/(\d) (AM|PM)\b/g,"$1\u00a0$2"),CW,sf,4); /* 0728rq THE SENTENCE WEARS THE CARD'S OWN TYPE (owner, Wed Dec 9, 2026, 4:40 PM: "the card is pretty but the box looks like it Doesn't belong"; sheets 742 and 743, T-C; 5:07 PM "I like TC, but would like to see it with a longer line"; 5:20 PM "Agree my friend, TC it is"): the read leaves its box - nothing else on the card sits in one - and is set in the headline's rounded type, quieter and smaller, at the card's margin under the receipt. Long sentences break into even lines, a dash stays with the word before it and a clock keeps its AM or PM. The TYPICAL LOW footer row went with the box */
+          for(i=0;i<sl.length;i++)P(sl[i],L,y+61+i*45,sf,"#b9c3dc","left","-0.4px");
+          y+=61+(sl.length-1)*45+18;}
         if(X.s4){y+=36;hair(y);var cw4=(CW-54)/4,fb=y+92,lz=25,zw=MW("0",SG("900",76)); /* L-C: one row of four, the figure over its label */
           X.s4.forEach(function(q){var z=fit(q.lab,cw4,IN,"600",[25,24,23,22,21]);if(z<lz)lz=z;});
           for(i=0;i<X.s4.length;i++){var q4=X.s4[i],x4=L+i*(cw4+18);P(q4.big,x4+(q4.one?zw:0),fb,SG("900",76),tcol(q4.cls));P(q4.lab,x4,fb+38,IN("600",lz),"#b9c4dd");} /* a single digit sits one digit to the right (owner, 9:20 PM: "it hugs the uptime number"); its label keeps the column's edge */
