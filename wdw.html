@@ -1250,6 +1250,10 @@
   .hl-bar{flex:1;min-width:0} .hl-bar i{display:block;height:8px;border-radius:999px} .hl-row .pf-now{font-size:var(--fs-title);margin-left:auto;white-space:nowrap}
   /* 0728rg THE LINE IS A DOOR (sheet 661): a ride's row on Hot lines opens its sheet, as its row does on every other list; the tapped row wears the outline (0728gc's answer, drawn clear of the row's words); L-B: one closing line when the six rows stop inside a tie */
   .hl-row[data-rs]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pf-card[data-rs]{cursor:pointer;-webkit-tap-highlight-color:transparent} /* 0728rp THE CALLOUT IS A DOOR: the row answers the finger as every row that opens a card does (P-A, 0728ri) */
+  .pf-card.rc-press{background:var(--accent-soft);box-shadow:0 0 0 7px var(--accent-soft);border-radius:8px;border-color:transparent!important}
+  .pf-card.rc-press+.pf-card,.pf-card.rc-press+.pf-all{border-top-color:transparent}
+  .rs-read .rs-fk{display:block;margin-bottom:3px}.rs-read .rs-fm{color:var(--ink)}.rs-read .rs-fm b{font-weight:700} /* 0728rp THE CARD REPEATS THE CALLOUT: the feed's kicker over the feed's sentence, in the read box */
   .hl-row.rc-press,.mr-rw.rc-press.rc-press,.ux-row.rc-press{background:var(--accent-soft);box-shadow:0 0 0 7px var(--accent-soft);border-radius:8px;border-color:transparent!important} /* 0728rh THE ROW ANSWERS THE FINGER (P-A, sheet 664; the trial on Hot lines) · 0728ri EVERY ROW ANSWERS THE FINGER (sheet 666; owner-ruled Thu Dec 3, 2026, 12:40 PM: "Sounds good let's do it"): a row that opens a sheet fills with the soft accent while the finger is down and until its sheet covers it. A row in a list - Hot lines, My Rides, Live shows - takes the fill a little past its own edges and gives up its hairlines; a row that is its own card (below) takes it inside its border */
   .hl-row.rc-press+.hl-row,.hl-row.rc-press+.hl-more,.mr-rw.rc-press+.mr-rw,.ux-row.rc-press.rc-press+.ux-row{border-top-color:transparent}
   .hl-more{padding:10px 2px 4px;border-top:1px solid var(--line);font-size:var(--fs-title);font-weight:600;color:var(--muted)}
@@ -3521,7 +3525,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728ro</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rp</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5205,6 +5209,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var hs9=el.querySelector(".hl-share");if(hs9)hs9.addEventListener("click",function(){hlShare();}); /* 0728rg: the share door on the title's line, where Callouts' sits (S-A) */ /* 0728rh: the re-seat of the outline left this room with the outline */
     el.querySelectorAll("[data-cpscope]").forEach(function(b){b.addEventListener("click",function(){ /* scoped binder - the 0719r lesson; hlScope keeps its name + persistence */
       hlScope=b.getAttribute("data-cpscope");store.set("hlScope",hlScope);renderCrowdPulse();});});
+    el.querySelectorAll(".pf-card[data-rs]").forEach(function(w){rcPress(w,function(){if(typeof rsOpen==="function")rsOpen(w.getAttribute("data-rs"),"feed");});}); /* 0728rp THE CALLOUT IS A DOOR (owner, Wed Dec 9, 2026, 3:48 PM, on his own glass of Live: "realized we didn't have this tappable (callouts)"; 3:52 PM "matching the same behavior as the other taps (hot lines, etc)"): the lead card and every row open the ride card through the one binder, so the press tint is the app's own and the share button keeps its own tap */
     el.querySelectorAll(".pf-shr").forEach(function(b){b.addEventListener("click",function(){ /* 0711f: story door */
       var c=pfLastShare.cards[+b.getAttribute("data-ci")];if(c)pfShareCallout(c,pfLastShare.days);});});
     var sp=el.querySelector(".pf-share-park");if(sp)sp.addEventListener("click",function(){pfSharePark();});
@@ -5884,6 +5889,15 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     for(k=0;k<3;k++)for(i=0;i<c.length;i++){if(i===L)continue;if((c[i].kind==="re"?0:c[i].kind==="go"?1:2)===k)o.push(i);}
     return c.length?[L].concat(o):[];
   }
+  function pfKickHTML(c){ /* 0728rp: the feed's kickers, lifted out whole so the ride card can wear them when it is opened from the feed */ /* 0728ni: the ROUGH comeback seats its two kickers as the GO comeback does (0728lh C-A's bytes, the second word in its own ink) */ /* 0728lh C-A: both kickers, each in its own ink, seated together (the mock's bytes) */
+    return c.kind==="go"?'<span class="pf-kick go">Go now</span>':c.kind==="rough"?'<span class="pf-kick rough">Rough right now</span>':(c.go?'<span><span class="pf-kick re">Just reopened</span><span class="pf-kick" style="opacity:.45;padding:0 7px">·</span><span class="pf-kick go">Go now</span></span>':c.rough?'<span><span class="pf-kick re">Just reopened</span><span class="pf-kick" style="opacity:.45;padding:0 7px">·</span><span class="pf-kick rough">Rough right now</span></span>':'<span class="pf-kick re">Just reopened</span>');}
+  function pfMetaHTML(c){ /* 0728rp: the feed's sentence, lifted out whole - one writer, so the row and the card it opens can never say it two ways */
+    var meta=c.kind==="re"
+      ?('back up at <b>'+esc(fmtClock(new Date(c.at).toISOString())||"")+'</b>'+(c.mid?'':' after a down period since '+esc(fmtClock(new Date(c.since).toISOString())||""))) /* 0728nk T-A: a comeback whose start the phone does not know says only when the ride came back */
+      :('typically <b>'+c.typ+'</b> this half-hour'+pfMetaTail(c)+' · <b>'+c.delta+' '+(c.kind==="go"?"under":"over")+'</b>'+pfMetaR3(c)); /* 0727k m-B: the card says its basis; rung 3 earns its tail */
+    if(c.go)meta+='<br>typically <b>'+c.go.typ+'</b> this half-hour'+pfMetaTail(c.go)+' · <b>'+c.go.delta+' under</b>'+pfMetaR3(c.go); /* 0728lh C-A: the comeback leads, the deal beneath - GO NOW's own sentence, word for word (SAME QUESTION SAME SENTENCE) */
+    if(c.rough)meta+='<br>typically <b>'+c.rough.typ+'</b> this half-hour'+pfMetaTail(c.rough)+' · <b>'+c.rough.delta+' over</b>'+pfMetaR3(c.rough); /* 0728ni: the comeback leads, the rough read beneath - ROUGH RIGHT NOW's own sentence, word for word (SAME QUESTION SAME SENTENCE) */
+    return meta;}
   function pfFeedHTML(scope,seg){
     seg=seg||""; /* Cut 2 (0719u): the section's park chips seat inside the card, after the head, in every carded state */
     var m=pfCallouts(scope);
@@ -5900,14 +5914,9 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(m.state==="quiet")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">Nothing unusual — the parks are running close to typical.</div>'+basis+'</div>';
     pfLastShare={cards:m.cards,days:m.days||0,moreN:m.moreN||0,scope:scope,pool:m.pool||null}; /* 0711g: the surface door reads scope+moreN too */
     var L9=pfLead(m),body=m.cards.map(function(c,ci){
-      var kick=c.kind==="go"?'<span class="pf-kick go">Go now</span>':c.kind==="rough"?'<span class="pf-kick rough">Rough right now</span>':(c.go?'<span><span class="pf-kick re">Just reopened</span><span class="pf-kick" style="opacity:.45;padding:0 7px">·</span><span class="pf-kick go">Go now</span></span>':c.rough?'<span><span class="pf-kick re">Just reopened</span><span class="pf-kick" style="opacity:.45;padding:0 7px">·</span><span class="pf-kick rough">Rough right now</span></span>':'<span class="pf-kick re">Just reopened</span>'); /* 0728ni: the ROUGH comeback seats its two kickers as the GO comeback does (0728lh C-A's bytes, the second word in its own ink) */ /* 0728lh C-A: both kickers, each in its own ink, seated together (the mock's bytes) */
-      var meta=c.kind==="re"
-        ?('back up at <b>'+esc(fmtClock(new Date(c.at).toISOString())||"")+'</b>'+(c.mid?'':' after a down period since '+esc(fmtClock(new Date(c.since).toISOString())||""))) /* 0728nk T-A: a comeback whose start the phone does not know says only when the ride came back */
-        :('typically <b>'+c.typ+'</b> this half-hour'+pfMetaTail(c)+' · <b>'+c.delta+' '+(c.kind==="go"?"under":"over")+'</b>'+pfMetaR3(c)); /* 0727k m-B: the card says its basis; rung 3 earns its tail */
-      if(c.go)meta+='<br>typically <b>'+c.go.typ+'</b> this half-hour'+pfMetaTail(c.go)+' · <b>'+c.go.delta+' under</b>'+pfMetaR3(c.go); /* 0728lh C-A: the comeback leads, the deal beneath - GO NOW's own sentence, word for word (SAME QUESTION SAME SENTENCE) */
-      if(c.rough)meta+='<br>typically <b>'+c.rough.typ+'</b> this half-hour'+pfMetaTail(c.rough)+' · <b>'+c.rough.delta+' over</b>'+pfMetaR3(c.rough); /* 0728ni: the comeback leads, the rough read beneath - ROUGH RIGHT NOW's own sentence, word for word (SAME QUESTION SAME SENTENCE) */
+      var kick=pfKickHTML(c),meta=pfMetaHTML(c);
       var num=(typeof c.w==="number")?'<span class="pf-now '+c.tier+'">'+c.w+'<small> MIN</small></span>':'';
-      return '<div class="pf-card'+(ci===L9?' pf-hero':'')+'"><div class="pf-top">'+kick+'<span class="pf-topr"><span class="pf-pk">'+esc(c.pk)+'</span>'+
+      return '<div class="pf-card'+(ci===L9?' pf-hero':'')+'"'+(c.id?' data-rs="'+esc(c.id)+'" role="button" tabindex="0"':'')+'><div class="pf-top">'+kick+'<span class="pf-topr"><span class="pf-pk">'+esc(c.pk)+'</span>'+
         '<button class="pf-shr" type="button" data-ci="'+ci+'" aria-label="Share this callout">'+
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></button></span></div>'+
         '<div class="pf-mid"><div class="pf-l"><div class="pf-nm">'+esc(c.nm)+'</div><div class="pf-meta">'+meta+'</div></div>'+num+'</div></div>';
@@ -12233,7 +12242,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
 '<button class="star'+(watched?' on':'')+'" data-id="'+esc(r.id)+'" title="Favorite">'+(watched?'★':'☆')+'</button></div>';
   }
   /* ===== 0728fr THE RIDE'S OWN SHEET. Tap a ride row on Live: its day so far (the Wrap's own chart and four tiles, in live tense, through __ppRideSheet) and its read (the Today board's own sentence for this one ride). ONE ENGINE: nothing here computes a wait, a typical or a sentence of its own — rsRead CALLS tdCurve, tdEng, tdWhy and tdBridgeFace exactly as the board's row does and changes none of them (owner, Oct 11: the board's engines stay as they are). The sheet never says GO NOW, crowns nothing and orders nothing; the board's "— anytime" tail is its advice about order, so the sheet leaves it off. ===== */
-  var rsId=null,rsEl=null,rsData,rsTok=0,rsPoll=null,rsY; /* 0728fy: rsY = does yesterday hold a day for this ride (asked only before opening) */
+  var rsId=null,rsEl=null,rsData,rsTok=0,rsPoll=null,rsY,rsFrom=""; /* 0728fy: rsY = does yesterday hold a day for this ride (asked only before opening) */
   function rsTyp(rid){ /* today's typical by half-hour, the board's own curve: [[minute at the half-hour's middle, median]] or null */
     try{var r=roster[rid];if(!r||!rpCuratedRide(r)||!rpDigs)return null;
       var ds=tpToday(),cx=tdCurve(rid,rpHmWd(ds),tpWdSet(tyT()),tdFace(ds,r.park));if(!cx)return null;
@@ -12317,6 +12326,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     renderTodayPage();
   }
   function rsBox(rid,rd,lv){ /* 0728gj K-2 THE STRONGEST EARNED CLAIM LEADS (owner-ruled Oct 13 on sheet-callout-mock.png): the sheet's read box, inner HTML. While DOWN the status leads (0728gi L-3). Else, when the Callouts feed holds this ride, its kicker and receipt lead in the feed's dress and the bridge sentence steps aside (the feed's bar is the stricter one); else the bridge speaks (tdBridgeFace, as before); else the typical read alone. "" where the board itself would say nothing. Live's Callouts card, the sheet and the share card can never name a different verdict for the same ride at the same moment. */
+    if(rsFrom==="feed"){var cf9=(lv&&lv.status==="OPERATING"&&typeof pfKickHTML==="function")?rsFeedHit(rid):null;if(cf9)return '<span class="rs-fk">'+pfKickHTML(cf9)+'</span><span class="rs-fm">'+pfMetaHTML(cf9)+'</span>';} /* 0728rp THE CARD REPEATS THE CALLOUT (his rule of Nov 3, 2026 for the Today row - "you don't tap and see a different sentence than what you just saw" - held for the feed's door): opened from Callouts, the read box says the callout's own kicker and sentence, word for word, for as long as the ride is still a callout; after that the card speaks as it does from any door */
     var rr9=tyRowRead(rid);if(rr9)return rr9.html; /* 0728ju THE SHEET REPEATS THE ROW: a seated ride's box is its row, verbatim - the bridge in the row's position, the crown, the sink copy, the leave clock; K-2 and L-3 now compose only for a ride with no row */
     if(lv&&lv.status==="DOWN")return rd.why?'<b class="rs-dn">Down right now</b> \u00b7 '+esc(rsDownWhy(rd.why)):"";
     var c=(lv&&lv.status==="OPERATING")?rsFeedHit(rid):null;
@@ -12462,8 +12472,9 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       if(rsData===null&&rsY===undefined&&rsPre(id)&&window.__ppRideHasYday)window.__ppRideHasYday(id,r.park,function(ok){if(tok!==rsTok||rsId!==id)return;rsY=!!ok;rsPaint();}); /* 0728fy: a door needs a room — yesterday's is offered only once yesterday is known to hold this ride */
     });
   }
-  function rsOpen(rid){
+  function rsOpen(rid,from){
     if(!roster[rid])return;
+    rsFrom=from||""; /* 0728rp: which door opened the card - only the feed's says so */
     if(!rsEl){rsEl=document.createElement("div");rsEl.id="rsHost";document.body.appendChild(rsEl);}
     rsId=rid;rsData=undefined;rsY=undefined;rsOpenAt=Date.now(); /* 0728ri: the outline is retired - the row answers before the sheet (rcPress) */ /* 0728jv THE SHEET FINISHES ITS SLIDE: the open stamps its clock; a repaint inside the slide waits for it */
     var leaf9=(roster[rid].kind==="show"||roster[rid].kind==="walk");
