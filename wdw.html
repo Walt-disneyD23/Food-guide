@@ -990,6 +990,10 @@
   .rd-edge b{font-size:var(--fs-stat);color:var(--short)}
   .rd-edge small{display:block;font:600 var(--fs-caps) var(--font-body);letter-spacing:.06em;color:var(--muted-2);margin-top:2px;text-transform:uppercase}
   .rd-edge.t-medium b{color:var(--medium)} .rd-edge.t-long b{color:var(--long)} .rd-edge.t-packed b{color:var(--packed)}
+.rd-edge.two small+b{display:block;margin-top:9px}
+.rd-edge b.t-medium{color:var(--medium)}
+.rd-edge b.t-long{color:var(--long)}
+.rd-edge b.t-packed{color:var(--packed)}
   /* 0714h: allday rows went level-forward \u2014 the base rd-edge value size returns */
   /* ===== 0714c: My Morning (L-28 cut 2) — the coach card + morning lanes ===== */
   .rm-rec .row{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
@@ -3525,7 +3529,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rq</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728rt</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -3718,7 +3722,7 @@ var CATEGORY_TAGS={
     "expedition everest legend of forbidden mountain":"Thrill","dinosaur":"Thrill",
     "kilimanjaro safaris":"Family","kali river rapids":"Water","triceratop spin":"Kids","wildlife express train":"Family"
   };
-  function normName(n){return String(n).toLowerCase().replace(/\bjingle cruise\b/,"jungle cruise") /* 0728ju N-A THE NAME IS A COSTUME (owner-ruled Tue Nov 3, 2026, 2:19 PM; his 2:16 PM glass: Jingle Cruise's sheet with no read, no profile door, no category): the holiday overlay keeps Disney's name on every row and folds to the base name before any curated layer looks it up */.replace(/&/g," and ").replace(/[^a-z0-9 ]/g,"")
+  function normName(n){return String(n).toLowerCase().replace(/\bjingle cruise\b/,"jungle cruise").replace(/\s*[\u2013\u2014-]\s*glimmering greenhouses\b/,"") /* 0728rr: Living with the Land \u2013 Glimmering Greenhouses wears the same law (owner, Dec 9, 2026, 5:54 PM: "It's a holiday overlay, like 'Jingle Cruise'") */ /* 0728ju N-A THE NAME IS A COSTUME (owner-ruled Tue Nov 3, 2026, 2:19 PM; his 2:16 PM glass: Jingle Cruise's sheet with no read, no profile door, no category): the holiday overlay keeps Disney's name on every row and folds to the base name before any curated layer looks it up */.replace(/&/g," and ").replace(/[^a-z0-9 ]/g,"")
     .replace(/\bthe\b/g," ").replace(/\bdisneys?\b/g," ").replace(/\s+/g," ").trim();}
   /* 0728eh THE RIDE KNOWS ITS OWN WALK-ON (owner-caught Oct 5 on strip-walkon-mock.html: "Seven Dwarfs is, but not Haunted, makes no sense"; ruled H-B). Two rides post 13m where every other ride posts 5 or 10: on the banked 28-day baseline Haunted Mansion sat at exactly 13 in 142 of 804 half-hours and at 10 or under in 11; Tower of Terror in 44 of 750 and never below; the other 66 rides, zero. So a 10m test could never see them as walk-on. A curated table by normalized name; the posted numbers are untouched, only the test moves; the copy says what the ride posts, never why (cause-neutral). Per ride, never "13 anywhere": another ride's 13m median is a 10 and a 15 averaging out. The mark rides the curve (cv.walk), so every reader folds at the source. */
   function rpWalkNm(nm){var W={"haunted mansion":13,"twilight zone tower of terror":13};return (nm&&W[normName(nm)])||10;}
@@ -5763,7 +5767,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(pfBase||(pfBaseAt&&Date.now()-pfBaseAt<10*60*1000))return;
     pfBaseAt=Date.now();
     fetch(PUSH.WORKER_URL+"/baseline").then(function(r){return r.json();}).then(function(j){
-      if(j&&j.ok&&j.rides){pfBase={days:j.days,rides:j.rides,bv:j.bv||null,ord:j.ord||null,party:j.party||null};renderPulsePage();if(typeof renderMyRidesPage==="function")renderMyRidesPage();if(typeof render==="function")render(); /* 0720l: the LIVE feed listens too */if(navTab==="today"&&typeof renderTodayPage==="function"&&!(tdPk||tdPin!==null))renderTodayPage(); /* 0727k: the Today board drinks the party pool on arrival (sheet-guarded, 0720m) */}
+      if(j&&j.ok&&j.rides){pfBase={days:j.days,rides:j.rides,bv:j.bv||null,ord:j.ord||null,party:j.party||null};pfBase.overlay=j.overlay||null; /* 0728rr: Worker v3.45's table and pools ride along; absent, every overlay reader below is inert */renderPulsePage();if(typeof renderMyRidesPage==="function")renderMyRidesPage();if(typeof render==="function")render(); /* 0720l: the LIVE feed listens too */if(navTab==="today"&&typeof renderTodayPage==="function"&&!(tdPk||tdPin!==null))renderTodayPage(); /* 0727k: the Today board drinks the party pool on arrival (sheet-guarded, 0720m) */}
     }).catch(function(){});
   }
   function pfTick(){ /* once per poll, beside checkAlerts(): park-wide down→up, 2-poll-confirmed runs */
@@ -6323,7 +6327,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function rpTypical(rid){ /* median of bucket day-medians; buckets under 10 days hidden (the n-floor law); 6+ qualifying buckets required to claim a day shape */
     if(!pfBase||!pfBase.rides)return null;
     var r=pfBase.rides[rid];if(!r||!r.b)return null;
-    var face9=(typeof roster!=="undefined"&&roster[rid])?tdFaceNow(roster[rid].park):null,b9=face9?tdPool(rid,face9).b:r.b; /* 0727k: the picker's typical walks the ladder by tonight's face */
+    var face9=(typeof roster!=="undefined"&&roster[rid])?tdFaceNow(roster[rid].park):null,f9r=(typeof tdRideFace==="function")?tdRideFace(rid,face9):face9,b9=f9r?tdPool(rid,f9r).b:r.b; /* 0727k: the picker's typical walks the ladder by tonight's face */
     var meds=[],k;
     for(k in b9){if(b9[k].length>=10)meds.push(rpMed(b9[k]));}
     if(meds.length<6)return null;
@@ -6547,12 +6551,12 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function rpHmWindow(days,pre){ /* 0713v: filters through the date law — rpWinDs is the one window authority */
     var w=rpWinDs(pre),o=[],i;for(i=0;i<days.length;i++)if(w.has[days[i].d]===1)o.push(days[i]);return o;
   }
-  function rpWinCurve(rid,pre,face){ /* 0727k f-i THE LANES WEAR THE FENCE (owner-ruled Sep 4): face undefined = a measured read (the profile, Compare, the record — never filtered); null = the ordinary face (party digest days and anchor weeks leave the window); a season key = the party face (the season pool through the ladder; rung 3 falls to the fenced window). The lens is inert on a party pool — a season is a set, not a window. */ /* 0713v: the windowed profile model — digest-fed on foldDay's bucket law,
+  function rpWinCurve(rid,pre,face){if(face!==undefined&&typeof tdRideFace==="function")face=tdRideFace(rid,face); /* 0728rr: a lane's walk asks the ride's own season; the profile's lenses (no face) still never filter */ /* 0727k f-i THE LANES WEAR THE FENCE (owner-ruled Sep 4): face undefined = a measured read (the profile, Compare, the record — never filtered); null = the ordinary face (party digest days and anchor weeks leave the window); a season key = the party face (the season pool through the ladder; rung 3 falls to the fenced window). The lens is inert on a party pool — a season is a set, not a window. */ /* 0713v: the windowed profile model — digest-fed on foldDay's bucket law,
        D2's floors intact (slots under 10 days hidden, >=6 qualifying buckets). All reproduces the
        baseline-fed curve byte-for-byte (the L-23 parity gate, machine-proven at cut time). */
     if(face){var P9=tdPool(rid,face);if(P9.rung<3){var cvp=rpCurveOf(P9.b,rpWalkOf(rid));if(cvp)return cvp;}}
     var days=rpHmWindow(rpHmDays(rid),pre),b={},i,j,x,v,k;
-    for(i=0;i<days.length;i++){x=days[i];if(face!==undefined&&(x.pt||!tdOrd(x.d)))continue;
+    for(i=0;i<days.length;i++){x=days[i];if(face!==undefined&&(x.pt||!tdOrd(x.d)))continue;if(face!==undefined&&typeof tdOvlOf==="function"&&tdOvlOf(rid,x.d))continue;
       for(j=0;j<x.hm.length;j++){v=x.hm[j];if(v===null)continue;k=x.hs+j;(b[k]=b[k]||[]).push(v);}}
     return rpCurveOf(b,rpWalkOf(rid));
   }
@@ -6750,21 +6754,57 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
      easy all day. Curveless rides sit out cause-neutral: the window ran too
      thin for a day shape \u2014 the board never guesses why. The lens is the
      profile's own window authority; edges describe typical days, never today. */
-  function rdClassify(win){
-    var out={never:[],until:[],allday:[],flat:[],out:[]},id,r,cv;
+  function rdRefurbOf(id){ /* 0728rt THE BOARD GOES OFF THE REFURB TAG (owner, Thu Dec 10, 2026, 12:41 PM, on Tiana's Bayou Adventure seated as a walk-on until 11 AM with no posted wait since Nov 1: "just go off of the refurb tag"): Highlights' own read (pwHiRefurb, R-B Nov 13) at the board's door - the run of banked days, the latest one back, tagged in refurbishment with no operating minutes; since = its first day when the day before it is on file */
+    if(!rpDigs||!rpDigs.length)return null;
+    var by={},last="",i,g,r,first=null,ds;
+    for(i=0;i<rpDigs.length;i++){by[rpDigs[i].d]=rpDigs[i];if(rpDigs[i].d>last)last=rpDigs[i].d;}
+    for(ds=last;;ds=new Date(Date.parse(ds+"T12:00:00Z")-864e5).toISOString().slice(0,10)){g=by[ds];r=g&&g.rides&&g.rides[id];if(!r||!(r.rm>0)||r.om>0)break;first=ds;}
+    return first?{since:r?first:null}:null;
+  }
+  function rdRefurbLine(L){ /* SAME QUESTION SAME SENTENCE: Highlights' words, "In refurbishment since <date>" */
+    var m={},ks=[],i,k;for(i=0;i<L.length;i++){k=L[i].since||"";if(!m[k]){m[k]=[];ks.push(k);}m[k].push(esc(L[i].nm));}
+    return ks.map(function(k2){return "In refurbishment"+(k2?" since "+esc(tpMD(k2)):"")+": "+m[k2].join(", ")+".";}).join(" ");
+  }
+  function rdOpens(win){ /* 0728rt BOTH OPENS, EACH DAY'S OWN (owner, Dec 10, 12:06 PM "ok, lets show both"; 12:50 PM on sheets 762-763 "i think this is more honest, to show both like you have here"): every banked day carries its own hours, so a ride's Early Entry figure is the half-hour before THAT day's regular open and its open figure the first half-hour of THAT day's regular hours - read by role, never by the clock (pwHiEeModel's law, 0728pk; Magic Kingdom's party days open at two clocks). The days are the board's own pool: the park's face (the window's ordinary days, or the season's days on file), a ride in its holiday overlay its overlay's days. {by:{id:{ee,op}} at ten days or more, O the usual regular open, oc that clock when every day shares it} */
+    var out={by:{},O:null,oc:null};
+    if(!rpDigs||!rpDigs.length)return out;
+    var W=rpWinDs(win),face=tdFaceNow(rpPark),td=(typeof tpToday==="function")?tpToday():null,A={},oc={},nd=0,best=-1,i,g,pk,pt,o,e,k0,ke,id,r,v,a,ov,ovd,inPark,k;
+    for(i=0;i<rpDigs.length;i++){g=rpDigs[i];pk=g.parks&&g.parks[rpPark];if(!pk||!pk.open||!g.rides)continue;
+      o=rcEtMin(new Date(pk.open));e=null;
+      (pk.extras||[]).forEach(function(x){if(x&&x.open&&x.close&&/early entry/i.test(String(x.description||x.name||""))&&rcEtMin(new Date(x.close))===o&&rcEtMin(new Date(x.open))<o)e=rcEtMin(new Date(x.open));});
+      k0=Math.ceil(o/30);ke=(e===null)?null:Math.floor(e/30);pt=tdDigPt(g,rpPark);
+      inPark=face?(pt===face):(W.has[g.d]===1&&!pt&&tdOrd(g.d));
+      if(inPark){oc[o]=(oc[o]||0)+1;nd++;}
+      for(id in g.rides){r=g.rides[id];if(r.p!==rpPark||r.hs==null||!r.hm)continue;
+        ov=tdOvlOf(id,td);ovd=tdOvlOf(id,g.d);
+        if(ov?(ovd!==ov):(ovd||!inPark))continue;
+        a=A[id]||(A[id]={e:[],o:[]});
+        v=r.hm[k0-r.hs];if(typeof v==="number")a.o.push(v);
+        if(ke!==null&&ke<k0){v=r.hm[ke-r.hs];if(typeof v==="number")a.e.push(v);}}}
+    for(id in A){a=A[id];out.by[id]={ee:a.e.length>=10?Math.round(rpMed(a.e)):null,op:a.o.length>=10?Math.round(rpMed(a.o)):null};}
+    for(k in oc)if(oc[k]>best){best=oc[k];out.O=+k;}
+    if(out.O!==null&&best===nd)out.oc=out.O;
+    return out;
+  }
+  function rdClassify(win){ /* 0728rt THE SECTIONS ARE JUDGED AT THE REGULAR OPEN (owner-ruled Dec 10, 12:50 PM; sheet 760: Hollywood Studios' five "walk-on until 9 AM" rides were walk-ons only inside Early Entry - Rock 'n' Roller Coaster 10 then 26): a ride is a walk-on at the open when its regular-open figure is at or under its walk mark, and its walk-on run is counted from the regular open; Early Entry is the row's second figure. A ride in refurbishment leaves the sections for one line at the foot (12:43 PM "im good with your leans here") */
+    var out={never:[],until:[],allday:[],flat:[],out:[],refurb:[]},id,r,cv,OP=rdOpens(win),opL=(OP.oc!==null)?rpClk(OP.oc)+" open":"regular open";
     for(id in roster){r=roster[id];
       if(!rpCuratedRide(r)||r.park!==rpPark||!pfBase.rides[id])continue; /* 0714k: the board seats curated rides only */
+      var rf=rdRefurbOf(id);if(rf){out.refurb.push({id:id,nm:r.name,since:rf.since});continue;}
       cv=rpWinCurve(id,win,tdFaceNow(rpPark)); /* 0727k f-i: the rope-drop board wears the fence */
       if(!cv){out.out.push({id:id,nm:r.name});continue;}
-      var mn=1e9,mx=-1e9,q;for(q=0;q<cv.bs.length;q++){if(cv.bs[q].med<mn)mn=cv.bs[q].med;if(cv.bs[q].med>mx)mx=cv.bs[q].med;} var it={id:id,nm:r.name,cv:cv,open:cv.bs[0].med,flatV:(mx===mn&&!cv.allday)?mx:null}; /* 0714f: strict-flat \u2014 one posted number all day carries no morning story (owner-caught: Canada/Reflections wearing never-easy) */
-      if(it.flatV!==null){if(rpTierCls(it.flatV)==="short"){it.fk="held";it.val=it.flatV;out.allday.push(it);}else out.flat.push(it);} else if(cv.allday){it.fk="walk";it.val=cv.typ;out.allday.push(it);} /* 0714h: one phenomenon, one home \u2014 timing-invariance is the section\u2019s job, the tier gate keeps "easy" honest */
-      else if(cv.front===null)out.never.push(it);
+      var mn=1e9,mx=-1e9,q;for(q=0;q<cv.bs.length;q++){if(cv.bs[q].med<mn)mn=cv.bs[q].med;if(cv.bs[q].med>mx)mx=cv.bs[q].med;}
+      var two=OP.by[id]||{},i0=0,f;if(OP.O!==null)while(i0<cv.bs.length-1&&cv.bs[i0].t<OP.O)i0++;
+      var op=(two.op!=null)?two.op:cv.bs[i0].med;f=i0;while(f<cv.bs.length&&cv.bs[f].med<=cv.walk)f++;
+      var it={id:id,nm:r.name,cv:cv,open:op,ee:(two.ee!=null&&two.op!=null)?two.ee:null,i0:i0,opL:opL,front:(op>cv.walk)?null:(f>i0?cv.bs[f-1].t+30:cv.bs[i0].t+30),flatV:(mx===mn&&!cv.allday)?mx:null}; /* 0714f: strict-flat - one posted number all day carries no morning story (owner-caught: Canada/Reflections wearing never-easy) */
+      if(it.flatV!==null){if(rpTierCls(it.flatV)==="short"){it.fk="held";it.val=it.flatV;out.allday.push(it);}else out.flat.push(it);} else if(cv.allday){it.fk="walk";it.val=cv.typ;out.allday.push(it);} /* 0714h: one phenomenon, one home - timing-invariance is the section's job, the tier gate keeps "easy" honest */
+      else if(it.front===null)out.never.push(it);
       else out.until.push(it);
     }
-    out.never.sort(function(a,b){return (b.open-a.open)||(b.cv.typ-a.cv.typ)||a.nm.localeCompare(b.nm);});
-    out.until.sort(function(a,b){return (a.cv.front-b.cv.front)||(b.cv.typ-a.cv.typ)||a.nm.localeCompare(b.nm);});
+    out.never.sort(function(a,b){return (b.open-a.open)||(b.cv.typ-a.cv.typ)||a.nm.localeCompare(b.nm);}); /* by the regular open, the figure everyone has */
+    out.until.sort(function(a,b){return (a.front-b.front)||(b.cv.typ-a.cv.typ)||a.nm.localeCompare(b.nm);});
     out.allday.sort(function(a,b){return (a.val-b.val)||a.nm.localeCompare(b.nm);});
-    out.flat.sort(function(a,b){return a.nm.localeCompare(b.nm);}); out.out.sort(function(a,b){return a.nm.localeCompare(b.nm);});
+    out.flat.sort(function(a,b){return a.nm.localeCompare(b.nm);}); out.out.sort(function(a,b){return a.nm.localeCompare(b.nm);}); out.refurb.sort(function(a,b){return a.nm.localeCompare(b.nm);});
     return out;
   }
   function rdCtx(cv){ /* rank receipts: typical + crest, and the evening return when it exists */
@@ -6775,16 +6815,17 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function rdRow(it,kind){
     var right;
     if(kind==="until"){
-      var t=rpClk(it.cv.front),sp=t.lastIndexOf(" ");
+      var t=rpClk(it.front),sp=t.lastIndexOf(" ");
       right='<div class="rd-edge"><b>'+t.slice(0,sp)+'</b><small>'+t.slice(sp+1)+'</small></div>';
-    }else if(kind==="never"){
-      right='<div class="rd-edge t-'+rpTierCls(it.open)+'"><b>'+it.open+'m</b><small>at open</small></div>';
+    }else if(kind==="never"){ /* 0728rt B-A (owner-ruled Dec 10, 12:41 PM on sheet 759: "i agree with BA"): two figures stacked, Early Entry then the regular open, each in its own band ink and each under its own words; a ride with no Early Entry half-hour on file shows the open alone */
+      right=(it.ee!==null)?'<div class="rd-edge two" data-ee="'+it.ee+'" data-op="'+it.open+'"><b class="t-'+rpTierCls(it.ee)+'">'+it.ee+'m</b><small>early entry</small><b class="t-'+rpTierCls(it.open)+'">'+it.open+'m</b><small>'+esc(it.opL)+'</small></div>'
+        :'<div class="rd-edge t-'+rpTierCls(it.open)+'" data-op="'+it.open+'"><b>'+it.open+'m</b><small>'+esc(it.opL)+'</small></div>';
     }else{
       right='<div class="rd-edge allday"><b>'+it.val+'m</b><small>all day</small></div>';
     }
     var cx=(kind==="allday")?((it.fk==="held")?"one typical number at every hour":"walk-on at every hour"):rdCtx(it.cv);
-    if(kind==="never"){var bs7=it.cv.bs,mn7=1e9,mt7=null,q7;for(q7=0;q7<bs7.length;q7++)if(bs7[q7].med<mn7){mn7=bs7[q7].med;mt7=bs7[q7].t;}
-      if(mt7!==null&&mt7>bs7[0].t&&mn7<it.open)cx+=" \u00b7 cheapest near "+rpClk(mt7);} /* 0724b item 5 (TRON specimen, clause-earned): when the low lands after the open, the row corrects the section cap with its own clock \u2014 the open was NOT this ride\u2019s discount */ /* 0714h: timing-invariant rows say so plainly */
+    if(kind==="never"){var bs7=it.cv.bs,mn7=1e9,mt7=null,q7;for(q7=it.i0;q7<bs7.length;q7++)if(bs7[q7].med<mn7){mn7=bs7[q7].med;mt7=bs7[q7].t;}
+      if(mt7!==null&&mt7>bs7[it.i0].t&&mn7<it.open)cx+=" \u00b7 cheapest near "+rpClk(mt7);} /* 0724b item 5 (TRON specimen, clause-earned): when the low lands after the open, the row says so with its own clock; 0728rt: read over the regular hours - Early Entry has its own figure */ /* 0714h: timing-invariant rows say so plainly */
     return '<div class="rd-item"><div class="rd-row"><div class="rd-m"><div class="rd-nm">'+esc(it.nm)+'</div><div class="rd-ctx">'+cx+'</div></div>'+right+'</div></div>';
   }
   function rdSec(title,cap,rows){
@@ -6799,22 +6840,23 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var hero='<div class="rp-hero"><div class="eb">Rope Drop Board \u00b7 '+EBW[rpWin]+'</div>'+
       '<h2>'+esc(rpPark)+'</h2>'+
       '<div class="sub">How mornings typically ran \u2014 not a forecast.</div>'+
-      '<div class="hstats"><div class="hstat"><div class="k">No <span class="nb">walk-on</span> at the open</div><div class="v">'+(C?C.never.length:'\u2013')+'</div></div>'+
+      '<div class="hstats"><div class="hstat"><div class="k">No <span class="nb">walk-on</span> at regular open</div><div class="v">'+(C?C.never.length:'\u2013')+'</div></div>'+
       '<div class="hstat"><div class="k"><span class="nb">Walk-on</span> until</div><div class="v">'+(C?C.until.length:'\u2013')+'</div></div>'+ /* 0728dy THE HERO COUNTS ITS OWN SECTIONS (owner glass 7:50 PM Oct 3, Hollywood Studios 1 \u00b7 7 \u00b7 1: two of the three names appeared nowhere below and the order crossed the page\u2019s; N-A on rd-hero-mock.html): each stat wears its section\u2019s words, left to right as top to bottom (SAME QUESTION SAME SENTENCE) */
       '<div class="hstat"><div class="k">Easy all day</div><div class="v">'+(C?C.allday.length:'\u2013')+'</div></div></div></div>';
     var lens=!tpLensTrip()?'':'<div class="rp-hmpre">'+[["all","Last 4 weeks"],["trip","Trip days"]].map(function(t){ /* 0728bh ONE WINDOW: the record windows left the lens (they never met the floor); the row exists only beside Trip days */
       return '<button class="hl-tab'+(rpWin===t[0]?' on':'')+'" data-hmp="'+t[0]+'" type="button">'+t[1]+'</button>';}).join("")+'</div>';
     if(loading)return crumb+hero+lens+'<div class="rpc"><div class="fc-empty">The board builds from the day ledger \u2014 one moment.</div></div>';
     var body="";
-    /* 0728dz THE NAME STATES WHAT THE SECTION HOLDS (owner glass 8:29 PM Oct 3, Magic Kingdom: Space Mountain 15m, Big Thunder 13m, Haunted Mansion 13m, Jungle Cruise 11m at open under NEVER AN EASY LINE \u2014 "those seem like easy lines to me"; owner-ruled E-C): the section holds lines that never dipped to walk-on, so the open is their discount \u2014 the rope-drop plan\u2019s own name for the same class (SAME QUESTION SAME SENTENCE). The hero stat wears the same words */ body+=rdSec("No walk-on at the open", /* 0728ea THE NAME IS TRUE OF EVERY ROW (owner glass 7:43 AM Oct 4, MK party days: Space Mountain typical 13m, 13m at open \u2014 not worth the open; G-B): the section holds lines that never dipped to walk-on, and says exactly that; a row whose low lands later still corrects the cap with its own clock (0724b) */"Not a walk-on when the park opens \u2014 the open was the discount." /* 0728ek N-B: the section holds every ride with no walk-on at the open, some of which reach it later; the name and the caption now say only that */,C.never.map(function(it){return rdRow(it,"never");}).join(""));
+    /* 0728dz THE NAME STATES WHAT THE SECTION HOLDS (owner glass 8:29 PM Oct 3, Magic Kingdom: Space Mountain 15m, Big Thunder 13m, Haunted Mansion 13m, Jungle Cruise 11m at open under NEVER AN EASY LINE \u2014 "those seem like easy lines to me"; owner-ruled E-C): the section holds lines that never dipped to walk-on, so the open is their discount \u2014 the rope-drop plan\u2019s own name for the same class (SAME QUESTION SAME SENTENCE). The hero stat wears the same words */ body+=rdSec("No walk-on at regular open", /* 0728rt THE NAME SAYS WHICH OPEN (owner, Dec 10, 12:50 PM: "No walk - on at regular open, or something similar? that way it calls out EE?"; sheet 764, 12:53 PM "ok, im good with these leans"): the hero stat wears the same words; "at the regular open" broke its label into four lines */ /* 0728ea THE NAME IS TRUE OF EVERY ROW (owner glass 7:43 AM Oct 4, MK party days: Space Mountain typical 13m, 13m at open \u2014 not worth the open; G-B): the section holds lines that never dipped to walk-on, and says exactly that; a row whose low lands later still corrects the cap with its own clock (0724b) */"Not a walk-on when the park opens."+(C.never.some(function(it){return it.ee!==null;})?" Each ride shows Early Entry, then the regular open.":"") /* 0728rt (sheet 761; 12:43 PM "im good with your leans here"): the open was not every row\u2019s discount - Cosmic Rewind\u2019s 9 AM half-hour is its highest; the second sentence prints only when a row shows both */ /* 0728ek N-B: the section holds every ride with no walk-on at the open, some of which reach it later; the name and the caption now say only that */,C.never.map(function(it){return rdRow(it,"never");}).join(""));
     body+=rdSec("Walk-on until \u2014","Soonest to end first. Times are typical patterns, not today.",C.until.map(function(it){return rdRow(it,"until");}).join(""));
     body+=rdSec("Easy all day","Short at every hour \u2014 timing never mattered.",C.allday.map(function(it){return rdRow(it,"allday");}).join(""));
     if(!C.never.length&&!C.until.length&&!C.allday.length)
       body+='<div class="rpc"><div class="fc-empty">'+(rpWin==="all"?'Not enough banked mornings yet for a board.':'This window is too thin for a board \u2014 try All.')+'</div></div>';
     var foot='<div class="rpc">'+
+      (C.refurb.length?'<div class="pf-more rd-rf" style="border-top:0;padding-top:2px">'+rdRefurbLine(C.refurb)+'</div>':'')+ /* 0728rt: named, not seated */
       (C.flat.length?'<div class="pf-more" style="border-top:0;padding-top:2px">One typical number all day \u2014 no morning story to tell: '+C.flat.map(function(o){return esc(o.nm)+" ("+o.flatV+"m)";}).join(", ")+'.</div>':'')+
       (C.out.length?'<div class="pf-more" style="border-top:0;padding-top:2px">Not placed \u2014 this window ran too thin for a day shape: '+C.out.map(function(o){return esc(o.nm);}).join(", ")+'.</div>':'')+
-      '<div class="pf-basis"'+((C.out.length||C.flat.length)?'':' style="border-top:0;padding-top:2px"')+'>Typical half-hour medians '+(tdPoolWord(lf9.pr,rpPark)?('over '+tdPoolWord(lf9.pr,rpPark)):({all:'over '+tdOrdWord(tdOrdWinN("all",rpPark)||days,!!(pfBase&&pfBase.bv)),last7:'over the last 7 days',month:'this month',wkend:'on weekends',trip:'on your trip\u2019s weekdays'})[rpWin])+' while operating \u00b7 walk-on = 10m or under'+rpWalkNote(C.never.concat(C.until,C.allday))+' \u00b7 times describe typical days, not today \u00b7 slots under 10 days hidden</div></div>'; /* 0728ea THE FINE PRINT NAMES THE POOL THE EYEBROW NAMES (owner glass Oct 4: PARTY DAYS \u00b7 24 THIS SEASON over a footer saying the last 28 days; ordinary boards said 25 above and 28 below): the basis speaks the pool\u2019s own words \u2014 tdPoolWord on a party face, tdOrdWord on the window\u2019s own ordinary count */
+      '<div class="pf-basis"'+((C.out.length||C.flat.length||C.refurb.length)?'':' style="border-top:0;padding-top:2px"')+'>Typical half-hour medians '+(tdPoolWord(lf9.pr,rpPark)?('over '+tdPoolWord(lf9.pr,rpPark)):({all:'over '+tdOrdWord(tdOrdWinN("all",rpPark)||days,!!(pfBase&&pfBase.bv)),last7:'over the last 7 days',month:'this month',wkend:'on weekends',trip:'on your trip\u2019s weekdays'})[rpWin])+' while operating \u00b7 walk-on = 10m or under'+rpWalkNote(C.never.concat(C.until,C.allday))+' \u00b7 times describe typical days, not today'+(C.never.some(function(it){return it.ee!==null;})?' \u00b7 Early Entry and the regular open are read from each day\u2019s own hours':'')+' \u00b7 slots under 10 days hidden</div></div>'; /* 0728ea THE FINE PRINT NAMES THE POOL THE EYEBROW NAMES (owner glass Oct 4: PARTY DAYS \u00b7 24 THIS SEASON over a footer saying the last 28 days; ordinary boards said 25 above and 28 below): the basis speaks the pool\u2019s own words \u2014 tdPoolWord on a party face, tdOrdWord on the window\u2019s own ordinary count */
     return crumb+hero+lens+body+foot+((C.never.length||C.until.length||C.allday.length)?'<button class="pw-share rm-share" data-rdshare type="button"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share this board</button>':''); /* 0728if: the board's door */
   }
   /* ===== 0714c \u00b7 MY MORNING (L-28 cut 2) ====================================
@@ -7576,7 +7618,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       if(cap&&cap.classList.contains("rd-seccap"))card=cap.nextElementSibling;else cap=null;
       var rows=[],its=card?card.querySelectorAll(".rd-item"):[];
       for(j=0;j<its.length;j++){var it=its[j],ed9=it.querySelector(".rd-edge");
-        rows.push({nm:tx(it.querySelector(".rd-nm")),ctx:tx(it.querySelector(".rd-ctx")),v:tx(ed9&&ed9.querySelector("b")),u:tx(ed9&&ed9.querySelector("small")),cls:ed9?String(ed9.className||""):""});}
+        var sl9=ed9?ed9.querySelectorAll("small"):[];rows.push({nm:tx(it.querySelector(".rd-nm")),ctx:tx(it.querySelector(".rd-ctx")),v:tx(ed9&&ed9.querySelector("b")),u:tx(ed9&&ed9.querySelector("small")),cls:ed9?String(ed9.className||""):"",ee:(ed9&&ed9.hasAttribute("data-ee"))?+ed9.getAttribute("data-ee"):null,op:(ed9&&ed9.hasAttribute("data-op"))?+ed9.getAttribute("data-op"):null,opL:sl9.length?tx(sl9[sl9.length-1]):""}); /* 0728rt: both opens ride the model */}
       var t=tx(h),kind=/^No walk-on/i.test(t)?"never":/^Walk-on until/i.test(t)?"until":"allday";
       secs.push({kind:kind,title:t,cap:tx(cap),rows:rows,fold:[]});}
     for(i=0;i<secs.length;i++)if(secs[i].kind==="until"){var S=secs[i],keep=[],fold=[];
@@ -7586,69 +7628,77 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var basis=tx(box.querySelector(".pf-basis")).split(" · ").slice(0,2).join(" · ");
     var sl=(rpPark||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"park";
     return {W:1080,park:rpPark||"",badge:(ebp[0]||"").toUpperCase(),pool:ebp.slice(1).join(" · "),date:new Date().toLocaleDateString("en-US",{timeZone:TZ,month:"short",day:"numeric"}),
-      sub:sub,stats:stats,secs:secs,notes:notes,basis:basis,fname:"ridecue-rope-drop-"+sl,shareTitle:"RideCue — Rope drop board · "+(rpPark||"")};
+      sub:sub,stats:stats,secs:secs,notes:notes,refurb:tx(box.querySelector(".rd-rf")),basis:basis,fname:"ridecue-rope-drop-"+sl,shareTitle:"RideCue — Rope drop board · "+(rpPark||"")};
   }
-  function rdcDrawCard(ctx,D,H){ /* returns where the card ends */
-    var W=D.W,C=PW_CARD_ALT,SOFT="#c8d2e8";
-    function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  var RDC_NM={"the many adventures of winnie the pooh":"Winnie the Pooh","buzz lightyear's space ranger spin":"Buzz Lightyear","under the sea - journey of the little mermaid":"Under the Sea","avatar flight of passage":"Flight of Passage"};
+  function rdcNm(n){var k=String(n||"").replace(/[\u2122\u00ae]/g,"").replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,"-").replace(/\s+/g," ").trim().toLowerCase();return RDC_NM[k]||tyNmCard(n);} /* 0728rt: the Today card\u2019s short names, plus four this card needs (sheet 752) */
+  function rdcDrawCard(ctx,D,H){ /* 0728rt THE ROPE DROP CARD JOINS THE CHUNKY FAMILY (letter C, owner-ruled Thu Dec 10, 2026, 11:37 AM on sheet 752: "I agree and like C as well ... What youve done here makes it readable, which is important"; both opens on it, sheets 758 and 763, 12:50 PM: "I like it"). THE MOCK'S BYTES ARE THE SPEC OF THE DRESS (mock-752/paint.js, letter C): the family's head on the dark field; the morning as one line of clock stops - the open's rides with their two figures under the columns' own names, then a stop for each clock a walk-on ends, the first four clocks; what the cut leaves is one counting line, and the all-day rides are words. THE CARD IS READ SMALL: a name at 40, a wait at 58, a clock at 64. Self-sized, the family's way: returns where the card ends. Overturns L-A (Oct 27: the card wore Daylight on the board's three lists) */
+    var W=1080,C=PW_CARD_ALT,BR="#c6d0e8",LAB="#8696ba",i;
+    function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
     function SG(w,s){return w+" "+s+'px ui-rounded,system-ui,sans-serif';}
     function IN(w,s){return w+" "+s+'px -apple-system,BlinkMacSystemFont,system-ui,sans-serif';}
-    function T(s,x,y,f,c,a){ctx.font=f;ctx.fillStyle=c;ctx.textAlign=a||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);}
-    function MW(s,f){ctx.font=f;return ctx.measureText(s).width;}
-    function wrapW(s,mw,f){var ws=String(s).split(" "),ln=[],cur="",k;for(k=0;k<ws.length;k++){var t=cur?cur+" "+ws[k]:ws[k];if(MW(t,f)>mw&&cur){ln.push(cur);cur=ws[k];}else cur=t;}if(cur)ln.push(cur);return ln;}
     function LS(v){if("letterSpacing" in ctx)ctx.letterSpacing=v;}
-    function hair(yy){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();}
-    function para(s,f,c,lh,mw){var ln=wrapW(s,mw||CW,f),q;for(q=0;q<ln.length;q++)T(ln[q],L,y+lh*0.78+q*lh,f,c);y+=ln.length*lh;}
+    function TR(f){var m=/^(\d+) (\d+)px/.exec(f);return (m&&m[1]==="900"&&+m[2]>=30)?(-(+m[2])*0.03).toFixed(2)+"px":"";}
+    function T(s,x,y,f,c,a,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);ctx.fillStyle=c;ctx.textAlign=a||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);if(k)LS("0px");}
+    function MW(s,f,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);var w=ctx.measureText(s).width;if(k)LS("0px");return w;}
+    function hair(yy,x0){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0||L,yy);ctx.lineTo(R,yy);ctx.stroke();}
+    function rdDot(x,y,r,fill,ring,lw){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.strokeStyle=ring;ctx.lineWidth=lw;ctx.stroke();}}
+    function rdFit(s,x,y,w,sizes,mw,c,F,a){var j,f;F=F||SG;for(j=0;j<sizes.length;j++){f=F(w,sizes[j]);if(MW(s,f)<=mw)break;}while(s.length>2&&MW(s,f)>mw)s=s.slice(0,-2)+"\u2026";T(s,x,y,f,c,a);}
+    function rdWrap(s,f,mw){var ws=String(s).split(" "),ln="",o=[],j;for(j=0;j<ws.length;j++){var t2=(ln?ln+" ":"")+ws[j];if(MW(t2,f)>mw&&ln){o.push(ln);ln=ws[j];}else ln=t2;}if(ln)o.push(ln);return o;}
+    function rdNames(a,f,mw){ /* whole names on a line, a dot between; a name moves down before it breaks */
+      var o=[],ln="",j,t2;for(j=0;j<a.length;j++){t2=ln?ln+"  \u00b7  "+a[j]:a[j];if(ln&&MW(t2,f)>mw){o.push(ln);ln=a[j];}else ln=t2;}if(ln)o.push(ln);return o.map(function(t){while(t.length>2&&MW(t,f)>mw)t=t.slice(0,-2)+"\u2026";return t;});}
+    function label(s,x,yb,c){LS("3px");T(s,x,yb,IN("800",24),c||C.accent);LS("0px");}
+    function num(v,u,x,yb,ns,us,c,uc){var nf=SG("900",ns),ls=(-ns*0.045).toFixed(1)+"px",nw=MW(v,nf,ls);T(v,x,yb,nf,c,"left",ls);T(u,x+nw+Math.round(ns*0.08),yb,SG("900",us),uc||c);return nw+Math.round(ns*0.08)+MW(u,SG("900",us));}
+    function numR(v,u,xr,yb,ns,us,c,uc){var nf=SG("900",ns),ls=(-ns*0.045).toFixed(1)+"px",uw=MW(u,SG("900",us)),nw=MW(v,nf,ls),g=Math.round(ns*0.08);T(u,xr,yb,SG("900",us),uc||c,"right");T(v,xr-uw-g-nw,yb,nf,c,"left",ls);return uw+g+nw;}
     ctx.clearRect(0,0,W,H);
     var cx=36,cy=36,cw=W-72,ch=H-72;
     rr(cx,cy,cw,ch,60);ctx.save();ctx.clip();
     var g=ctx.createLinearGradient(cx,cy,cx+Math.round(ch*0.27),cy+ch);g.addColorStop(0,"#173039");g.addColorStop(.45,"#122438");g.addColorStop(1,"#0f1a33");ctx.fillStyle=g;ctx.fillRect(cx,cy,cw,ch);
-    var L=cx+58,R=cx+cw-58,CW=R-L,y,i,j,q;
+    var gl=ctx.createRadialGradient(W/2,cy-40,40,W/2,cy-40,cw*0.8);gl.addColorStop(0,"rgba(61,214,140,0.10)");gl.addColorStop(1,"rgba(61,214,140,0)");ctx.fillStyle=gl;ctx.fillRect(cx,cy,cw,ch);
+    var L=cx+58,R=cx+cw-58,y=404;
     var wx=rcMark(ctx.raw||ctx,L,102,54);T("Ride",wx,143,SG("700",45),C.ink);T("Cue",wx+MW("Ride",SG("700",45)),143,SG("500",45),C.muted);
-    T(D.date,R,139,IN("700",28),C.ink,"right");
-    var bw=MW(D.badge,IN("700",22))+40;ctx.fillStyle="rgba(150,161,242,0.18)";rr(R-bw,160,bw,42,21);ctx.fill();LS("1px");T(D.badge,R-20,189,IN("700",22),"#c3c9ff","right");LS("0px");
-    if(D.pool)T(D.pool,R,236,IN("500",22),C.muted2,"right");
-    LS("3px");T("ROPE DROP BOARD · "+D.park.toUpperCase(),L,218,IN("800",28),C.accent);LS("0px");
-    y=299;T(D.park,L,y,SG("700",66),C.ink);
-    if(D.sub){y+=18;para(D.sub,IN("500",30),C.muted,40);}
-    if(D.stats.length){y+=24;hair(y);y+=22;var sw=CW/D.stats.length,top=y,kls=[],kmax=1;
-      for(i=0;i<D.stats.length;i++){kls.push(wrapW(D.stats[i].k.toUpperCase(),sw-24,IN("600",21)));if(kls[i].length>kmax)kmax=kls[i].length;}
-      for(i=0;i<D.stats.length;i++){var st=D.stats[i],al=i===0?"left":(i===D.stats.length-1?"right":"center"),sx=i===0?L:(i===D.stats.length-1?R:L+CW/2);
-        LS("2px");for(q=0;q<kls[i].length;q++)T(kls[i][q],sx,top+22+q*27,IN("600",21),C.muted2,al);LS("0px");
-        T(st.v,sx,top+22+kmax*27+52,SG("800",52),C.ink,al);} /* one baseline for the three values — the labels wrap, the numbers hold the line */
-      y=top+22+kmax*27+52+10;}
-    for(i=0;i<D.secs.length;i++){var S=D.secs[i];
-      y+=40;hair(y);y+=14;
-      LS("1.6px");T(S.title.toUpperCase(),L,y+30,IN("700",24),C.green);LS("0px");y+=40;
-      if(S.cap){para(S.cap,IN("500",24),C.muted2,32);y+=2;}
-      if(S.kind==="allday"){var by={},ks=[];for(j=0;j<S.rows.length;j++){var r0=S.rows[j];if(!by[r0.ctx]){by[r0.ctx]=[];ks.push(r0.ctx);}by[r0.ctx].push(r0.nm);}
-        for(j=0;j<ks.length;j++){y+=12;para(by[ks[j]].join(", ")+" — "+ks[j]+".",IN("500",27),SOFT,36);}
-        y+=8;continue;}
-      for(j=0;j<S.rows.length;j++){var r=S.rows[j],EW=170,TWD=CW-EW;if(j)hair(y);y+=18;
-        var vc=(S.kind==="until")?C.green:(function(){var m=/t-(short|medium|long|packed)/.exec(r.cls);return m?RME_TIER["t-"+m[1]]:C.ink;})();
-        var y0=y,hl=wrapW(r.nm,TWD,IN("700",31));for(q=0;q<hl.length;q++)T(hl[q],L,y+32+q*40,IN("700",31),C.ink);y+=hl.length*40;
-        var wl=wrapW(r.ctx,TWD,IN("500",25));for(q=0;q<wl.length;q++)T(wl[q],L,y+26+q*33,IN("500",25),SOFT);y+=wl.length*33+16;
-        var mid=(y0+y)/2;T(r.v,R,mid+14,SG("800",40),vc,"right");LS("1.6px");T(r.u.toUpperCase(),R,mid+42,IN("600",20),C.muted2,"right");LS("0px");
-        if(y<y0+88)y=y0+88;}
-      if(S.fold.length){y+=20;var f0=S.fold[0];
-        T("+"+S.fold.length+" more, walk-on until "+f0.v+" "+f0.u+" or later",L,y+26,IN("700",26),SOFT);y+=42;
-        para(S.fold.map(function(x){return x.nm+" ("+x.v+" "+x.u+")";}).join(", ")+".",IN("500",26),C.muted,35);y+=6;}}
-    for(i=0;i<D.notes.length;i++){y+=16;para(D.notes[i],IN("500",24),C.muted2,32);}
-    y+=48;hair(y); /* ONE FOOTER HAND */
-    var bl=wrapW(D.basis,CW-300,IN("500",26));if(bl.length>2)bl=wrapW(D.basis.split(" · ")[0],CW-300,IN("500",26)); /* two lines beside the credit; the tail clause yields */
-    T(bl[0]||"",L,y+59,IN("500",26),C.muted2);T(bl.length>2?bl.slice(1).join(" "):(bl[1]||""),L,y+93,IN("500",26),C.muted2);
-    T("ridecue.live",R,y+62,IN("700",31),C.green,"right");
-    T("Data: ThemeParks.wiki",R,y+98,IN("500",25),C.muted2,"right");
+    rcPill(ctx,R,D.badge,"rgba(150,161,242,0.18)","#c3c9ff",false);
+    T((D.pool?D.pool+" \u00b7 ":"")+D.date,R,184,IN("700",28),C.ink,"right");
+    LS("3px");T("ROPE DROP BOARD \u00b7 "+D.park.toUpperCase(),L,236,IN("800",28),C.accent);LS("0px");
+    T("The typical morning",L,328,SG("900",84),C.ink);T(D.sub,L,378,IN("600",32),C.muted);
+    var never=null,until=null,allday=null;D.secs.forEach(function(S){if(S.kind==="never")never=S;else if(S.kind==="until")until=S;else allday=S;S.rows.concat(S.fold).forEach(function(r){r.sn=rdcNm(r.nm);});}); /* the card's short names */
+    function rdTier(r){var m=/t-(short|medium|long|packed)/.exec(r.cls);return m?m[1]:"short";}
+    function wv(r){return String(r.v).replace(/m$/,"");}
+    function tails(X,left){ /* what the cut leaves: one line counting the later walk-ons (named when three or fewer), then the all-day rides - words, not rows */
+      var rest=(left||[]).concat(until?until.fold:[]);
+      if(rest.length){var f0=rest[0];y+=30;T("+ "+rest.length+" more, walk-on until "+f0.v+" "+f0.u+" or later",X,y+30,IN("700",28),BR);y+=44;
+        if(rest.length<=3)rdWrap(rest.map(function(x){return x.sn+" ("+x.v+" "+x.u+")";}).join(", ")+".",IN("500",26),R-X).forEach(function(t){T(t,X,y+28,IN("500",26),C.muted);y+=36;});}
+      if(allday&&allday.rows.length){y+=34;hair(y,L);label("EASY ALL DAY",X,y+52);y+=66;
+        rdWrap(allday.rows.map(function(r){return r.sn;}).join(", ")+" \u2014 short at every hour.",IN("600",28),R-X).forEach(function(t){T(t,X,y+30,IN("600",28),BR);y+=40;});}
+      y+=30;}
+    function group(rows,key){var o=[],m={};rows.forEach(function(r){var k=key(r);if(!m[k]){m[k]={k:k,r:r,n:[]};o.push(m[k]);}m[k].n.push(r.sn);});return o;}
+    var RX=L+26,X2=L+84,nf2=SG("800",38),P=[],y0;
+      function stop(yc,big){P.push(yc);rdDot(RX,yc,big?18:13,big?C.ink:"#152a3c",big?null:"rgba(234,243,242,0.62)",4);}
+      y+=26;y0=y;
+      if(never&&never.rows.length){var yh=y+22;label(String(never.title||"").toUpperCase(),X2,yh+9);y+=62;
+        var two=never.rows.some(function(r){return r.ee!==null&&r.ee!==undefined;}),OPL=String(never.rows[0].opL||"at open").toUpperCase(),C1=R-Math.max(190,Math.ceil(MW(OPL,IN("800",25),"1.5px"))+36),nmw=two?C1-140-X2:R-150-X2,nsz=40; /* the open column is as wide as its own name: "REGULAR OPEN" where the days do not share a clock */
+        [40,37,34,31].some(function(z){nsz=z;return never.rows.every(function(r){return MW(r.sn,SG("800",z))<=nmw;});}); /* one size for the block's names */
+        y+=40;if(two)T("EARLY ENTRY",C1,y-18,IN("800",25),"#c8d2e8","right","1.5px");T(OPL,R,y-18,IN("800",25),"#c8d2e8","right","1.5px"); /* THE CARD IS READ SMALL: the two words that name the columns sit on their own line at 25 */
+        never.rows.forEach(function(r,j){var mid=y+j*80+40;
+          if(two){numR(String(r.op),"min",R,mid+20,58,24,pfTcol(rpTierCls(r.op)));if(r.ee!==null&&r.ee!==undefined)numR(String(r.ee),"min",C1,mid+20,58,24,pfTcol(rpTierCls(r.ee)));else T("\u2013",C1-30,mid+18,SG("900",44),C.muted2,"center");rdFit(r.sn,X2,mid+14,"800",[nsz],nmw,C.ink);}
+          else{numR(wv(r),"min",R,mid+20,60,26,pfTcol(rdTier(r)));rdFit(r.sn,X2,mid+14,"800",[nsz],nmw,C.ink);}});
+        y+=never.rows.length*80+30;P.push([yh,1]);}
+      var nc=0;if(until&&until.rows.length){label("WALK-ON UNTIL",X2,y+14);y+=40;group(until.rows,function(r){return r.v+r.u;}).slice(0,4).forEach(function(q){var ln=rdNames(q.n,nf2,R-X2),yh2=y+26;nc+=q.n.length;
+        num(q.r.v,q.r.u,X2-3,yh2+22,64,28,C.ink,C.muted);P.push([yh2,0]);y+=78;ln.forEach(function(t){T(t,X2,y+31,nf2,BR);y+=48;});y+=26;});}
+      if(P.length){ctx.strokeStyle="rgba(255,255,255,0.24)";ctx.lineWidth=6;ctx.lineCap="round";ctx.beginPath();ctx.moveTo(RX,P[0][0]);ctx.lineTo(RX,P[P.length-1][0]);ctx.stroke();ctx.lineCap="butt";}
+      P.forEach(function(p){rdDot(RX,p[0],p[1]?20:14,p[1]?C.ink:"#152a3c",p[1]?null:"rgba(234,243,242,0.62)",4);});
+      y-=10;tails(X2,until?until.rows.slice(nc):[]);
+    if(D.refurb){rdWrap(D.refurb,IN("500",26),R-X2).forEach(function(t){T(t,X2,y+24,IN("500",26),C.muted);y+=36;});y+=30;} /* the board's own line: a ride in refurbishment is named, not seated */
+    hair(y); /* ONE FOOTER HAND */
+    rdWrap(D.basis.split(" \u00b7 ")[0],IN("500",24),540).slice(0,3).forEach(function(t,j){T(t,L,y+48+j*32,IN("500",24),C.muted2);});
+    T("ridecue.live",R,y+70,IN("700",31),C.green,"right");
+    T("Data: ThemeParks.wiki",R,y+106,IN("500",25),C.muted2,"right");
     ctx.restore();
-    return y+98+52+36;
+    return y+200;
   }
-  function rdcShareCard(){ /* the family lifecycle: fonts.ready → two-pass self-size → the sheet, one shape */
+  function rdcShareCard(){ /* 0728rt: the family\u2019s one door (pfEmitCard: fonts.ready, two-pass self-size, the preview sheet); the card no longer asks for Daylight (L-A, Oct 27, overturned by the owner Dec 10 on sheet 752) */
     var D=rdcCardModel();if(!D)return;
-    var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-    fr.then(function(){
-      var cv=document.createElement("canvas");cv.width=D.W;cv.height=6000;var ctx=cv.getContext("2d");var Hf=Math.ceil(rdcDrawCard(rcDay(ctx),D,6000));cv.height=Hf;ctx=cv.getContext("2d");rdcDrawCard(rcDay(ctx),D,Hf); /* 0728iv L-A (owner-ruled Oct 27, 10:06 PM): the Rope drop board card is park-worthy \u2014 it wears Daylight through the door, the seven live cards\u2019 way */
-      pvOpen({key:"board",alts:[{cv:cv,label:"Board",fname:D.fname+".png"}],shareTitle:D.shareTitle});
-    });
+    D.fname=D.fname+".png";pfEmitCard(D,rdcDrawCard);
   }
   /* ===== 0728id THE MORNING AND EVENING CARDS · LIST OR TIMELINE (owner-ruled Oct 23 on me-pairs-sheet.png). THE CARD READS THE GLASS: the model parses
      the page's own rendered HTML — rmMorningHTML / meEveningHTML — so every word on the card is a word the page prints: the groups and their marks (GO · or ·
@@ -8549,8 +8599,15 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     return (typeof tdHours==="function")?tdPartyOfHours(tdHours(ds,pk),ds):null;
   }
   function tdFaceNow(pk){return tdFace((typeof tpToday==="function")?tpToday():null,pk);}
-  function tdPtRides(sn){var B=(typeof pfBase!=="undefined")?pfBase:null;var P=(B&&B.party&&sn)?B.party[sn]:null;return (P&&P.rides)||null;}
-  function tdLadder(rid,k,face){ /* {arr,rung,sn}: rung 0 = no face (ordinary, undisclosed) \u00b7 1 = this season's party pool \u00b7 2 = last season's same kind \u00b7 3 = the ordinary pool on a party face (disclosed by the caller) */
+  /* 0728rr THE OVERLAY IS A SEASON OF ITS OWN (owner, Wed Dec 9, 2026, on his own glass of Living with the Land's share card and on sheet 745: "everyone likes to wait till it gets dark out and go on it... I think the waits will be much higher than last month, but probably typical for a December"; 6:15 PM "if there's a callout it has the disclaimer right on the card, etc. Like the party days does now"; W-B 6:20 PM "Agree with WB as well, it does sound natural"; sheet 746, Thu Dec 10, 9:16 AM "looks great, and i agree with these leans"). A ride in a holiday overlay has a season of its own, as a park's party days do: Worker v3.45 keeps the overlay's days in a pool per run and out of the ordinary window, and serves the table (the ride, each run's first and last day) with the pools. The page keeps no table of its own - one curation, the Worker's. A season's key is the run's first year and the overlay's two letters ("2026gg"), a party season's shape, so the ladder below climbs it unchanged: this run at 10 days, last run, then the ordinary window. THE RIDE'S FACE IS ASKED AT THE POOLS' OWN DOORS (tdLadder, tdPool, tdCurve, rpWinCurve) so every reader of a typical gets it; a caller reading another day passes that day. The words: "during its holiday overlay" wherever a party day says "on party days". */
+  function tdOvlTab(){var B=(typeof pfBase!=="undefined")?pfBase:null;return (B&&B.overlay&&B.overlay.table&&B.overlay.pools)?B.overlay.table:null;}
+  function tdOvlOf(rid,ds){var T=tdOvlTab(),k,i,O;if(!T||!rid||!ds)return null;for(k in T){O=T[k];if(!O||O.id!==rid||!O.runs)continue;for(i=0;i<O.runs.length;i++)if(ds>=O.runs[i][0]&&ds<=O.runs[i][1])return O.runs[i][0].slice(0,4)+k;}return null;} /* the ride's own season on that day, else null */
+  function tdOvlSn(sn){var T=tdOvlTab();return !!(T&&sn&&T[String(sn).slice(4)]);} /* is this season an overlay's (never a party's hw, xm or ot) */
+  function tdRideFace(rid,face,ds){return tdOvlOf(rid,ds||((typeof tpToday==="function")?tpToday():null))||face;} /* the ride's own season outranks the park's face; no day given = today */
+  function tdOvlN(sn){var B=(typeof pfBase!=="undefined")?pfBase:null,P=(B&&B.overlay&&B.overlay.pools)?B.overlay.pools[sn]:null;return (P&&P.n)||0;} /* the days in a run's pool, as the Worker counted them */
+  var TD_OVL_W="during its holiday overlay"; /* W-B, one writer */
+  function tdPtRides(sn){var B=(typeof pfBase!=="undefined")?pfBase:null;var P=(B&&B.party&&sn)?B.party[sn]:null;if(!P&&B&&B.overlay&&B.overlay.pools&&sn)P=B.overlay.pools[sn]||null; /* 0728rr: an overlay's pool answers at the party pools' door */ return (P&&P.rides)||null;}
+  function tdLadder(rid,k,face){if(typeof tdRideFace==="function")face=tdRideFace(rid,face,arguments[3]); /* 0728rr: the ride's own season is asked at the door; a caller reading another day passes that day fourth */ /* {arr,rung,sn}: rung 0 = no face (ordinary, undisclosed) \u00b7 1 = this season's party pool \u00b7 2 = last season's same kind \u00b7 3 = the ordinary pool on a party face (disclosed by the caller) */
     var B=(typeof pfBase!=="undefined")?pfBase:null,R=(B&&B.rides)?B.rides[rid]:null,ord=(R&&R.b&&R.b[k])||null;
     if(!face)return {arr:ord,rung:0,sn:null};
     var r1=tdPtRides(face),a1=r1&&r1[rid]&&r1[rid].b&&r1[rid].b[k];
@@ -8559,11 +8616,11 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(a2&&a2.length>=10)return {arr:a2,rung:2,sn:ls};
     return {arr:ord,rung:3,sn:face};
   }
-  function tdPool(rid,face){ /* the whole-day bucket map by the ladder \u2014 the curve builders' feed on a party face; rung = the best rung any bucket reached (a season crosses 10 whole-day, so a mix is a week-long edge) */
+  function tdPool(rid,face){var ds=arguments[2];if(typeof tdRideFace==="function")face=tdRideFace(rid,face,ds); /* 0728rr: the door; the day rides third when it is not today */ /* the whole-day bucket map by the ladder \u2014 the curve builders' feed on a party face; rung = the best rung any bucket reached (a season crosses 10 whole-day, so a mix is a week-long edge) */
     var B=(typeof pfBase!=="undefined")?pfBase:null,R=(B&&B.rides)?B.rides[rid]:null,keys={},k,b={},rung=3,sn=face,n=0;
     var r1=tdPtRides(face),r2=tdPtRides(tdLastSeason(face));
     if(R&&R.b)for(k in R.b)keys[k]=1;if(r1&&r1[rid]&&r1[rid].b)for(k in r1[rid].b)keys[k]=1;if(r2&&r2[rid]&&r2[rid].b)for(k in r2[rid].b)keys[k]=1;
-    for(k in keys){var L=tdLadder(rid,k,face);if(!L.arr||L.arr.length<10)continue;b[k]=L.arr;if(L.rung<rung){rung=L.rung;sn=L.sn;n=0;}if(L.rung===rung&&L.arr.length>n)n=L.arr.length;}
+    for(k in keys){var L=tdLadder(rid,k,face,ds);if(!L.arr||L.arr.length<10)continue;b[k]=L.arr;if(L.rung<rung){rung=L.rung;sn=L.sn;n=0;}if(L.rung===rung&&L.arr.length>n)n=L.arr.length;}
     return {b:b,rung:rung,sn:sn,n:n};
   }
   function tdPartyN(sn,pk){ /* the park's own count for a season: the deepest ride x bucket array in its pool \u2014 the number the ladder qualifies on (party[sn].n counts days across every park, the water parks' glow nights included) */
@@ -8619,14 +8676,14 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var parts=pty.map(function(p){return p.mono+" over "+p.w;});if(ord.length)parts.push((pty.length===1?"other parks":"the other parks")+" over "+ow);
     var j=parts.join(" \u00b7 ");return {txt:"this half-hour \u00b7 "+j,short:j,party:true};
   }
-  function pfRideBasis(pk,L){var v2=!!(pfBase&&pfBase.bv);if(L.rung===1||L.rung===2)return tdPoolWord({rung:L.rung,n:tdPartyN(L.sn,pk)},pk);return tdOrdWord(tdOrdN(pk),v2);} /* the single callout card's basis */
-  function pfMetaTail(c){return (c&&(c.rung===1||c.rung===2))?(" on party "+tdPartyWord(c.park)):"";} /* m-B: the card says its basis; 0728m: the word folds at the park's close */
-  function pfMetaR3(c){return (c&&c.rung===3)?" \u00b7 ordinary typical \u2014 no party history for this ride yet":"";} /* rung 3: the disclosed clause, on the card itself (owner-ruled) */
+  function pfRideBasis(pk,L){var v2=!!(pfBase&&pfBase.bv);if((L.rung===1||L.rung===2)&&typeof tdOvlSn==="function"&&tdOvlSn(L.sn))return (L.rung===1?"this season\u2019s ":"last season\u2019s ")+tdOvlN(L.sn)+" holiday overlay days";if(L.rung===1||L.rung===2)return tdPoolWord({rung:L.rung,n:tdPartyN(L.sn,pk)},pk);return tdOrdWord(tdOrdN(pk),v2);} /* the single callout card's basis */
+  function pfMetaTail(c){if(c&&(c.rung===1||c.rung===2)&&typeof tdOvlSn==="function"&&tdOvlSn(c.sn))return " "+TD_OVL_W; /* 0728rr W-B: the overlay's own words where a party day says "on party days" */ return (c&&(c.rung===1||c.rung===2))?(" on party "+tdPartyWord(c.park)):"";} /* m-B: the card says its basis; 0728m: the word folds at the park's close */
+  function pfMetaR3(c){if(c&&c.rung===3&&typeof tdOvlSn==="function"&&tdOvlSn(c.sn))return " \u00b7 ordinary typical \u2014 no holiday overlay history for this ride yet"; /* 0728rr */ return (c&&c.rung===3)?" \u00b7 ordinary typical \u2014 no party history for this ride yet":"";} /* rung 3: the disclosed clause, on the card itself (owner-ruled) */
   window.__tdPartyOf=tdPartyOf;window.__tdFace=tdFace;window.__tdLadder=tdLadder;window.__tdPool=tdPool;window.__tdPartyLighter=tdPartyLighter;window.__tdPartyN=tdPartyN;window.__tdParkRung=tdParkRung;window.__tdSeasonKey=tdSeasonKey; /* the export seam (the __slAnchorOf idiom): one function each, every consumer and the fleet's lf seat */
-  function tdCurve(rid,wd,wds,face){ /* the day's window: its weekday first, the trip's whole arc when thin — rpCurveOf's floors intact. 0727k THE PARTY FENCE: a party face reads the season pool through the ladder (rung 1/2) — one pool for row and receipt (THE TWO TYPICALS, lean D); rung 3 falls to the ordinary walk, disclosed by the caller. Ordinary targets drop party digest days from both tapes (THE DAY IS THE UNIT). */
-    if(face){var P9=tdPool(rid,face);if(P9.rung<3){var cvp=rpCurveOf(P9.b,rpWalkOf(rid));if(cvp)return {cv:cvp,arc:false,rung:P9.rung,sn:P9.sn};}}
+  function tdCurve(rid,wd,wds,face){var ds=arguments[4];if(typeof tdRideFace==="function")face=tdRideFace(rid,face,ds); /* 0728rr: the door; the board's own day rides fifth */ /* the day's window: its weekday first, the trip's whole arc when thin — rpCurveOf's floors intact. 0727k THE PARTY FENCE: a party face reads the season pool through the ladder (rung 1/2) — one pool for row and receipt (THE TWO TYPICALS, lean D); rung 3 falls to the ordinary walk, disclosed by the caller. Ordinary targets drop party digest days from both tapes (THE DAY IS THE UNIT). */
+    if(face){var P9=tdPool(rid,face,ds);if(P9.rung<3){var cvp=rpCurveOf(P9.b,rpWalkOf(rid));if(cvp)return {cv:cvp,arc:false,rung:P9.rung,sn:P9.sn};}}
     var days=rpHmDays(rid),a={},b={},i,j,x,v,k,g;
-    for(i=0;i<days.length;i++){x=days[i];if(!tdOrd(x.d)||x.pt)continue;g=rpHmWd(x.d); /* 0725w: both tapes (weekday AND arc) drink ordinary days only */
+    for(i=0;i<days.length;i++){x=days[i];if(!tdOrd(x.d)||x.pt)continue;if(typeof tdOvlOf==="function"&&tdOvlOf(rid,x.d))continue;g=rpHmWd(x.d); /* 0725w: both tapes (weekday AND arc) drink ordinary days only */
       var inWd=(g===wd),inArc=(wds[(g+1)%7]===1); /* Mon-first -> getDay map, the rpWinDates("trip") idiom */
       if(!inWd&&!inArc)continue;
       for(j=0;j<x.hm.length;j++){v=x.hm[j];if(v===null)continue;k=x.hs+j;
@@ -8698,7 +8755,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   }
   function tdWhy(it,startMin,openMin,mark){ /* clause-earned at their own thresholds — every clause provable from the ride's own tape */
     var cv=it.cv,p=[];
-    if(it.wk)p.push((startMin===0&&cv.allday)?"a walk-on most of the day \u2014 anytime":"a walk-on"+(it.lateStart?"":" from here")+" on "+((it.rung===1||it.rung===2)?("party "+tdPartyWord(tdWhy.pk)):"typical days")+" \u2014 anytime");
+    if(it.wk)p.push((startMin===0&&cv.allday)?"a walk-on most of the day \u2014 anytime":"a walk-on"+(it.lateStart?"":" from here")+" "+((it.rung===1||it.rung===2)?((typeof tdOvlOf==="function"&&tdOvlOf(it.id,(typeof tpToday==="function")?tpToday():null))?TD_OVL_W:("on party "+tdPartyWord(tdWhy.pk))):"on typical days")+" \u2014 anytime");
     else if(it.easy)p.push("typically stays under ~"+it.mx+"m"+((startMin>0&&!it.lateStart)?" from here":"")+" \u2014 anytime"); /* 0728ak FROM HERE WAITS FOR HERE (owner glass EPCOT 8:37 AM Sep 10, Living with the Land \u201cFrom its 9 AM start \u2014 \u2026 from here\u201d): before the ride\u2019s own start the lateStart prefix carries the clock and \u201cfrom here\u201d waits \u2014 0723m\u2019s tense repair, swept to the three C-class faces */ /* 0725p R2 (owner ruling 2B): a ceiling claim without the absolute \u2014 "typically" does the honest work beside a hot live chip */
     else if(it.k==="C")p.push("holds near "+it.base+"m"+(it.lateStart?"":" from here")+" \u2014 anytime");
     else if(it.k==="A"||(it.ws!==null&&it.ws===it.st0)){ /* 0728ks THE LOW IS A BAND (owner-ruled A, Nov 5): a B row whose cheap band is already open (its first bucket is within A2's 5 minutes of the remaining low) speaks the near-low face its footer already states - TYPICAL LOW UNTIL ... above "eases to ... by 2 PM" was two tolerances for one low; the seat stays B */
@@ -8726,7 +8783,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function tdPickHTML(t,ds,pk){ /* the quick-add picker — A + stars (owner-picked): lean toggle roster, count keeps score, dash rows stay addable */
     var ids=tdRides(t,ds),wd=rpHmWd(ds),wds=tpWdSet(t),all=[],id,r;
     for(id in roster){r=roster[id];if(!rpCuratedRide(r)||r.park!==pk)continue;
-      var cx=tdCurve(id,wd,wds,tdFace(ds,pk));all.push({id:id,nm:r.name,ty:cx?cx.cv.typ:null});} /* 0727k: the picker's typicals wear the day's face */
+      var cx=tdCurve(id,wd,wds,tdFace(ds,pk),ds);all.push({id:id,nm:r.name,ty:cx?cx.cv.typ:null});} /* 0727k: the picker's typicals wear the day's face */
     all.sort(function(x,y){return x.nm.localeCompare(y.nm);});
     var q=tdQ.trim().toLowerCase();
     var rows=all.map(function(x){var on=ids.indexOf(x.id)>=0,hide=(q&&x.nm.toLowerCase().indexOf(q)<0);
@@ -8875,17 +8932,17 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     else{fuse9='<div class="td-fuse">'+tabs+'<div class="td-fields"><div class="td-fi"><span>Starting</span><b>'+spF9.replace(/^from /,"").replace(/^r/,"R")+'</b><select data-tdsel="st" aria-label="Starting">'+tdSeatOpts("st",ds,pk,today)+'</select></div><div class="td-fi"><span>Leaving by</span><b>'+((spT9==="close")?"Close":spT9)+'</b><select data-tdsel="lv" aria-label="Leaving by">'+tdSeatOpts("lv",ds,pk,today)+'</select></div></div></div>';} /* 0724h THE FIELDS (owner-ruled T-B): the trip editor's own field grammar — equal-width seats, caps over the value, each cell one grown native seat */
     if(tdLens==="mine"){
       var pnm=tdPins(t,ds); /* 0715g: the badge + accent edge wear in BOTH lenses; only App's order moves them */
-      var cvT={};if(today)ids.forEach(function(r9){var c9=tdCurve(r9,rpHmWd(ds),tpWdSet(t),tdFace(ds,pk));cvT[r9]=(c9&&c9.cv.bs.length)?c9.cv.bs[0].t:null;}); /* 0723m: the rail's tape start - one answer in both lenses */
+      var cvT={};if(today)ids.forEach(function(r9){var c9=tdCurve(r9,rpHmWd(ds),tpWdSet(t),tdFace(ds,pk),ds);cvT[r9]=(c9&&c9.cv.bs.length)?c9.cv.bs[0].t:null;}); /* 0723m: the rail's tape start - one answer in both lenses */
       body=ids.map(function(rid,i){var r=roster[rid]||{},pn=pnm[rid],dnf=!!dset[rid];if(!dnf)_sq.push(rid); /* 0715h: done stays exactly where YOU put it - 0715j: drag reorders from the grip, so every row stays a door */
         _cr.push({seat:dnf?'\u2713':String(i+1),pin:!!pn,badge:pn?tdPinTxt(pn):'',nm:tdNmShort(r.name||rid),sub:''}); /* 0717n: the card drinks the same rows (mine lens carries no sub, honestly) */
         return '<div class="td-sl'+(pn?' pin':'')+(dnf?' done':'')+'" data-tdsl="'+i+'" data-tdpd="'+esc(rid)+'"><span class="td-sn'+(dnf?' ck':'')+'">'+(dnf?'\u2713':(i+1))+'</span><div class="td-sm"><div class="td-snm">'+esc(tdNmShort(r.name||rid))+'</div>'+(pn?tdPinBadge(rid,pn):'')+'</div>'+(today?tdNvRail(rid,cvT[rid]):'')+(today?'<button class="td-ckc'+(dnf?' on':'')+'" data-tdck="'+esc(rid)+'" type="button">\u2713</button>':'')+'<span class="td-grip" data-tdgrip="'+esc(rid)+'" role="button">\u2261</span></div>';}).join("");
       basis='Your order, exactly as you set it \u2014 drag \u2261 to reorder \u00b7 the App\u2019s order tab re-drafts from typical waits anytime.';
     }else{
-      var wd=rpHmWd(ds),wds=tpWdSet(t),hrs=tdHours(ds,pk),wdn=tpWDn(ds),arcN=0,cvN=0,fpt9=tdFace(ds,pk),pr9=fpt9?tdParkRung(pk,fpt9):null,r3N=0; /* 0727k: the day's face, once per walk · 0727l: named fpt9 — fc9 is 0723u's final-close clock further down this function */
+      var wd=rpHmWd(ds),wds=tpWdSet(t),hrs=tdHours(ds,pk),wdn=tpWDn(ds),arcN=0,cvN=0,fpt9=tdFace(ds,pk),pr9=fpt9?tdParkRung(pk,fpt9):null,r3N=0,ov9=0; /* 0727k: the day's face, once per walk · 0727l: named fpt9 — fc9 is 0723u's final-close clock further down this function */
       var nowT=today?tdNow():null,stKey=tdStart||(today?"now":"rd");if(stKey==="now"&&!today)stKey="rd"; /* 0715h: the day's natural start - From now when you're standing in it */
       var isNow=(stKey==="now"),sm=isNow?(nowT-(nowT%30)):tdStartMin(stKey);
       tdWhy.pk=pk; /* 0728p: the row's basis word reads the park's clock through the static idiom (tdSecHTML.pool's twin) */
-      var rows=ids.map(function(rid){var r=roster[rid]||{},cx=tdCurve(rid,wd,wds,fpt9);if(cx){cvN++;if(cx.arc)arcN++;if(cx.rung===3)r3N++;}return {id:rid,nm:r.name||rid,cvx:cx};});
+      var rows=ids.map(function(rid){var r=roster[rid]||{},cx=tdCurve(rid,wd,wds,fpt9,ds);if(cx){cvN++;if(cx.arc)arcN++;if(cx.rung===3)r3N++;if((cx.rung===1||cx.rung===2)&&typeof tdOvlSn==="function"&&tdOvlSn(cx.sn))ov9++;}return {id:rid,nm:r.name||rid,cvx:cx};});
       var cvT={};rows.forEach(function(r9){cvT[r9.id]=(r9.cvx&&r9.cvx.cv.bs.length)?r9.cvx.cv.bs[0].t:null;}); /* 0723m: every row hands the rail its tape start - pins and outs included */
       var allArc=(cvN>0&&arcN===cvN),mixed=(arcN>0&&arcN<cvN); /* 0715f: three window states — the basis frames each honestly */
       var pns=tdPins(t,ds),np=0;ids.forEach(function(rid){if(pns[rid])np++;});
@@ -8915,7 +8972,8 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       var frame=allArc?('A suggested order from your trip\u2019s typical waits \u2014 '+tpWdPhrase(t)+', while operating \u00b7 '+wdn+'s alone are too thin to read') /* 0725x M-3 (owner-ruled Aug 26): \u201cstill\u201d retired \u2014 the weekday-alone tape is capped by design (RP_POOL=42 gives ~6 of any weekday vs the 10-day floor), and the Aug 26 pool study CROWNED that design (fresh-42 beat every deeper tape, incl. weekday sidecars, on 206 real days); the copy no longer promises a someday the constants forbid */
         :('A suggested order from your day\u2019s typical waits \u2014 '+wdn+'s, while operating'+(mixed?' \u00b7 thin '+wdn+'s read the whole trip instead':''));
       if(fpt9&&pr9&&(pr9.rung===1||pr9.rung===2)&&cvN>r3N)frame='A suggested order from your day\u2019s typical waits \u2014 party '+tdPartyWord(pk)+', '+(pr9.rung===1?'this season\u2019s ':'last season\u2019s ')+pr9.n+', while operating'+(r3N?' \u00b7 '+r3N+' without party history read ordinary days':''); /* 0727k THE DAY IS THE UNIT: a party day's rows drink party-day tape and the frame says so (LABELS MOVE WITH VALUES); rung-3 rows disclosed by count */
-      else if(fpt9)frame+=' \u00b7 a party day \u2014 ordinary typicals, no party history here yet'; /* rung 3 across the board: the ordinary walk, disclosed */
+      else if(fpt9)frame+=' \u00b7 a party day \u2014 ordinary typicals, no party history here yet';
+      if(ov9)frame+=' \u00b7 '+ov9+(ov9===1?' reads its holiday overlay':' read their holiday overlay'); /* 0728rr (sheet 746, row 5): the board's line stays the park's; the note counts the rides on it that read their own season */ /* rung 3 across the board: the ordinary walk, disclosed */
       basis=(hrs.c===null?'<b>Hours not published yet</b> \u00b7 ':'')+(isNow?((op9!==null&&sm<op9)?('From '+(ft9.ee?rpClk(op9)+' with Early Entry':'the '+rpClk(op9)+' open')) /* 0728kj B-2 THE BASIS NAMES THE CREDENTIAL (owner-ruled Nov 4, 7:36 PM): Early Entry is a credential, not a moment - the sheet's own phrase, SAME QUESTION SAME SENTENCE */:('From '+rpClk(sm)))+' \u00b7 live as of '+rpClk(nowT)+' \u00b7 remaining half-hour medians \u00b7 ':(sm>0?'From '+rpClk(sm)+' \u00b7 ':''))+(lvOn?'until '+rpClk(ct2)+' \u00b7 ':'')+frame+(np?' \u00b7 pins are yours, the plan flows around them':'')+(eng.swept?' \u00b7 anytime rides grouped by walk':'')+' \u00b7 history, never a promise'+(hrs.c!==null?' \u00b7 close = '+rpClk(hrs.c)+(swp2?'':' published'):''); /* 0723w MIDNIGHT IS 12 AM (owner Harbor specimen): >= springs the rpClk(1440) trap the hero already guards; and on sweep-extended nights the close is the WINDOW\u2019s, not the published \u2014 the false word comes off (labels state their measure) */
     }
     tdSecHTML.rows=_cr;tdSecHTML.seq=_sq;tdSecHTML.span={f:spF9,t:spT9,lens:tdLens};tdSecHTML.pool=(function(){var f=tdFace(ds,pk);return f?tdParkRung(pk,f):null;})(); /* 0727k: the day's pool joins the channel — the day card quotes it */ /* 0727g THE PAIR: the span joins the horizon in the channel \u2014 the day card quotes the page\u2019s own two words */ /* 0717n: published after the walk; consumers read immediately (the tpRead.beats law) */
@@ -12351,6 +12409,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       o.hero={typ:String(c.typ),lab:lb9,strike:c.kind==="go",d:o.pill.rec,ink:o.pill.c};o.basis=c.bw?("Typical = this half-hour over "+c.bw+" of live waits"):null;}
     if(st==="DOWN"){if(rd.why){var w9=rsDownWhy(rd.why);o.sub=w9.charAt(0).toUpperCase()+w9.slice(1);}} /* the sheet's own sentence after "Down right now ·", standing alone under the headline that already says it */
     else{var q9=lrcPlain(rd.why),b9=(rd.brg&&!c&&has)?rd.brg:"";o.sub=q9?(q9+(b9?" "+b9:"")):b9;} /* 0728rq THE BOARD'S WORDS STAY ON THE BOARD (owner, Wed Dec 9, 2026, 4:22 PM, on his own glass of the card: "the share card does still have the today board language... Just the cards though if we do, don't want to affect the today board itself in any way"; 4:40 PM "It's still helpful to someone to see that, just not the today board verbiage"): a card is read by someone who has no board, so it says the engine's own sentence for the ride (rsRead: the ride alone, no order, no leave, no seat) for every ride, seated or not - the sentence first, then the bridge where the feed is quiet, the order the row gives them. 0728ks's copy of the row (THE CARD COPIES THE SHEET'S BOX) and its TYPICAL LOW footer retire from the card; the sheet in the app and the Today board are untouched and still repeat the row */
+    if(has&&!o.basis&&typeof tdLadder==="function"&&typeof pfEtMin==="function"){var L9=tdLadder(rid,String(Math.floor(pfEtMin()/30)),null);if((L9.rung===1||L9.rung===2)&&typeof tdOvlSn==="function"&&tdOvlSn(L9.sn)&&(o.sub||(typeof rsTyp==="function"&&rsTyp(rid))))o.ovl="Typical = this half-hour over "+pfRideBasis(r.park,L9)+" of live waits";} /* 0728rr P-A (owner, Thu Dec 10, 2026, 9:16 AM, sheet 746: "i agree with these leans"): with no callout the card still shows a sentence and the dashed typical line, so it says which days typical means whenever they are the overlay's */
     var l=lv&&lv.lane;if(l)o.ll={k:l.k,at:l.at||null,price:l.price||null,full:!!l.full,stamp:lastUpdated?(fmtClock(lastUpdated.toISOString())||null):null}; /* the lane as posted (rsLL's record and clock) */
     return o;
   }
@@ -12927,11 +12986,11 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   function tdEeTyp(rid,pk){ /* the member's typical this half-hour through the ladder — ONE FLOOR (10 days); null = thin, THE MANUAL INVENTS NOTHING */
     if(typeof tdLadder!=="function"||typeof pfEtMin!=="function"||typeof rpMed!=="function")return null;
     var face=(typeof tdFaceNow==="function")?tdFaceNow(pk):null,L=tdLadder(rid,String(Math.floor(pfEtMin()/30)),face);
-    if(!L||!L.arr||L.arr.length<10)return null;return {typ:Math.round(rpMed(L.arr)),rung:L.rung};
+    if(!L||!L.arr||L.arr.length<10)return null;return {typ:Math.round(rpMed(L.arr)),rung:L.rung,sn:L.sn};
   }
   function tyEeWhy(m,pk){ /* o-B: the row speaks the Callout's own sentence (SAME QUESTION SAME SENTENCE) — Running now — typically N this half-hour[ on party days] · M under / over; the bridge's bar (5 min and a quarter) or "near typical" */
     var t=m.ty,w=m.w;if(!t)return 'Running now \u2014 no history this half-hour yet.';
-    var tail=(t.rung===1||t.rung===2)?(' on party '+((typeof tdPartyWord==="function")?tdPartyWord(pk):"nights")):'';
+    var tail=(t.rung===1||t.rung===2)?((typeof tdOvlSn==="function"&&tdOvlSn(t.sn))?' during its holiday overlay':(' on party '+((typeof tdPartyWord==="function")?tdPartyWord(pk):"nights"))):'';
     if(w===null)return 'Running now \u2014 typically <b>'+t.typ+'</b> this half-hour'+tail+'.';
     var d=t.typ-w,a=Math.abs(d);if(a<5||a<0.25*t.typ)return 'Running now \u2014 typically <b>'+t.typ+'</b> this half-hour'+tail+' \u00b7 near typical.';
     if(d<0&&w<=15)return 'Running now \u2014 typically <b>'+t.typ+'</b> this half-hour'+tail+'.'; /* 0728ak THE ROOM WEARS THE CEILING (owner glass EPCOT 8:37 AM Sep 10, Soarin\u2019 10m against 5 said \u201c5 over\u201d): 0726p 1-A \u2014 the over face never speaks on a line the app itself calls easy (wait<=15); the bare face instead. The under face is untouched; the room\u2019s order is untouched. */
@@ -13326,7 +13385,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
      live layer). Each tall row speaks its FIRST CLAUSE and the wait seat is the one number for its measure. FIVE SEATS, THE LAST ONE COUNTS:
      the roll never crosses the 1190 hairline. Bright palette = the board's own field, theme-invariant like the jewels. ===== */
   var TY_CARD={bg:"#e9ebf4",card:"#ffffff",line:"#e4e6f1",ink:"#191a2e",muted:"#6b6f8c",muted2:"#9fa3c0",accent:"#4f46e5",short:"#15a36b",medium:"#dc8a06",long:"#ef6c3b",packed:"#e23b54",hair:"#cfd3e6",rollhair:"#d9dceb",green:"#15a36b",bar1:"#e1e2ea",bar2:"#c3c5d6",bar3:"#8f93ad",bar4:"#191a2e"};
-  var TY_NM_CARD={"expedition everest - legend of the forbidden mountain":"Expedition Everest","gran fiesta tour starring the three caballeros":"Gran Fiesta Tour","rock 'n' roller coaster starring aerosmith":"Rock \u2019n\u2019 Roller Coaster","rock 'n' roller coaster starring the muppets":"Rock \u2019n\u2019 Roller Coaster","guardians of the galaxy: cosmic rewind":"Cosmic Rewind","journey into imagination with figment":"Journey Into Imagination","star tours - the adventures continue":"Star Tours","mickey & minnie's runaway railway":"Runaway Railway","millennium falcon: smugglers run":"Smugglers Run","the twilight zone tower of terror":"Tower of Terror","star wars: rise of the resistance":"Rise of the Resistance","big thunder mountain railroad":"Big Thunder Mountain","the seas with nemo & friends":"The Seas with Nemo","tomorrowland transit authority peoplemover":"PeopleMover"}; /* 0726z THE CARD\u2019S SHORT NAME (owner-ruled N-A, Sep 1): card-only \u2014 the board wraps, the card cannot; 13 of 51 roster rides overrun the tall row at the 40 floor. Keys normalized (tyNmCard); the shrink-then-ell rule stays the net for anything unlisted. */
+  var TY_NM_CARD={"living with the land - glimmering greenhouses":"Living with the Land","expedition everest - legend of the forbidden mountain":"Expedition Everest","gran fiesta tour starring the three caballeros":"Gran Fiesta Tour","rock 'n' roller coaster starring aerosmith":"Rock \u2019n\u2019 Roller Coaster","rock 'n' roller coaster starring the muppets":"Rock \u2019n\u2019 Roller Coaster","guardians of the galaxy: cosmic rewind":"Cosmic Rewind","journey into imagination with figment":"Journey Into Imagination","star tours - the adventures continue":"Star Tours","mickey & minnie's runaway railway":"Runaway Railway","millennium falcon: smugglers run":"Smugglers Run","the twilight zone tower of terror":"Tower of Terror","star wars: rise of the resistance":"Rise of the Resistance","big thunder mountain railroad":"Big Thunder Mountain","the seas with nemo & friends":"The Seas with Nemo","tomorrowland transit authority peoplemover":"PeopleMover"}; /* 0726z THE CARD\u2019S SHORT NAME (owner-ruled N-A, Sep 1): card-only \u2014 the board wraps, the card cannot; 13 of 51 roster rides overrun the tall row at the 40 floor. Keys normalized (tyNmCard); the shrink-then-ell rule stays the net for anything unlisted. */
   function tyNmCard(n){var k=String(n||"").replace(/[\u2122\u00ae]/g,"").replace(/[\u2018\u2019]/g,"'").replace(/[\u2013\u2014]/g,"-").replace(/\s+/g," ").trim().toLowerCase();return TY_NM_CARD[k]||String(n||"").replace(/\u2122/g,"").trim();} /* the \u2122 never prints on the card either way */
   function tyCardFirst(row){ /* \u00a74 THE FIRST CLAUSE \u2014 crown \u2192 GO receipt \u2192 status \u2192 window clock \u2192 the why's first sentence; no line on the card ends in a period */
     var why=row.querySelector(".td-srx"),tx=why?String(why.textContent||"").replace(/\s+/g," ").trim():"",gv=row.querySelector(".td-brg.gv"),fl=row.querySelector(".td-fl"),m;
@@ -13344,7 +13403,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     if(t2)bits.push("crowd "+t2.label+" (est.)"); /* est. never dropped */
     var ds=tyDs(),d0=tpAsD(ds),E=tdSecHTML.end||null,lvE=(E&&E.lv)?E.c:null,lvT=(E&&E.tl)||null; /* the horizon quoted from the walker's own seat \u2014 THE HORIZON HAS ONE HOME (0726w) */
     var D={park:pk,clock:rpClk(rcEtMin(new Date())),stamp:d0.toLocaleDateString("en-US",{weekday:"short"}).toUpperCase()+" \u00b7 "+tpMD(ds).toUpperCase(),
-      sub:bits.join(" \u00b7 "),horizon:lvT||(lvE===null?"close":"~"+rpClk(lvE)),lens:(tdLens==="mine")?"mine":"app",rows:[],ridden:0};
+      date:tpMD(ds),sub:bits.join(" \u00b7 "),horizon:lvT||(lvE===null?"close":"~"+rpClk(lvE)),lens:(tdLens==="mine")?"mine":"app",rows:[],ridden:0};
     D.basis=(D.lens==="mine"?"My order":"Ordered for my day")+" \u2014 till "+D.horizon+". Waits change every few minutes; the live board is in RideCue."; /* M-A: the tab's own name in the guest's lens */
     var kids=[].slice.call(el.querySelectorAll(".td-lane, .td-sl")),lane="",i;
     for(i=0;i<kids.length;i++){var k=kids[i];
@@ -13361,67 +13420,97 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       else if(st==="CLOSED")tag=fst.t;
       else if(fl){var fs2=fl.querySelector("span"),fb2=fl.querySelector("b");tag=(fs2&&/closes/i.test(fs2.textContent)?"till ":"")+(fb2?String(fb2.textContent||"").trim():"");}
       else tag=lane||((w!==null)?"anytime":""); /* 0726z THE UNLABELED ROOM IS THE ANYTIME ROOM: with tier 1 empty the walker draws no Ride-now lane (0724l, boundary-only labels) \u2014 a row before any lane with no footer and no status is the sweep\u2019s (owner glass MK 5:53 PM: Haunted Mansion, PeopleMover untagged) */
-      D.rows.push({seat:sn?String(sn.textContent||"").trim():"",name:tyNmCard(snm?String(snm.textContent||"").trim():""),first:fst.t,kind:fst.k,wait:w,tier:tier,status:st,lab:lab,tag:tag,lane:lane,dead:k.classList.contains("pdead")});
+      var f1=String(fst.t||"").split(" \u00b7 again ")[0];tag=String(tag||"").split(" \u00b7 again ")[0]; /* 0728rs: a row with two typical-low windows says its first on the card (the old card ran both into an ellipsis: "\u2013 cl\u2026") */
+      D.rows.push({seat:sn?String(sn.textContent||"").trim():"",name:tyNmCard(snm?String(snm.textContent||"").trim():""),first:f1,kind:fst.k,wait:w,tier:tier,status:st,word:(nv&&/td-(dnc|clc)/.test(cl))?String(nv.textContent||"").trim():"",lab:lab,tag:tag,lane:lane,dead:k.classList.contains("pdead")});
     }
     return D;
   }
-  function tyDrawCard(ctx,D){ /* \u00a73 the canvas \u2014 fixed 1080\u00d71350, single pass, the mock's R3 boxes seated by alphabetic baseline; nothing prints below 1314 */
-    var W=1080,H=1350,L=64,R=1016,C=TY_CARD,i;
-    function T(s,x,y,f,c,a){ctx.font=f;ctx.fillStyle=c;ctx.textAlign=a||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);}
-    function MW(s,f){ctx.font=f;return ctx.measureText(s).width;}
-    function ell(s,f,mw){if(MW(s,f)<=mw)return s;while(s.length>1&&MW(s+"\u2026",f)>mw)s=s.slice(0,-1);return s+"\u2026";}
-    function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-    function HL(y,c){ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(R,y);ctx.stroke();}
-    function SP(s,x,y,f,c,sp,a){ /* tracked caps drawn per glyph \u2014 canvas letterSpacing is not in every Safari the family ships to */
-      var j,w=0,ws=[];for(j=0;j<s.length;j++){ws.push(MW(s.charAt(j),f));w+=ws[j]+sp;}w-=sp;var x0=(a==="right")?x-w:x;
-      for(j=0;j<s.length;j++){T(s.charAt(j),x0,y,f,c);x0+=ws[j]+sp;}}
-    function wrap(s,f,mw){var ws=String(s).split(" "),ln="",o=[],j;for(j=0;j<ws.length;j++){var t2=(ln?ln+" ":"")+ws[j];if(MW(t2,f)>mw&&ln){o.push(ln);ln=ws[j];}else ln=t2;}if(ln)o.push(ln);return o;}
-    ctx.fillStyle=C.bg;ctx.fillRect(0,0,W,H);
-    SP("MY TODAY BOARD \u00b7 "+D.park.toUpperCase(),L,100,RB(800,30),C.accent,4); /* 0726z title G (owner-ruled Sep 1): the hook keeps the headline, the name moves to the label line \u2014 board, board, RideCue in reading order */
-    T(D.clock,R,100,RB(700,28),C.ink,"right");SP(D.stamp,R,132,RB(600,22),C.muted,1,"right");
-    T("What I\u2019d hit next",L,204,RD(700,66),C.ink);
-    if(D.sub)T(D.sub,L,265,RB(500,30),C.muted);
-    var tall=D.rows.slice(0,3),rest=D.rows.slice(3),y0=318;
-    for(i=0;i<tall.length;i++){var r=tall[i],y=y0+i*176;
-      ctx.fillStyle=C.card;rr(L,y,R-L,160,26);ctx.fill();ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.stroke();
-      T(r.seat,L+34+26,y+100,RD(700,54),C.muted2,"center");
-      var wx=R-34,ww;
-      if(r.wait!==null){T(r.wait,wx,y+85,RD(700,88),C[r.tier]||C.ink,"right");SP(r.lab,wx,y+130,RB(700,23),C.muted2,3,"right");ww=Math.max(MW(r.wait,RD(700,88)),150);}
-      else{T(r.status,wx,y+96,RD(700,54),C[r.tier]||C.muted2,"right");ww=Math.max(MW(r.status,RD(700,54)),150);}
-      var nx=L+34+52+22,mw=wx-ww-22-nx,fs=48;while(fs>40&&MW(r.name,RD(700,fs))>mw)fs--; /* ONE-LINE NAMES: shrink to the 40 floor, then the family ell() */
-      T(ell(r.name,RD(700,fs),mw),nx,y+68,RD(700,fs),C.ink);
-      var fc=r.kind==="pro"?C.accent:r.kind==="go"?C.short:r.kind==="dn"?C.packed:C.muted,fw=(r.kind==="pro"||r.kind==="go"||r.kind==="dn")?700:500;
-      if(r.first)T(ell(r.first,RB(fw,29),mw),nx,y+113,RB(fw,29),fc);
-    }
-    var ry=318+tall.length*176-16+22; /* the roll opens 22 under the last tall row */
-    if(rest.length||D.ridden){
-      SP("ALSO ON MY BOARD",L+6,ry+20,RB(800,22),C.muted2,3);ry+=40;
-      var seats=(rest.length<=5)?rest:rest.slice(0,4),more=(rest.length>5)?rest.length-4:0; /* FIVE SEATS, THE LAST ONE COUNTS */
-      for(i=0;i<seats.length;i++){var q=seats[i],ty=ry+i*52,tagc=C.muted,tagw=600,dn=(q.status==="DOWN"||q.status==="CLOSED");
-        T(q.seat,L+12+17,ty+34,RD(700,28),C.muted2,"center");
-        if(q.wait!==null)T(q.wait,R-12,ty+34,RD(700,34),C[q.tier]||C.ink,"right");else T("\u2014",R-12,ty+34,RD(700,34),dn?C.packed:C.muted2,"right");
-        if(dn){tagc=(q.status==="DOWN")?C.packed:C.muted;tagw=700;}
-        var tx=R-12-90-16,tf=RB(tagw,24),tg=ell(q.tag||"",tf,420);T(tg,tx,ty+33,tf,tagc,"right");
-        var nx2=L+12+34+16,mw2=tx-MW(tg,tf)-16-nx2;T(ell(q.name,RB(600,31),mw2),nx2,ty+34,RB(600,31),C.ink);
-        HL(ty+50,C.rollhair);
-      }
-      var cy=ry+seats.length*52,cnt=(more?"+ "+more+" more":"")+(D.ridden?(more?" \u00b7 ":"")+D.ridden+" ridden":"");
-      if(cnt)T(cnt,L+12,cy+34,RB(700,28),C.muted); /* the count seat: the day's progress rides here, never a struck-through row (R-A) */
-    }
-    HL(1190,C.hair);
-    var bl=wrap(D.basis,RB(500,26),600);for(i=0;i<bl.length&&i<3;i++)T(bl[i],L,1234+i*34,RB(500,26),C.muted);
-    T("ridecue.live",R,1274,RB(700,31),C.green,"right");
-    T("Data: ThemeParks.wiki",R,1309,RB(500,25),C.muted2,"right");
+  function tyDrawCard(ctx,D,H){ /* 0728rs THE TODAY CARD JOINS THE CHUNKY FAMILY (letter D, owner-ruled Thu Dec 10, 2026, 9:58 AM on sheet 749: "I actually like this!"; its two other headlines on sheet 750, 10:00 AM: "That looks good"; A the three tiles, B the first ride alone as a headline and C the route at the old sizes were not chosen - 9:55 AM "I like B and C", 9:56 AM "I like the dark you have. Just the font size I'm questioning"). THE MOCK'S BYTES ARE THE SPEC OF THE DRESS (mock-748/paint.js, letter D): the family's head on the dark field; the board's order as stops on one line; the first stop is the headline - its name, its wait, and beside the wait its receipt in the callout card's sentence ("15 under / its own typical") or, with no deal, the row's own first clause in two even lines; stops two and three keep the board's words; the rest are slim rows, five seats and the last one counts (0726y), where a name keeps its size and the word beside it prints only where both fit. Self-sized, the family's way: returns where the card ends. Was \u00a73's fixed 1080\u00d71350 on the board's light field (0726y) */
+    var W=1080,C=PW_CARD_ALT,RED="#ff6b6b",BR="#c6d0e8",G2="#93a2c4",i;
+    function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+    function SG(w,s){return w+" "+s+'px ui-rounded,system-ui,sans-serif';}
+    function IN(w,s){return w+" "+s+'px -apple-system,BlinkMacSystemFont,system-ui,sans-serif';}
+    function LS(v){if("letterSpacing" in ctx)ctx.letterSpacing=v;}
+    function TR(f){var m=/^(\d+) (\d+)px/.exec(f);return (m&&m[1]==="900"&&+m[2]>=30)?(-(+m[2])*0.03).toFixed(2)+"px":"";}
+    function T(s,x,y,f,c,a,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);ctx.fillStyle=c;ctx.textAlign=a||"left";ctx.textBaseline="alphabetic";ctx.fillText(s,x,y);if(k)LS("0px");}
+    function MW(s,f,ls){ctx.font=f;var k=ls||TR(f);if(k)LS(k);var w=ctx.measureText(s).width;if(k)LS("0px");return w;}
+    function hair(yy){ctx.strokeStyle=C.line;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L,yy);ctx.lineTo(R,yy);ctx.stroke();}
+    function dot(x,y,r,fill,ring,lw){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=fill;ctx.fill();if(ring){ctx.strokeStyle=ring;ctx.lineWidth=lw;ctx.stroke();}}
+    function fitT(s,x,y,w,sizes,mw,c,F,a){var j,f;F=F||SG;for(j=0;j<sizes.length;j++){f=F(w,sizes[j]);if(MW(s,f)<=mw)break;}while(s.length>2&&MW(s,f)>mw)s=s.slice(0,-2)+"\u2026";T(s,x,y,f,c,a);} /* a line steps down before it loses a letter */
+    function kc(r){return r.kind==="pro"?C.accent:r.kind==="go"?C.green:r.kind==="dn"?RED:BR;}
+    function wait(r,xr,yb,ns,us){ /* the wait in its band's ink, "min" beside it; returns the pair's width */
+      var n=String(r.wait).replace(/m$/,""),nf=SG("900",ns),uf=SG("900",us),c=pfTcol(r.tier),uw=MW("min",uf),ls=(-ns*0.05).toFixed(1)+"px",nw=MW(n,nf,ls),g=Math.round(ns*0.06);
+      T("min",xr,yb,uf,c,"right");T(n,xr-uw-g-nw,yb,nf,c,"left",ls);return uw+g+nw;}
+    function sw(r){return r.word||r.status||"\u2013";}
+    function word(r,xr,yb,sz){var f=SG("900",sz),t=(r.lab==="OPENS"?"opens ":"")+sw(r);T(t,xr,yb,f,r.status==="DOWN"?RED:G2,"right","1px");return MW(t,f,"1px");} /* an unseated row says its status where a wait would sit - the board's own word (DOWN, CLOSED, REFURB, or its dash); a ride that has not opened says when it opens */
+    function two(s,f,mw){ /* one line where it fits, else two even ones; a clock keeps its AM or PM */
+      var ws=String(s).split(" "),b=null,bw=0,j,a2,b2,m2;if(ws.length<2||MW(s,f)<=mw)return [s];
+      for(j=1;j<ws.length;j++){if(/^(AM|PM)$/.test(ws[j]))continue;a2=ws.slice(0,j).join(" ");b2=ws.slice(j).join(" ");m2=Math.max(MW(a2,f),MW(b2,f));if(b===null||m2<bw){b=[a2,b2];bw=m2;}}
+      return b||[s];}
+    ctx.clearRect(0,0,W,H);
+    var cx=36,cy=36,cw=W-72,ch=H-72;
+    rr(cx,cy,cw,ch,60);ctx.save();ctx.clip();
+    var g=ctx.createLinearGradient(cx,cy,cx+Math.round(ch*0.27),cy+ch);g.addColorStop(0,"#173039");g.addColorStop(.45,"#122438");g.addColorStop(1,"#0f1a33");ctx.fillStyle=g;ctx.fillRect(cx,cy,cw,ch);
+    var gl=ctx.createRadialGradient(W/2,cy-40,40,W/2,cy-40,cw*0.8);gl.addColorStop(0,"rgba(61,214,140,0.10)");gl.addColorStop(1,"rgba(61,214,140,0)");ctx.fillStyle=gl;ctx.fillRect(cx,cy,cw,ch);
+    var L=cx+58,R=cx+cw-58,RX=L+40,X=L+112,y=418;
+    var wx=rcMark(ctx.raw||ctx,L,102,54);T("Ride",wx,143,SG("700",45),C.ink);T("Cue",wx+MW("Ride",SG("700",45)),143,SG("500",45),C.muted);
+    rcPill(ctx,R,"LIVE \u00b7 "+D.clock,"rgba(61,214,140,0.16)","#9fe8c4",C.green); /* 0728ir ONE PILL */
+    T(D.date,R,184,IN("700",28),C.ink,"right");
+    LS("3px");T("MY TODAY BOARD \u00b7 "+D.park.toUpperCase(),L,236,IN("800",28),C.accent);LS("0px"); /* 0726z title G: the hook keeps the headline, the name the label line */
+    T("What I\u2019d hit next",L,328,SG("900",84),C.ink);
+    if(D.sub)T(D.sub,L,378,IN("600",32),C.muted);
+    var h=D.rows[0]||null,tall=D.rows.slice(1,3),rest=D.rows.slice(3),HH=268,TH=158,RH=84;
+    var seats=(rest.length<=5)?rest:rest.slice(0,4),more=(rest.length>5)?rest.length-4:0; /* FIVE SEATS, THE LAST ONE COUNTS */
+    var cnt=(more?"+ "+more+" more":"")+(D.ridden?(more?" \u00b7 ":"")+D.ridden+" ridden":""); /* the count seat: the day's progress rides here, never a struck-through row (R-A) */
+    var P=[],ry=y+(h?HH:0)+tall.length*TH+74,last=0,all=(h?[h]:[]).concat(tall,seats);
+    if(h)P.push(y+54);for(i=0;i<tall.length;i++)P.push(y+HH+i*TH+TH/2);for(i=0;i<seats.length;i++)P.push(ry+i*RH+RH/2);
+    for(i=0;i<all.length;i++)if(all[i].wait!==null)last=i;
+    if(P.length>1){ /* the line the stops sit on: solid through the last ride with a wait, dotted on to the rides that are not running */
+      ctx.strokeStyle="rgba(255,255,255,0.24)";ctx.lineWidth=6;ctx.lineCap="round";
+      if(last>0){ctx.beginPath();ctx.moveTo(RX,P[0]);ctx.lineTo(RX,P[last]);ctx.stroke();}
+      if(last<P.length-1){ctx.setLineDash([2,15]);ctx.beginPath();ctx.moveTo(RX,P[last]+30);ctx.lineTo(RX,P[P.length-1]);ctx.stroke();ctx.setLineDash([]);}
+      ctx.lineCap="butt";}
+    if(h){ /* the first stop is the headline */
+      dot(RX,P[0],42,C.ink);T(h.seat,RX,P[0]+18,SG("900",52),"#10203a","center","0px");
+      fitT(h.name,X,y+76,"900",[66,60,54,48],R-X,C.ink);
+      var bx=X-6,be,nf=SG("900",168),n1,nw;
+      if(h.wait!==null){n1=String(h.wait).replace(/m$/,"");nw=MW(n1,nf,"-8px");T(n1,bx,y+232,nf,pfTcol(h.tier),"left","-8px");
+        T("min",bx+nw+16,y+178,SG("900",50),pfTcol(h.tier));T("now",bx+nw+16,y+228,SG("900",50),"#aab6d3");be=bx+nw+16+Math.max(MW("min",SG("900",50)),MW("now",SG("900",50)));}
+      else{nf=SG("900",96);nw=MW(sw(h),nf);T(sw(h),bx+4,y+218,nf,h.status==="DOWN"?RED:(h.lab==="OPENS"?C.ink:G2));be=bx+4+nw;
+        if(h.lab==="OPENS"){T("opens",be+16,y+218,SG("900",50),"#aab6d3");be+=16+MW("opens",SG("900",50));}}
+      var hs=String(h.first||"").replace(/^\u2191 /,""),hm=/(\d+) under typical/.exec(hs),deal=(h.kind==="pro"||h.kind==="go")&&hm,ms=R-be-40,sz=[42,38,34,30],hl=[],hf;
+      for(i=0;i<sz.length;i++){hf=SG("800",sz[i]);hl=deal?[hm[1]+" under","its own typical"]:(hs?two(hs,hf,ms):[]);if(hl.every(function(t){return MW(t,hf)<=ms;}))break;} /* the receipt in the callout card's sentence; with no deal, the row's own first clause */
+      hl.slice(0,2).forEach(function(t,j){fitT(t,R,y+(hl.length>1?176+j*50:204),"800",[sz[i<sz.length?i:sz.length-1]],ms,deal?kc(h):(h.kind==="go"?C.green:h.kind==="dn"?RED:BR),SG,"right");});}
+    tall.forEach(function(r,j){var mid=P[(h?1:0)+j],ww,mw;
+      dot(RX,mid,36,"#152a3c","rgba(234,243,242,0.62)",4);T(r.seat,RX,mid+15,SG("900",42),C.ink,"center","0px");
+      ww=(r.wait!==null)?wait(r,R,mid+38,104,32):word(r,R,mid+16,44);mw=R-ww-26-X;
+      fitT(r.name,X,mid+(r.first?-8:16),"900",[48,45,42,39,36],mw,C.ink);
+      if(r.first)fitT(r.first,X,mid+42,(r.kind==="pro"||r.kind==="go")?"700":"600",[31,29,27,25],mw,kc(r),IN);});
+    if(seats.length||cnt){LS("3px");T("ALSO ON MY BOARD",X,ry-20,IN("800",24),"#8696ba");LS("0px");
+      seats.forEach(function(q,j){var mid=ry+j*RH+RH/2,un=(q.wait===null),rw,tf=IN("600",28),tg=String(q.tag||"").replace(/^DOWN \u00b7 /,"").split(" \u2014 ")[0].replace(/^Closed for /,""),tx,tw;
+        if(un&&tg.toLowerCase().indexOf(sw(q).toLowerCase())===0)tg=""; /* the word beside a status never says the status again (REFURB, refurbishment) */
+        if(!un){dot(RX,mid,24,"#13273a","rgba(234,243,242,0.48)",3);T(q.seat,RX,mid+10,SG("900",28),C.ink,"center","0px");rw=wait(q,R,mid+18,54,26);}
+        else{dot(RX,mid,10,q.status==="DOWN"?RED:G2);rw=word(q,R,mid+12,34);}
+        tx=R-Math.max(rw,150)-22;tw=tg?MW(tg,tf):0;
+        if(tg&&MW(q.name,SG("800",38))>tx-tw-22-X){tg="";tw=0;} /* A NAME KEEPS ITS SIZE: the word beside it stays only where both fit */
+        if(tg)T(tg,tx,mid+10,tf,BR,"right");
+        fitT(q.name,X,mid+13,"800",[38,35,32,29],tx-tw-(tg?22:0)-X,un?"#b4bfd9":C.ink);});
+      if(cnt)T(cnt,X,ry+seats.length*RH+RH/2+11,IN("700",30),BR);
+      y=ry+(seats.length+(cnt?1:0))*RH+12;}
+    else y=ry-74+16;
+    hair(y); /* ONE FOOTER HAND */
+    String(D.basis).replace(". ",".\n").replace("; ",";\n").split("\n").forEach(function(t,j){T(t,L,y+48+j*32,IN("500",24),C.muted2);}); /* the fine print in its own three clauses */
+    T("ridecue.live",R,y+70,IN("700",31),C.green,"right");
+    T("Data: ThemeParks.wiki",R,y+106,IN("500",25),C.muted2,"right");
+    ctx.restore();
+    return y+200;
   }
   function tyShareCard(){ /* \u00a78 the door's engine \u2014 the family lifecycle verbatim (tdShareCard): fonts.ready \u2192 toBlob \u2192 canShare/download */
     var el=$("pgToday"),o=tyRec();if(!el||!o.park)return;
     var D=tyCardData(el,o.park);
-    var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
-    fr.then(function(){
-      var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;var x=cv.getContext("2d");tyDrawCard(x,D);
-      var slug=D.park.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"park";
-      pvOpen({alts:[{cv:cv}],fname:"ridecue-today-"+slug+"-"+D.clock.replace(/[^0-9]/g,"")+".png",shareTitle:"RideCue \u2014 "+D.park+", "+D.clock}); /* 0728hz: the preview sheet — one lifecycle */
-    });
+    var slug=D.park.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"park";
+    D.W=1080;D.fname="ridecue-today-"+slug+"-"+D.clock.replace(/[^0-9]/g,"")+".png";D.shareTitle="RideCue \u2014 "+D.park+", "+D.clock;
+    pfEmitCard(D,tyDrawCard); /* 0728rs: the card sizes itself in the family's two passes and opens the preview sheet (0728hz) - it was a fixed 1080 by 1350 */
   }
   function renderTodayPage(){
     var el=$("pgToday");if(!el)return;
@@ -14748,7 +14837,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
           (!up4)?{big:"\u2013",cls:"pw-n",lab:"down periods"}:{big:String(de4),cls:(de4>0?"pw-l":"pw-s"),lab:(de4>0?("down"+(dm4>0?" \u00b7 "+(dm4<60?dm4+" min":Math.floor(dm4/60)+"h"+(dm4%60?" "+(dm4%60)+"m":"")):"")):"down periods")}];
         s4.forEach(function(q,i4){q.one=(i4===3)&&/^\d$/.test(q.big);});} /* 0728nm (owner glass of 0728nl, Sat Nov 14, 2026; ruled 10:08 PM: "I\u2019m good with all three of those leans") THE NUDGE IS THE DOWN COUNT\u2019S: he asked for it there (9:20 PM); Jingle Cruise\u2019s low of 5 had moved off its label too */
       var ln4=String(o.line||"").replace(/\.$/,""),rn4=/ right now$/.test(ln4),isN4=!!(o.lead&&/^\d+$/.test(o.lead.t)),ft4=[];
-      if(o.hero&&o.basis)ft4.push(o.basis);if(su){ft4.push("Peak & Lowest = waits that held 25+ min");ft4.push("Reliability logged every 2 min");} /* 0728nm THE FINE PRINT KEEPS ITS LINES: a sentence a line */
+      if(o.hero&&o.basis)ft4.push(o.basis);else if(o.ovl)ft4.push(o.ovl); /* 0728rr P-A */if(su){ft4.push("Peak & Lowest = waits that held 25+ min");ft4.push("Reliability logged every 2 min");} /* 0728nm THE FINE PRINT KEEPS ITS LINES: a sentence a line */
       var lrc={time:nw9.toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"numeric",minute:"2-digit"}),date:nw9.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"America/New_York"}),
         park:o.kpark||"",k2:o.pill?o.pill.lab:null,kc2:o.pill?o.pill.c:null,nm:rcShortNm(o.rid,titleName(o.name)), /* 0728nm THE CARD SAYS THE SHORT NAME: the Highlights table, as the callout cards read it (ONE TABLE) - "Tower of Terror" */hero:(isN4&&o.hero)?o.hero:null,num:isN4?o.lead.t:null,numCol:(o.lead&&o.lead.c)||PW_CARD_ALT.ink,
         word:isN4?null:(rn4?ln4.slice(0,-10):ln4),tail:(!isN4&&rn4)?1:0,sub:o.sub||"",fl:o.fl||null,s4:s4,foot:ft4};
@@ -15971,13 +16060,13 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
         var o=pwHiMin(pk.open),c=pwHiMin(pk.close),face=(typeof tdDigPt==="function")?tdDigPt(g,r.park):null,dw=r.dwn||[],j;if(c<=o)c+=1440; /* 0728nb THE DAY'S RECORD SAYS WHOSE NIGHT IT WAS (field-born, the owner's own glass Fri Nov 13, 2026: at 12:37 PM, fresh from a reload, Thursday's best deal was Space Mountain 15 against a typical 44 at 1 PM; at 1:23 PM the same finished day said Test Track 45 against 70, and Space Mountain had moved to 4:30 PM against 35). Thursday was a party night at Magic Kingdom, and the face used to be asked of the published month (tdFace), which the app only fetches for Today and Plan: until it arrived the ordinary pool answered, and afterwards the party pool did. The digest row carries its own published close and ticketed extras, so the face is read from the row (tdDigPt, the predicate the Worker and Live share) - one answer however the tab was reached. Fail-open as ever: no party pools on /baseline, or a sandbox without the predicate, reads the ordinary pool */
         for(j=0;j<r.hm.length;j++){var w=r.hm[j];if(w===null||w===undefined)continue;
           var k=r.hs+j,t=k*30;if(t<o||t+30>c)continue;
-          var L=tdLadder(r.id,String(k),face),arr=L&&L.arr;if(!arr||arr.length<10)continue; /* the same ladder for that date as Live asks (a party night reads its own pool) */
+          var L=tdLadder(r.id,String(k),face,g.d),arr=L&&L.arr;if(!arr||arr.length<10)continue; /* the same ladder for that date as Live asks (a party night reads its own pool) */
           var q=pfQuartiles(arr);
           if(!(w<=q.p25-5&&q.med>=20&&w<=0.65*q.med))continue;
           if(c-t<=60)continue; /* GUARD 1 - not the park's last hour: more than 60 minutes of its day are left when the half-hour starts */
           if(dw.some(function(s){return s[0]<=t+30&&s[1]>=t-60;}))continue; /* GUARD 2 - not after an outage: no down span touches the hour before the half-hour, or the half-hour itself */
           var typ=Math.round(q.med),ww=Math.round(w);
-          out.push({id:r.id,nm:r.name,park:r.park,t:t,w:ww,typ:typ,under:typ-ww,pt:(L.rung===1||L.rung===2)}); /* 0728nh THE DEAL SAYS WHOSE TYPICAL IT IS (owner, Sat Nov 14, 2026, 10:07-10:10 AM: "wondering if it should say on party days? In the app too" ... "yes, we can make a note to change that in the app"): pt = the party pool answered (the ladder's rung 1 or 2, Live's own test - pfMetaTail). A finished day is over, so the word is the pool's proper name, "on party days" */
+          out.push({id:r.id,nm:r.name,park:r.park,t:t,w:ww,typ:typ,under:typ-ww,pt:(L.rung===1||L.rung===2)&&!(typeof tdOvlSn==="function"&&tdOvlSn(L.sn)),ov:(L.rung===1||L.rung===2)&&typeof tdOvlSn==="function"&&tdOvlSn(L.sn)}); /* 0728rr: a deal read against the ride's overlay says so, in its own words */ /* 0728nh THE DEAL SAYS WHOSE TYPICAL IT IS (owner, Sat Nov 14, 2026, 10:07-10:10 AM: "wondering if it should say on party days? In the app too" ... "yes, we can make a note to change that in the app"): pt = the party pool answered (the ladder's rung 1 or 2, Live's own test - pfMetaTail). A finished day is over, so the word is the pool's proper name, "on party days" */
         }
       });
       out.sort(function(a,b){return (b.under-a.under)||(a.t-b.t)||(a.nm<b.nm?-1:1);});
@@ -16033,10 +16122,10 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
       if(deals===null)return '<div class="hi-card">'+hd+'<div class="hi-wait">Typical waits haven’t loaded yet.</div>'+fine+'</div>';
       var best={},d=deals[0]||null,i;for(i=0;i<deals.length;i++)if(!best[deals[i].park])best[deals[i].park]=deals[i];
       var rows=MAIN.filter(function(p){return !d||p!==d.park;}).map(function(p){var x=best[p]; /* 0728nu R-B THE HERO'S PARK LEAVES THE ROWS (owner, 2:04 PM: "it repeats, top then bottom again"): the hero is its own park's best, so the rows are the other parks */
-        return x?'<div class="hi-pl hi-go"'+pwHiDoor(x.id,x.park,ds)+'><div><div class="k">'+esc(p)+'</div><div class="n">'+esc(pwHiNm(x.id,x.nm))+'</div></div><span class="v '+pwHiBand(x.w)+'">'+x.w+'m at '+rpClk(x.t)+' · typically '+x.typ+(x.pt?' on party days':'')+'</span></div>'
+        return x?'<div class="hi-pl hi-go"'+pwHiDoor(x.id,x.park,ds)+'><div><div class="k">'+esc(p)+'</div><div class="n">'+esc(pwHiNm(x.id,x.nm))+'</div></div><span class="v '+pwHiBand(x.w)+'">'+x.w+'m at '+rpClk(x.t)+' · typically '+x.typ+(x.pt?' on party days':x.ov?' during its holiday overlay':'')+'</span></div>'
           :'<div class="hi-pl none"><div><div class="k">'+esc(p)+'</div><div class="n">No standout deal</div></div></div>';}).join("");
       return '<div class="hi-card">'+hd+
-        (d?'<div class="hi-go"'+pwHiDoor(d.id,d.park,ds)+'><div class="hi-deal"><div class="typ">'+d.typ+'</div><div class="tc">typically,<br>at '+rpClk(d.t)+(d.pt?'<br>on party days':'')+'</div><div class="num '+pwHiBand(d.w)+'">'+d.w+'<small>min</small></div></div>'+
+        (d?'<div class="hi-go"'+pwHiDoor(d.id,d.park,ds)+'><div class="hi-deal"><div class="typ">'+d.typ+'</div><div class="tc">typically,<br>at '+rpClk(d.t)+(d.pt?'<br>on party days':d.ov?'<br>during its holiday overlay':'')+'</div><div class="num '+pwHiBand(d.w)+'">'+d.w+'<small>min</small></div></div>'+
           '<div class="hi-dn">'+esc(d.nm)+'</div><div class="hi-ds"><b class="'+pwHiBand(d.w)+'">'+d.under+' under</b> its own typical · '+rpClk(d.t)+' · '+esc(d.park)+'</div></div><div class="hi-rule"></div>':'')+
         rows+fine+'</div>';
     }
