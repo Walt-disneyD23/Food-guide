@@ -1041,7 +1041,10 @@
   .td-lane[data-tyord]{margin:14px 0 8px}
   .td-sl.pin.ll::before,.td-sl.pin.llp::before{display:none} /* 0728sb M-C: no stripe; the number solid; the tag larger and spelled out */
   .td-sl.pin.ll .td-sn.n{background:var(--accent-fill);color:#fff}
-  .td-sl.pin.ll .td-pinb,.td-sl.pin.llp .td-pinb{font-size:13px;letter-spacing:.01em;padding:4px 11px;margin:5px 0 3px}
+  .td-sl.pin.ll .td-pinb,.td-sl.pin.llp .td-pinb{font-size:13px;letter-spacing:.01em;padding:4px 11px;margin:5px 0 3px;max-width:100%;box-sizing:border-box;flex-wrap:wrap;white-space:normal;gap:0 8px;border-radius:14px;line-height:1.25;padding:5px 11px 6px} /* 0728sd THE TAG KEEPS TO ITS COLUMN: stacked - the name over the window - so it clears the wait on every phone */
+  .td-pinb .ty-lln{flex:0 0 100%;white-space:nowrap;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+  .td-pinb .ty-llw{white-space:nowrap}
+  .td-sl.pin.ll .td-pinb .x,.td-sl.pin.llp .td-pinb .x{margin-left:auto}
   .ty-llb{color:var(--accent);font-weight:700}
   .td-sl.pin.ll.go .td-sn{position:relative}
   .td-sl.pin.ll.go .td-sn::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:tyLlPulse 2s ease-out infinite} /* 0728sc IT IS TIME: the one pulse on the board - a booked window is open, or it is time to walk to it */
@@ -3590,7 +3593,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sc</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sd</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -13216,7 +13219,9 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   }
   function tyOrdTag(row,a,b){ /* M-C (owner-ruled Wed Dec 16, 3:36 AM on sheet 899): a Lightning Lane ride wears no stripe - its number is solid and its tag is larger and spelled out */
     var bd=row.querySelector(".td-pinb");row.classList.add("ll");
-    if(bd&&bd.firstChild&&bd.firstChild.nodeType===3&&!/^Lightning/.test(bd.firstChild.nodeValue))bd.firstChild.nodeValue="Lightning Lane \u00b7 "+bd.firstChild.nodeValue.replace("\u2013"," \u2013 ");
+    if(bd&&bd.firstChild&&bd.firstChild.nodeType===3){ /* 0728sd THE TAG KEEPS TO ITS COLUMN (owner glass Wed Dec 16, 2026, 11:00 AM, EPCOT: "Lightning Lane \u00b7 11:15 AM \u2013 12:15 PM" ran under the wait's NOW - a window that crosses noon names both halves of the day and is too long for one line): measured on the real page at his phone's width (393): the text column is 181 px, and even a window inside one half of the day needs 243 on one line - no readable size fits. So the tag is stacked: the name over the window, on every phone */
+      var d9=row.ownerDocument,t9=bd.firstChild.nodeValue.replace("\u2013"," \u2013 "),n9=d9.createElement("span"),w9=d9.createElement("span");
+      n9.className="ty-lln";n9.textContent="Lightning Lane";w9.className="ty-llw";w9.textContent=t9;bd.replaceChild(w9,bd.firstChild);bd.insertBefore(n9,w9);}
   }
   function tyOrdNoDeal(r){ /* P-B (owner-ruled 4:14 AM): even the best ride left is 30 or more over its later best - said as information, never as advice to wait. Not when that later best falls in the last hour of the day; and only when it still holds after today's own heat is taken out (the later typical scaled by how the ride runs against its typical right now, 1 to 2) */
     if(r.D===null||r.D>-30||r.end===null||r.bt>=r.end-60)return false;
