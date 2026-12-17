@@ -3620,7 +3620,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sh</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sm</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -10141,12 +10141,12 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
      re-homing: every door lands on an existing room; zero engine changes. The
      Crowd Pulse door retired on schedule (Cut 2, 0719u) - Now's content
      lives on LIVE as the named CROWD PULSE section. */
-  var PL_TOOL={board:"Rope Drop Board",hours:"My park day",compare:"Compare rides"};
+  var PL_TOOL={board:"Rope Drop Board",hours:"My park day",compare:"Compare rides",pdp:"Park day plan"}; /* 0728si: the plan's park rung */
   function plPickHTML(){ /* the park rung - a per-park tool asks its one question, then lands you inside */
     var rows=PARK_DEF.map(function(p){
       return '<button class="rp-park rp-door" data-plpk="'+esc(p.key)+'" type="button"><span class="nm">'+esc(p.key)+'</span><span class="chev">\u203a</span></button>';}).join("");
     return rpBackBtn("Plan","plx")+'<div class="rp-crumb">Plan \u203a <b>'+esc(PL_TOOL[rpDest]||"")+'</b></div>'+
-      '<div class="fc-head" style="padding:4px 4px 6px"><span class="sec-lab">'+esc(PL_TOOL[rpDest]||"")+' \u00b7 pick your park</span></div>'+rows;
+      '<div class="fc-head" style="padding:4px 4px 6px"><span class="sec-lab">'+(rpDest==="pdp"?"Make a plan":esc(PL_TOOL[rpDest]||""))+' \u00b7 pick your park</span></div>'+rows;
   }
   var plWarm=false;
   function plCalCardHTML(){ /* 0728oa THE CALENDAR CARD (L-D, owner-ruled Nov 17, 2026, 6:48 AM "agree with all leans"; the card drawn from the model's own answers on sheet 155, 8:42 AM "looks good"; W-A Sunday first, 8:44 AM "ok, lets leave as is"): the park last chosen on the crowd calendar (Magic Kingdom the first time), this week in T-A tiles under their weekday letters, the month's verdict as the headline alone; the strip is one door, the crowd calendar's; the second door is Hours & events. No holiday marks on the strip */
@@ -10173,7 +10173,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       '<section class="lv-box b-sun"><div class="pl-ch lv-ch lv-plh"><div class="lv-l"><div class="lv-ttl">Plan your day</div></div></div>'+'<div class="pl-grid">'+
       '<button class="pl-cell" data-pl="hours" type="button"><span class="nm">My park day</span><span class="sub">Morning or evening, built from your stars.</span><span class="go">Open \u203a</span></button>'+
       '<button class="pl-cell" data-pl="board" type="button"><span class="nm">Rope Drop Board</span><span class="sub">Best bets for the first hour, park by park.</span><span class="go">Open \u203a</span></button>'+
-      '</div></section>'+'<section class="lv-box b-chart"><div class="pl-ch lv-ch lv-plh"><div class="lv-l"><div class="lv-ttl">Know the rides</div></div></div>'+'<div class="pl-grid">'+
+      '</div><div style="border-top:1px solid var(--line)"><button class="pl-cell" data-pl="pdp" type="button" style="width:100%;text-align:left;border:0;box-shadow:none;border-radius:0;background:none"><span class="nm">Park day plan</span><span class="sub">Your whole day on one page, to print or save.</span><span class="go">Open \u203a</span></button></div></section>'+'<section class="lv-box b-chart"><div class="pl-ch lv-ch lv-plh"><div class="lv-l"><div class="lv-ttl">Know the rides</div></div></div>'+'<div class="pl-grid">'+
       '<button class="pl-cell" data-pl="census" type="button"><span class="nm">Ride profiles</span><span class="sub">Every ride\u2019s typical day \u2014 the shape of the line.</span><span class="go">Open \u203a</span></button>'+
       '<button class="pl-cell" data-pl="compare" type="button"><span class="nm">Compare rides</span><span class="sub">Pick 2 or 3 \u00b7 side by side on one scale.</span><span class="go">Open \u203a</span></button>'+
       '</div></section>';
@@ -10908,6 +10908,631 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       for(r=0;r<2;r++)for(q=0;q<2;q++){var x0=q?W-tw:0,y0=r?H-th:0;ccPrDraw(tc.getContext("2d"),D,S,[x0/S,y0/S]);ims.push({j:jb(tc),w:tw,h:th,m:n4(tw*k)+" 0 0 "+n4(th*k)+" "+n4(x0*k)+" "+n4((H-y0-th)*k)});}
       tc.width=tc.height=1;
       return new File([ccPrPdf(ims)],fname,{type:"application/pdf"});}catch(e){return one();}}
+  /* ===== 0728si THE PARK DAY PLAN (the owner's idea of Thu Dec 10, 2026, 11:42 AM: "a pdf, with a whole park day plan, according to how the day typically has been running"; ruled over Dec 10 - 17 on sheets 767-942: one page per park and date, the name "Park day plan" (N-A), its own spot on Plan (L-A), a sheet titled with the park carrying Date, Starting and Leaving by (M-A), the headliners for a guest with no starred rides (S-A, T-C "No starred rides yet"), panel P-C, hairline L-2, numbers N-C; Dec 17, 8:07 AM "keep it simple": no new input, each ride in the part of the guest's day where its typical line is shortest; 12:15 PM "I agree with the scaling"; 12:29 PM "i like all these leans". Case law: claude/Park-Day-Plan-Page-Letters-1..10.md).
+     THIS CUT: the door, the sheet, the page, the PDF. The rule works on the measured walks (TD_WALK, 50 m a minute) and each ride's own stop time (PD_STOP: ride + pre-show + 2 minutes to walk out); a ride waits for a later part only when that saves 5 minutes for each hour held (PD_RATE). On a holiday date every number is the typical day times the Worker's seasonal figure (the park's, a ride's own where served), and on Dec 21-23 times the lead-in table (PD_LEAD, measured on December 2025). Dates run to four weeks ahead in this cut.
+     0728sj THE PLAN TAKES YOUR OWN LIST AND YOUR OWN TIMES (the stack's second cut; owner, Dec 17, 2026, 1:15 PM: "someone may want to add a ride, or take one away last minute, without altering their stars"; R-B ruled 1:52 PM on sheet 947: "i think we can roll with R-B"; the two inputs as drawn on sheets 828 and 829, Dec 11: "Both look nice!"; Q-B ruled Dec 11, 9:03 PM): three optional rows on the plan's sheet. Rides: the trip day's own picker in two groups, the change kept for that plan only. Lightning Lane times: a ride sits in its time's part with a 10-minute line (PD_LLW) and the others re-plan around it (sheet 794's mark). Meals and breaks: each keeps its time clear and is its own row in the order of the day (M-B). Shows, the Your day preview and saved plans are later cuts. =====
+     0728sk THE PLAN'S TABLES, CHECKED (the stack's third cut; owner, Dec 17, 2026, 2:03 PM, offered the second chat's look-ups): PD_STOP - Mission: SPACE 17, Rock 'n' Roller Coaster 9, Star Tours 9, Journey Into Imagination 8, each on two sources (Ride-Minutes-Check-1). PD_LAND - Journey Into Imagination is World Celebration on Disney's own page; nine lands filled (Land-Names-Check-1). PD_EAT - the quick-service places by park, spelled as on Disney's dining list (quick-service-places-1.json, 81 names); the where box offers them beside the feed's table-service names. The painter: a meal or break row's place name is fitted to the room beside its time, and the opening line no longer crosses those rows.
+     0728sl YOUR DAY, BEFORE THE PAGE (the stack's fourth cut; owner, Dec 17, 2026, 8:37 AM: "Those gaps definitely don't work. Unless someone wants them ... especially with AK, walking trails or shows"; 8:52 AM: "you would see the part of your day where shows and other things would fit in well ... before you even draw the page"; sheets 937 and 938, 9:10 AM: "These are really nice"): the sheet's main button opens Your day - the stops in their parts of the day and a dashed Open time card over any stretch with no stop; the park's trails and walk-throughs (WALK_FACTS, the ones with minutes and a measured walk) can be added there or from the sheet's own row; an added trail is a stop with no line (PD_MAXW at most), placed by the rule with the rides, numbered on the path, its own row on the page.
+     0728sm THE SHOWS, AT THEIR REAL TIMES (the stack's fifth cut; owner, Dec 17, 2026, 8:58 AM: the list holds stage shows, parades, fireworks and night shows; 9:10 AM: "show all of the showtimes ... they can still select earlier or later ones and the rides will shift"; 3:10 PM his archive top-up, Jul 17 - Dec 3): PD_SHOWS - 34 shows, each with the set of times the feed listed most often from Nov 5 to Dec 3, 2026, on ordinary days and on ticketed-night days apart; the facts from the second chat's two-source look-ups (show-facts-draft-1.json), shown to the owner in Show-Words-And-Times-For-Approval-1.md. A picked show is a fixed time (PD_SHOWIN minutes before its start to its end): the rides are planned around it like a meal, and it is a row on Your day and on the page. PD_CATCH - the street performers, named only. */
+  var PD_STOP={"00666fe9-7774-4b53-9fb7-3d333f8aa503":20,"0aae716c-af13-4439-b638-d75fb1649df3":4,"0d94ad60-72f0-4551-83a6-ebaecdd89737":5,"0f57cecf-5502-4503-8bc3-ba84d3708ace":14,"1a2e70d9-50d5-4140-b69e-799e950f7d18":20,"1b15c77b-0311-4171-8e59-7f38e6d60754":12,"1e735ffb-4868-47f1-b2cd-2ac1156cd5f0":6,"1f542745-cda1-4786-a536-5fff373e5964":30,"20b5daa8-e1ea-436f-830c-2d7d18d929b5":10,"22f48b73-01df-460e-8969-9eb2b4ae836c":10,"24cf863c-b6ba-4826-a056-0b698989cbf7":14,"2551a77d-023f-4ab1-9a19-8afec0190f39":12,"273ddb8d-e7b5-4e34-8657-1113f49262a5":4,"2ebfb38c-5cb5-4de1-86c0-f7af14188022":24,"30fe3c64-af71-4c66-a54b-aa61fd7af177":15,"32e01181-9a5f-4936-8a77-0dace1de836c":20,"34c4916b-989b-4ff1-a7e3-a6a846a3484f":10,"352feb94-e52e-45eb-9c92-e4b44c6b1a9d":10,"37ae57c5-feaf-4e47-8f27-4b385be200f0":6,"399aa0a1-98e2-4d2b-b297-2b451e9665e1":4,"3b290419-8ca2-44bc-a710-a6c83fca76ec":9,"3cba0cb4-e2a6-402c-93ee-c11ffcb127ef":8,"480fde8f-fe58-4bfb-b3ab-052a39d4db7c":17,"4f391f0e-52be-4f9d-99d6-b3ae0373b43c":9,"57acb522-a6fc-4aa4-a80e-21f21f317250":17,"5a43d1a7-ad53-4d25-abfe-25625f0da304":3,"5b6475ad-4e9a-4793-b841-501aa382c9c0":17,"61fb49f8-e62f-4e1c-ae0e-8ab9929037bc":17,"64a6915f-a835-4226-ba5c-8389fc4cade3":5,"6e118e37-5002-408d-9d88-0b5d9cdb5d14":10,"6f6998e8-a629-412c-b964-2cb06af8e26b":17,"6fd1e225-53a0-4a80-a577-4bbc9a471075":12,"72c7343a-f7fb-4f66-95df-c91016de7338":6,"73cb9445-0695-47a3-87ce-d08ae36b5f3c":13,"75449e85-c410-4cef-a368-9d2ea5d52b58":8,"796b0a25-c51e-456e-9bb8-50a324e301b3":11,"7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0":7,"7c5e1e02-3a44-4151-9005-44066d5ba1da":14,"8183f3f2-1b59-4b9c-b634-6a863bdf8d84":23,"81b15dfd-cf6a-466f-be59-3dd65d2a2807":10,"86a41273-5f15-4b54-93b6-829f140e5161":5,"890fa430-89c0-4a3f-96c9-11597888005e":4,"8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0":7,"8f353879-d6ac-4211-9352-4029efb47c18":16,"924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48":3,"96455de6-f4f1-403c-9391-bf8396979149":4,"9d4d5229-7142-44b6-b4fb-528920969a2c":4,"b2260923-9315-40fd-9c6b-44dd811dbe64":4,"d56506e2-6ad3-443a-8065-fea37987248d":4,"d58d9262-ec95-4161-80a0-07ca43b2f5f3":6,"d9d12438-d999-4482-894b-8955fdb20ccf":4,"dae68dee-dfba-4128-b594-6aa12add1070":22,"de3309ca-97d5-4211-bffe-739fed47e92f":5,"e3549451-b284-453d-9c31-e3b1207abd79":19,"e39b831b-7731-49bb-815b-289b4f49a9fd":22,"e516f303-e82d-4fd3-8fbf-8e6ab624cf89":9,"e76c93df-31af-49a5-8e2f-752c76c937c9":22,"e8f0b426-7645-4ea3-8b41-b94ae7091a41":13,"ee070d46-6a64-41c0-9f12-69dcfcca10a0":14,"f163ddcd-43e1-488d-8276-2381c1db0a39":7,"f5aad2d4-a419-4384-bd9a-42f86385c750":12,"fb076275-0570-4d62-b2a9-4d6515130fa3":6,"ffcfeaa2-1416-4920-a1ed-543c1a1695c4":12};
+  var PD_LAND={"00666fe9-7774-4b53-9fb7-3d333f8aa503":"France","0aae716c-af13-4439-b638-d75fb1649df3":"Fantasyland","0d94ad60-72f0-4551-83a6-ebaecdd89737":"Fantasyland","0f57cecf-5502-4503-8bc3-ba84d3708ace":"Frontierland","1a2e70d9-50d5-4140-b69e-799e950f7d18":"Galaxy's Edge","1b15c77b-0311-4171-8e59-7f38e6d60754":"Discovery Island","1e735ffb-4868-47f1-b2cd-2ac1156cd5f0":"France","1f542745-cda1-4786-a536-5fff373e5964":"The American Adventure","20b5daa8-e1ea-436f-830c-2d7d18d929b5":"Toy Story Land","22f48b73-01df-460e-8969-9eb2b4ae836c":"Mexico","24cf863c-b6ba-4826-a056-0b698989cbf7":"Pandora","2551a77d-023f-4ab1-9a19-8afec0190f39":"Liberty Square","273ddb8d-e7b5-4e34-8657-1113f49262a5":"Fantasyland","2ebfb38c-5cb5-4de1-86c0-f7af14188022":"Liberty Square","30fe3c64-af71-4c66-a54b-aa61fd7af177":"Adventureland","32e01181-9a5f-4936-8a77-0dace1de836c":"Africa","34c4916b-989b-4ff1-a7e3-a6a846a3484f":"Galaxy's Edge","352feb94-e52e-45eb-9c92-e4b44c6b1a9d":"Adventureland","37ae57c5-feaf-4e47-8f27-4b385be200f0":"World Discovery","399aa0a1-98e2-4d2b-b297-2b451e9665e1":"Toy Story Land","3b290419-8ca2-44bc-a710-a6c83fca76ec":"Echo Lake","3cba0cb4-e2a6-402c-93ee-c11ffcb127ef":"Fantasyland","480fde8f-fe58-4bfb-b3ab-052a39d4db7c":"World Celebration","4f391f0e-52be-4f9d-99d6-b3ae0373b43c":"Africa","57acb522-a6fc-4aa4-a80e-21f21f317250":"World Nature","5a43d1a7-ad53-4d25-abfe-25625f0da304":"Tomorrowland","5b6475ad-4e9a-4793-b841-501aa382c9c0":"World Discovery","61fb49f8-e62f-4e1c-ae0e-8ab9929037bc":"Canada","64a6915f-a835-4226-ba5c-8389fc4cade3":"Asia","6e118e37-5002-408d-9d88-0b5d9cdb5d14":"Hollywood Boulevard","6f6998e8-a629-412c-b964-2cb06af8e26b":"Sunset Boulevard","6fd1e225-53a0-4a80-a577-4bbc9a471075":"Adventureland","72c7343a-f7fb-4f66-95df-c91016de7338":"Tomorrowland","73cb9445-0695-47a3-87ce-d08ae36b5f3c":"Frontierland","75449e85-c410-4cef-a368-9d2ea5d52b58":"World Celebration","796b0a25-c51e-456e-9bb8-50a324e301b3":"Adventureland","7a5af3b7-9bc1-4962-92d0-3ea9c9ce35f0":"Pandora","7c5e1e02-3a44-4151-9005-44066d5ba1da":"Fantasyland","8183f3f2-1b59-4b9c-b634-6a863bdf8d84":"Tomorrowland","81b15dfd-cf6a-466f-be59-3dd65d2a2807":"World Nature","86a41273-5f15-4b54-93b6-829f140e5161":"Fantasyland","890fa430-89c0-4a3f-96c9-11597888005e":"Storybook Circus","8d7ccdb1-a22b-4e26-8dc8-65b1938ed5f0":"Norway","8f353879-d6ac-4211-9352-4029efb47c18":"World Nature","924a3b2c-6b4b-49e5-99d3-e9dc3f2e8a48":"Storybook Circus","96455de6-f4f1-403c-9391-bf8396979149":"Adventureland","9d4d5229-7142-44b6-b4fb-528920969a2c":"Fantasyland","b2260923-9315-40fd-9c6b-44dd811dbe64":"Tomorrowland","d56506e2-6ad3-443a-8065-fea37987248d":"Toy Story Land","d58d9262-ec95-4161-80a0-07ca43b2f5f3":"Asia","d9d12438-d999-4482-894b-8955fdb20ccf":"Tomorrowland","dae68dee-dfba-4128-b594-6aa12add1070":"World Nature","de3309ca-97d5-4211-bffe-739fed47e92f":"Frontierland","e3549451-b284-453d-9c31-e3b1207abd79":"World Discovery","e39b831b-7731-49bb-815b-289b4f49a9fd":"Main Street, U.S.A.","e516f303-e82d-4fd3-8fbf-8e6ab624cf89":"Sunset Boulevard","e76c93df-31af-49a5-8e2f-752c76c937c9":"Fantasyland","e8f0b426-7645-4ea3-8b41-b94ae7091a41":"Tomorrowland","ee070d46-6a64-41c0-9f12-69dcfcca10a0":"China","f163ddcd-43e1-488d-8276-2381c1db0a39":"Tomorrowland","f5aad2d4-a419-4384-bd9a-42f86385c750":"Fantasyland","fb076275-0570-4d62-b2a9-4d6515130fa3":"World Nature","ffcfeaa2-1416-4920-a1ed-543c1a1695c4":"Tomorrowland"};
+  var PD_LEAD={"12-21":{"AK":1.22,"EP":0.88,"HS":1.03,"MK":1.27},"12-22":{"AK":1.4,"EP":1.08,"HS":1.22,"MK":1.42},"12-23":{"AK":1.48,"EP":1.34,"HS":1.33,"MK":1.49}};
+  var PD_EAT={"Animal Kingdom":["Creature Comforts","Flame Tree Barbecue","Pizzafari","Eight Spoon Caf\u00e9","Isle of Java","The Smiling Crocodile","Terra Treats","Satu'li Canteen","Pongu Pongu","Harambe Market","Kusafiri Coffee Shop & Bakery","Tamu Tamu Refreshments","Harambe Fruit Market","Mahindi","Yak & Yeti Local Food Cafes","Anandapur Ice Cream Truck","Caravan Road","Drinkwallah","Trek Snacks"],"EPCOT":["Connections Eatery","Connections Caf\u00e9","Sunshine Seasons","La Cantina de San Angel","Kringla Bakeri Og Kaf\u00e9","Lotus Blossom Caf\u00e9","Joy of Tea","Refreshment Outpost","Sommerfest","Pizza al Taglio","Gelateria Toscana","Regal Eagle Smokehouse: Craft Drafts & Barbecue","Fife & Drum Tavern","Katsura Grill","Kabuki Cafe","Tangierine Caf\u00e9: Flavors of the Medina","Oasis Sweets & Sips","Les Halles Boulangerie-Patisserie","Cr\u00eapes \u00c0 Emporter by La Cr\u00eaperie de Paris","L'Artisan des Glaces","Yorkshire County Fish Shop","La Poutinerie"],"Hollywood Studios":["The Trolley Car Caf\u00e9","ABC Commissary","Backlot Express","Dockside Diner","Epic Eats","Catalina Eddie's","Fairfax Fare","Rosie's All-American Caf\u00e9","Anaheim Produce","Hollywood Scoops","F\u00d8\u00d8D by Swedish Chef","Ice Cold Hydraulics","Docking Bay 7 Food and Cargo","Ronto Roasters","Milk Stand","Kat Saka's Kettle","Woody's Lunch Box","Market","Neighborhood Bakery"],"Magic Kingdom":["Casey's Corner","Main Street Bakery","Plaza Ice Cream Parlor","Aloha Isle","Sunshine Tree Terrace","Pecos Bill Tall Tale Inn and Cafe","Golden Oak Outpost","Columbia Harbour House","Sleepy Hollow","Liberty Square Market","Pinocchio Village Haus","The Friar's Nook","Gaston's Tavern","Cheshire Caf\u00e9","Storybook Treats","Prince Eric's Village Market","Cosmic Ray's Starlight Caf\u00e9","The Lunching Pad","Auntie Gravity's Galactic Goodies","Astrofizz","Energy Bytes"]};
+  var PD_SHOWS={"Magic Kingdom":[{"n":"Disney Festival of Fantasy Parade","k":"parade","w":"Daytime parade of big storybook floats, dancers and music.","m":12,"p":"Parade route through the park","s":"outdoors, either","o":[840],"q":[840]},{"n":"Disney Starlight: Dream the Night Away","k":"parade","w":"Night-time parade of lit-up floats and performers.","m":14,"p":"Main Street, U.S.A. \u2192 Liberty Square \u2192 Frontierland","s":"outdoors, either","o":[1125,1260]},{"n":"Happily Ever After","k":"fireworks","w":"Fireworks, lasers and castle projections set to Disney songs.","m":18,"p":"Main Street, U.S.A. \u00b7 Cinderella Castle","s":"outdoors, standing","o":[1200]},{"n":"Disney Adventure Friends Cavalcade","k":"parade","w":"A short mini-parade of Disney and Pixar characters.","m":5,"p":"Frontierland \u2192 Liberty Square \u2192 Main Street, U.S.A.","s":"outdoors, either","o":[665],"q":[665]},{"n":"Mickey's Magical Friendship Faire","k":"show","w":"Castle stage musical with singing, dancing and classic characters.","m":23,"p":"Main Street, U.S.A. \u00b7 Cinderella Castle Forecourt Stage","s":"outdoors, standing","o":[600,695,765,895,960],"q":[600,695,765,895,960]},{"n":"Frozen Holiday Surprise","k":"show","w":"Short holiday show on the castle stage; the castle lights up.","m":7,"p":"Main Street, U.S.A. \u00b7 Cinderella Castle stage","s":"outdoors, standing","o":[1095]},{"n":"Flag Retreat","k":"show","w":"Daily ceremony: the flag is lowered, with the pledge and anthem.","m":15,"p":"Main Street, U.S.A. \u00b7 Town Square","s":"outdoors, standing","o":[1020],"q":[1020]}],"EPCOT":[{"n":"Luminous The Symphony of Us","k":"fireworks","w":"Lagoon show of fireworks, fountains, lights and music.","m":18,"p":"World Showcase Lagoon","s":"outdoors, standing","o":[1260],"ov":1},{"n":"Candlelight Processional","k":"show","w":"A celebrity narrator, massed choir and orchestra tell the Christmas story.","m":40,"p":"World Showcase \u00b7 America Gardens Theatre","s":"outdoors, seated","o":[1005,1110,1200]},{"n":"JOYFUL! A Celebration of the Season","k":"show","w":"A vocal group sings gospel, R&B and holiday songs.","m":25,"p":"World Celebration \u00b7 CommuniCore Plaza Stage","s":"outdoors, either","o":[840,905,970,1030]},{"n":"\u00a1Celebraci\u00f3n Encanto!","k":"show","w":"A short dance and sing-along show.","m":15,"p":"World Celebration \u00b7 CommuniCore Plaza Stage","s":"outdoors, either","o":[585,645,705,810,870,930],"ov":1},{"n":"P\u00e8re No\u00ebl","k":"show","w":"A French Santa shares a child's letter and holiday customs.","m":15,"p":"France pavilion","s":"outdoors, standing","o":[600,665,730,770,860,925,990,1035]},{"n":"La Befana","k":"show","w":"The tale of a kindly witch who brings gifts at Epiphany.","m":15,"p":"Italy pavilion","s":"outdoors, standing","o":[690,735,780,835,930,975,1020,1060]},{"n":"Daruma Storyteller","k":"show","w":"The story of the Daruma doll and Japanese New Year customs.","m":15,"p":"Japan pavilion","s":"outdoors, standing","o":[645,705,765,815,875,975,1020,1070]},{"n":"Father Christmas","k":"show","w":"Father Christmas shares British holiday traditions.","m":15,"p":"United Kingdom pavilion","s":"outdoors, standing","o":[705,750,800,845,950,1005,1055,1110]},{"n":"A Mischievous Magical Barn Santa","k":"show","w":"A comic tale of a playful Barn Santa and a storyteller.","m":15,"p":"Norway pavilion","s":"outdoors, standing","o":[700,750,805,855,910,1015,1065,1110]},{"n":"Las Posadas Celebration","k":"show","w":"Dancers, pi\u00f1atas and mariachi music mark a Mexican Christmas tradition.","m":15,"p":"Mexico pavilion","s":"outdoors, standing","o":[665,720,770,875,940,1035]},{"n":"Canadian Holiday Voyageurs","k":"show","w":"A musical trip through holiday customs from across Canada.","m":15,"p":"Canada pavilion","s":"outdoors, standing","o":[925,995,1055,1120,1180,1240]},{"n":"Hanukkah Storyteller","k":"show","w":"A storyteller shares Hanukkah traditions from around the world.","m":15,"p":"World Showcase \u00b7 between the Morocco and France pavilions","s":"outdoors, standing","o":[720,780,830,890,945,1025,1065,1105]},{"n":"Chinese Lion Dancer","k":"show","w":"A colourful lion dance for good fortune.","m":7,"p":"China pavilion","s":"outdoors, standing","o":[720,780,840,900,960]}],"Hollywood Studios":[{"n":"Beauty and the Beast \u2013 Live on Stage","k":"show","w":"Broadway-style stage musical with a live cast.","m":25,"p":"Sunset Boulevard \u00b7 Theater of the Stars","s":"outdoors, seated","o":[660,780,840,960,1035],"q":[660,720,780,870,930]},{"n":"Indiana Jones Epic Stunt Spectacular!","k":"show","w":"Live stunt show that also shows how movie stunts are done.","m":30,"p":"Echo Lake","s":"outdoors, seated","o":[645,720,795,915,990],"q":[645,720,795,915,990]},{"n":"For the First Time in Forever: A Frozen Sing-Along Celebration","k":"show","w":"Sing-along retelling with film clips and on-screen lyrics.","m":25,"p":"Echo Lake \u00b7 Hyperion Theater","s":"indoors, seated","o":[570,630,690,750,810,870,930,990,1050,1110],"q":[540,600,660,720,780,840,900,950]},{"n":"Fantasmic!","k":"show","w":"Night-time lagoon show with water projections, music and pyrotechnics.","m":29,"p":"Sunset Boulevard \u00b7 open-air amphitheater","s":"outdoors, seated","o":[1200,1290],"ov":1,"q":[1110]},{"n":"Wonderful World of Animation","k":"show","w":"Night-time projection show of animated film scenes on a theatre front.","m":12,"p":"Hollywood Boulevard \u00b7 Chinese Theatre","s":"outdoors, standing","o":[1260]},{"n":"Disney Jr. Mickey Mouse Clubhouse Live!","k":"show","w":"Interactive sing-and-dance stage show for young children.","m":20,"p":"Animation Courtyard","s":"indoors, seated","o":[615,675,735,795,905,955,1005,1055],"q":[615,675,735,795,905,955,1005,1055]},{"n":"The Little Mermaid \u2013 A Musical Adventure","k":"show","w":"Stage musical retelling of the animated film.","m":20,"p":"Animation Courtyard","s":"indoors, seated","o":[600,635,670,705,740,775,810,845,880,915,950,985,1020,1055,1090,1125,1160,1195],"q":[600,635,670,705,740,775,810,845,880,915,950,985,1020,1055,1090,1125]},{"n":"Disney Villains: Unfairly Ever After","k":"show","w":"Three villains plead their case; the audience helps pick a winner.","m":15,"p":"Sunset Boulevard","s":"indoors, seated","o":[630,670,710,750,790,830,870,910,950,990,1030,1070,1110,1150,1190],"q":[630,670,710,750,790,830,870,910,950,990,1030,1070,1110]},{"n":"First Order Searches for the Resistance","k":"show","w":"Short stage show: villains and their troopers hunt for rebels.","m":10,"p":"Star Wars: Galaxy's Edge \u00b7 by the First Order ship","s":"outdoors, standing","o":[690,750,810,870,990,1050],"q":[690,750,810,870,990,1050]}],"Animal Kingdom":[{"n":"Festival of the Lion King","k":"show","w":"Singers, dancers, acrobats and a fire twirler, performed in the round.","m":30,"p":"Africa \u00b7 Harambe Theater","s":"indoors, seated","o":[600,660,720,780,840,900,960]},{"n":"Finding Nemo: The Big Blue... and Beyond!","k":"show","w":"A stage musical told with large puppets, singers and animated backdrops.","m":25,"p":"Theater in the Wild, between Discovery Island and Asia","s":"indoors, seated","o":[660,720,780,870,930,990]},{"n":"Feathered Friends in Flight!","k":"show","w":"Trainers show free-flying birds up close, with audience volunteers.","m":25,"p":"Asia \u00b7 Anandapur Theater","s":"outdoors, seated","o":[645,705,825,885,945]},{"n":"Animal Encounters: Winged Encounters \u2013 The Kingdom Takes Flight","k":"show","w":"Macaws fly over the crowd, then keepers talk and take questions.","m":8,"p":"Discovery Island \u00b7 near the Tree of Life","s":"outdoors, standing","o":[495,555,615,675,735]},{"n":"Tree of Life Awakenings","k":"show","w":"After dark, animal scenes are projected onto the Tree of Life.","m":5,"p":"Discovery Island \u00b7 Tree of Life","s":"outdoors, standing","o":[1080],"ov":1,"or":1}]};
+  var PD_CATCH={"Magic Kingdom":["Casey's Corner Pianist","Main Street Philharmonic at Main Street, U.S.A.","The Dapper Dans"],"EPCOT":["Command Performance","Entertainment at Canada Mill Stage","Entertainment at Germany Gazebo","JAMMitors","Mariachi Cobre","Matsuriza","Rose & Crown Pub Musician","Sergio","Voices of Liberty"],"Hollywood Studios":["Disney Movie Magic","Green Army Drum Corps","Hollygroove Swingin\u2019","The Record Setters"],"Animal Kingdom":["Beats and Strings","Eco-Rhythmics","Harambe Village Street Band \u2013 Burudika","Kora Tinga Tinga","Tam Tam Drummers of Harambe","Viva Gaia Street Band!"]};
+  var PD_SHOWWIN="Nov 5 \u2013 Dec 3";
+  /* pdSolve - THE PARK DAY PLAN'S RULE (the rig's pagerule.py, Dec 17, 2026, carried over line for line).
+     Each ride goes in the part of the guest's day where its typical line is shortest; a part only takes what fits in it (line + the ride's own stop time + the measured walk);
+     a ride waits for a later part only when that saves more than the hold costs (dc[p], minutes); inside a part the order is the shortest walk, carried on from the last ride of the part before.
+     When not everything fits inside the guest's times, the fewest rides step off.
+     R ride keys · V[r]=[typical wait per part or null] · LEN minutes in each part · AL[r] stop minutes · wk(a,b), wg(b) walk minutes · dc[p] the price of part p.
+     -> {order:[[ride,part,walk]],line,walk,off:[rides]} */
+  function pdSolve(R,V,LEN,AL,wk,wg,dc,slack){
+    if(slack===undefined)slack=10;
+    var np=LEN.length;
+    function perms(a){if(a.length<=1)return [a.slice()];var out=[],i;for(i=0;i<a.length;i++){var rest=a.slice(0,i).concat(a.slice(i+1)),ps=perms(rest),j;for(j=0;j<ps.length;j++)out.push([a[i]].concat(ps[j]));}return out;}
+    function one(N0){
+      var best=null,N=N0.slice(),i,k,p;
+      function spread(r){var mx=-1e9,mn=1e9,q;for(q=0;q<np;q++){var x=V[r][q];if(x===null||x===undefined)continue;if(x>mx)mx=x;if(x<mn)mn=x;}return mx-mn;}
+      var idx={};N.forEach(function(r,j){idx[r]=j;});
+      N.sort(function(a,b){var d=spread(b)-spread(a);return d||idx[a]-idx[b];}); /* the widest swing first; the caller's order breaks a tie (Python's stable sort) */
+      var opts={};
+      for(i=0;i<N.length;i++){var r=N[i],o=[];for(p=0;p<np;p++){var v=V[r][p];if(v===null||v===undefined)continue;if(v+AL[r]<=LEN[p]+slack)o.push(p);}
+        if(!o.length)return null;
+        o.sort(function(a,b){var d=(V[r][a]+dc[a])-(V[r][b]+dc[b]);return d||a-b;});opts[r]=o;}
+      var lb=[];lb[N.length]=0;
+      for(k=N.length-1;k>=0;k--){var m=1e9;opts[N[k]].forEach(function(q){var c=V[N[k]][q]+dc[q];if(c<m)m=c;});lb[k]=lb[k+1]+m;}
+      var lbw=0;N.forEach(function(r){var m=wg(r);N.forEach(function(a){if(a!==r){var x=wk(a,r);if(x<m)m=x;}});lbw+=m;}); /* a floor under the walking: every ride is walked to once, from the gate or from another ride in the list. The search stays exact; the floor only lets it stop sooner */
+      var memo={};
+      function leaf(asg,cost){
+        var states=[{last:null,w:0,o:[],pv:null}],q;
+        for(q=0;q<np;q++){var grp=N.filter(function(r){return asg[r]===q;});if(!grp.length)continue;
+          var base=0;grp.forEach(function(r){base+=V[r][q]+AL[r];});
+          var ns={},keys=[],si,pi,gk=q+"|"+grp.join(",");
+          for(si=0;si<states.length;si++){var st=states[si],mk=gk+"|"+st.last,E=memo[mk];
+            if(E===undefined){E=[];var P=perms(grp),seenE={};
+              for(pi=0;pi<P.length;pi++){var pm=P[pi],a=st.last,w=0,ws=[],z;
+                for(z=0;z<pm.length;z++){var x=(a===null)?wg(pm[z]):wk(a,pm[z]);w+=x;ws.push(x);a=pm[z];}
+                if(base+w>LEN[q]+slack)continue;
+                if(!(a in seenE)){seenE[a]=E.length;E.push({last:a,w:w,pm:pm,ws:ws});}else if(w<E[seenE[a]].w)E[seenE[a]]={last:a,w:w,pm:pm,ws:ws};}
+              memo[mk]=E;}
+            for(pi=0;pi<E.length;pi++){var e=E[pi];
+              if(!(e.last in ns)){keys.push(e.last);ns[e.last]=null;}
+              if(ns[e.last]===null||st.w+e.w<ns[e.last].w)ns[e.last]={last:e.last,w:st.w+e.w,o:null,pv:st,e:e,q:q};}}
+          if(!keys.length)return;
+          states=keys.map(function(kk){return ns[kk];});}
+        var b=states[0];states.forEach(function(s){if(s.w<b.w)b=s;});
+        var c=cost+b.w;
+        if(best===null||c<best.c){var chain=[],t=b,oo=[];while(t&&t.pv){chain.push(t);t=t.pv;}chain.reverse().forEach(function(u){u.e.pm.forEach(function(r,zz){oo.push([r,u.q,u.e.ws[zz]]);});});best={c:c,cost:cost,w:b.w,o:oo};}
+      }
+      function dfs(k2,left,cost,asg){
+        if(best!==null&&cost+lb[k2]+lbw>=best.c)return;
+        if(k2===N.length){leaf(asg,cost);return;}
+        var r=N[k2],oo=opts[r],j;
+        for(j=0;j<oo.length;j++){var q=oo[j],need=V[r][q]+AL[r];
+          if(need>left[q]+slack)continue;
+          left[q]-=need;asg[r]=q;dfs(k2+1,left,cost+V[r][q]+dc[q],asg);left[q]+=need;delete asg[r];}
+      }
+      dfs(0,LEN.slice(),0,{});
+      return best;
+    }
+    function combos(a,k){if(k===0)return [[]];if(a.length<k)return [];var out=[],i;for(i=0;i<=a.length-k;i++){combos(a.slice(i+1),k-1).forEach(function(c){out.push([a[i]].concat(c));});}return out;}
+    var RR=R.filter(function(r){return V[r]&&V[r].some(function(x){return x!==null&&x!==undefined;});}),kd;
+    for(kd=0;kd<RR.length;kd++){var cs=combos(RR,kd),bestC=null,ci;
+      for(ci=0;ci<cs.length;ci++){var dr=cs[ci],s=one(RR.filter(function(r){return dr.indexOf(r)<0;}));
+        if(s&&(bestC===null||s.c<bestC.s.c))bestC={s:s,dr:dr};}
+      if(bestC){var o=bestC.s.o,line=0;o.forEach(function(t){line+=V[t[0]][t[1]];});return {order:o,line:line,walk:bestC.s.w,off:bestC.dr};}}
+    return {order:[],line:0,walk:0,off:RR};
+  }
+  /* ---- the day's facts, gathered from what the app already holds ---- */
+  var PD_RATE=5,PD_SLACK=10,PD_MAXR=10,PD_LLW=10,PD_MAXW=4,PD_MAXSH=4,PD_SHOWIN=10,PD_AHEAD=28,pdSt=null,pdEl=null,pdTick=null;
+  function pdClk(t,ap){var h=Math.floor(t/60)%24,m=t%60,a=h>=12?"PM":"AM";h=h%12||12;return h+(m?":"+(m<10?"0":"")+m:"")+(ap===false?"":" "+a);}
+  function pdNoon(t){return t===720?"noon":pdClk(t);}
+  function pdAdd(ds,n){return new Date(Date.parse(ds+"T12:00:00Z")+n*864e5).toISOString().slice(0,10);}
+  function pdLiftOf(ds,pk2){ /* the holiday lift for a park on a date: the Worker's seasonal table where the date sits in a seated holiday window (the park's own figure, and a ride's own where the table carries one), or the lead-in table for the days just before Christmas week. null on an ordinary date */
+    var an=(typeof tpSznOf==="function")?tpSznOf(ds):null;
+    if(an){var sc=an.a.scopes||{},p=sc[pk2];return {q:(p&&p.q!=null)?p.q:sc.resort.q,rides:sc.rides||{},name:an.a.name,kind:an.a.kind};}
+    var L=PD_LEAD[ds.slice(5)];
+    if(L&&L[pk2]!=null&&L[pk2]>=1.1)return {q:L[pk2],rides:{},name:null,kind:"lead"}; /* the lead-in only raises: a day that ran at or under an ordinary day last year (EPCOT on Dec 21) is left as an ordinary day - one day of one year is too little to print shorter lines on */
+    return null;}
+  function pdPoolOf(pk,face){ /* the days the plan stands on. A party day: this season's days of the same kind (the app's own ladder reads them). Any other day: the ordinary days (no party, no holiday window) among the last four weeks; when those are fewer than 14, as at Magic Kingdom in party season, every banked ordinary day. Each day carries its own opening half-hour and Early Entry half-hour */
+    var W=rpWinDs("all"),all=[],in28=[],K={},i,g,p,pt,o,e;
+    for(i=0;i<rpDigs.length;i++){g=rpDigs[i];p=g.parks&&g.parks[pk];if(!p||!p.open)continue;pt=tdDigPt(g,pk);
+      if(face){if(pt===face)all.push(g.d);continue;}
+      if(pt||!tdOrd(g.d))continue;
+      o=rcEtMin(new Date(p.open));e=null;
+      (p.extras||[]).forEach(function(x){if(x&&x.open&&x.close&&/early entry/i.test(String(x.description||x.name||""))&&rcEtMin(new Date(x.close))===o&&rcEtMin(new Date(x.open))<o)e=rcEtMin(new Date(x.open));});
+      K[g.d]=[Math.ceil(o/30),(e===null)?null:Math.floor(e/30)];all.push(g.d);if(W.has[g.d]===1)in28.push(g.d);}
+    var use=(face||in28.length>=14)?(face?all:in28):all,has={};use.forEach(function(d){has[d]=1;});
+    return {has:has,n:use.length,k:K,floor:Math.min(10,Math.max(5,Math.ceil(use.length/2)))};}
+  function pdTyp(rid,face,ds,PL){ /* one ride's typical day for the plan: a typical posted wait for each half-hour of the clock, and, on an ordinary day, the first two half-hours after the open and the Early Entry half-hour read from each day's OWN open (parks open at 8 on some days and 9 on others; a clock read would leave the first hour empty). A party day or a ride in a holiday overlay reads the app's own ladder (tdPool), by the clock */
+    var f=tdRideFace(rid,face,ds),b={},A0=[],A1=[],E=[],fl=PL.floor,al=true,k,v,i,j,x,kk;
+    if(f){var P9=tdPool(rid,f,ds);if(P9.rung<3){b=P9.b;al=false;fl=10;}}
+    if(al){var days=rpHmDays(rid);
+      for(i=0;i<days.length;i++){x=days[i];if(PL.has[x.d]!==1||tdOvlOf(rid,x.d))continue;kk=PL.k[x.d];if(!kk)continue;
+        for(j=0;j<x.hm.length;j++){v=x.hm[j];if(v===null)continue;k=x.hs+j;
+          if(k===kk[0])A0.push(v);else if(k===kk[0]+1)A1.push(v);else if(kk[1]!==null&&k===kk[1])E.push(v);else (b[k]=b[k]||[]).push(v);}}}
+    var m={},meds=[],mn=1e9,mx=-1e9,nb=0,wm=rpWalkOf(rid),easy=true;
+    function take(x9){meds.push(x9);if(x9<mn)mn=x9;if(x9>mx)mx=x9;if(x9>wm)easy=false;}
+    for(k in b)if(b[k]&&b[k].length>=fl){m[k]=rpMed(b[k]);take(m[k]);nb++;}
+    var o0=(A0.length>=fl)?rpMed(A0):null,o1=(A1.length>=fl)?rpMed(A1):null;if(o0!==null)take(o0);if(o1!==null)take(o1);
+    if(nb<6)return null;
+    return {m:m,o0:o0,o1:o1,ee:(E.length>=fl)?rpMed(E):null,al:al,typ:rpMed(meds),flat:(mx===mn&&!easy&&rpTierCls(mx)!=="short")};}
+  function pdReady(pk,ds){ /* what the plan still waits on: "" when it can be made */
+    if(!rpDigs||!rpDigs.length||typeof pfBase==="undefined"||!pfBase||!pfBase.rides)return "history";
+    if(typeof window.__slAnchors!=="function"||!window.__slAnchors())return "history"; /* the holiday table: without it a holiday week would be read as ordinary days, in the pool and on the page */
+    var H=tdHours(ds,pk);if(H.o==null||H.c==null)return tpSched[ds.slice(0,7)]?"nohours":"hours";
+    return "";}
+  function pdTrLand(wh){ /* a trail's place, said the way THE WALK line says a ride's: the land after a comma, a pavilion by its country */
+    var t=String(wh||"").split(", ").pop().replace(/ pavilion$/,"");return t==="American Adventure"?"The American Adventure":t;}
+  function pdBuild(pk,ds,opt){ /* one park, one date, the guest's two times -> everything the page says. No input beyond those: the rides are the guest's stars at this park (the park's headliners when there are none) */
+    opt=opt||{};var why=pdReady(pk,ds);if(why)return {err:why};
+    var pk2=TP_P2[pk],H=tdHours(ds,pk),o=H.o,c=H.c,e0=null,i,j,id,r,face=tdFace(ds,pk),LF=pdLiftOf(ds,pk2),today=tpToday();
+    (H.x||[]).forEach(function(x){if(x.k==="EE"&&x.o!=null&&x.o<o&&(e0===null||x.o<e0))e0=x.o;});
+    function qOf(id){return !LF?1:((LF.rides[id]&&LF.rides[id].q!=null)?LF.rides[id].q:LF.q);}
+    function num(x,q){return !LF?Math.round(x):Math.max(5,Math.round(x*q/5)*5);} /* an ordinary day prints the typical as it is; a lifted one is an estimate and is said in fives, the step a posted wait moves in */
+    var useEE=(opt.start==="ee"&&e0!==null),st=useEE?e0:Math.max(o,(typeof opt.start==="number")?opt.start:o),lv=Math.min(c,(typeof opt.leave==="number")?opt.leave:c);
+    /* the parts of the regular day; a part the guest is there for at least half an hour is theirs, cut to their times */
+    var cols=[],ps=-1,pe=-1;
+    [[o,o+60,"AT THE OPEN"],[o+60,720,"LATE MORNING"],[720,900,"MIDDAY"],[900,1080,"AFTERNOON"],[1080,c,"EVENING"]].forEach(function(q){
+      var a=q[0],b=Math.min(q[1],c);if(b-a<30)return;
+      var a2=Math.max(a,st),b2=Math.min(b,lv),on=(b2-a2>=30);if(on){a=a2;b=b2;}
+      var h=(q[2]==="EVENING"&&b===c&&b-a>60)?pdClk(a)+" \u2013 close":(b===720?pdClk(a)+" \u2013 noon":(a===720?"noon \u2013 "+pdClk(b):pdClk(a,false)+" \u2013 "+pdClk(b)));
+      cols.push({k:q[2],h:h,a:a,b:b,bud:on?b-a:0,on:on});});
+    for(i=0;i<cols.length;i++)if(cols[i].on){if(ps<0)ps=i;pe=i;}
+    var nc=cols.length;if(ps<0&&!useEE)return {err:"window"};
+    /* every curated ride at this park with a typical day on file */
+    var PL=pdPoolOf(pk,face),rides=[],refurb=[];
+    for(id in roster){r=roster[id];if(!rpCuratedRide(r)||r.park!==pk)continue;
+      var rf=rdRefurbOf(id);if(rf){refurb.push({id:id,nm:r.name,since:rf.since});continue;}
+      if(!pfBase.rides[id])continue;
+      var cv=pdTyp(id,face,ds,PL);if(!cv)continue;
+      var q=qOf(id),pv=[],lo=null,t;
+      for(j=0;j<nc;j++){var vals=[];for(t=Math.ceil(cols[j].a/30)*30;t<cols[j].b;t+=30){var hv=(cv.al&&t<o+60)?((t-o<30)?cv.o0:cv.o1):cv.m[t/30];if(hv!=null)vals.push(hv);}
+        var pvj=vals.length?num(rpMed(vals),q):null;pv.push(pvj);if(pvj!==null&&(lo===null||pvj<lo))lo=pvj;}
+      if(lo===null)continue;
+      var e9=(e0===null)?null:(cv.al?cv.ee:cv.m[Math.floor(e0/30)]),eev=(e9!=null)?num(e9,q):null;
+      rides.push({id:id,nm:rdcNm(r.name),full:r.name,typ:num(cv.typ,q),v:pv,ee:eev,lo:lo,flat:cv.flat,ovl:!!tdOvlOf(id,ds)});}
+    refurb.sort(function(a,b){return a.nm.localeCompare(b.nm);});
+    /* whose rides: the stars; with none, the headliners */
+    var S=rides.filter(function(x){return watch[x.id];}),noStar=false,extra=0,own=false,LLT=opt.ll||{},BL=(opt.blocks||[]).slice().sort(function(a,b){return a.a-b.a;});
+    if(!S.length){noStar=true;var HL={};((typeof HEADLINERS!=="undefined"&&HEADLINERS[pk])||[]).forEach(function(h){HL[h.id]=1;});S=rides.filter(function(x){return HL[x.id];});}
+    var defIds=S.map(function(x){return x.id;});
+    /* 0728sm: the park's shows at their real times (PD_SHOWS: the set of times most often listed, Nov 5 - Dec 3, 2026; a ticketed-night day has its own set). A show the guest picks is a fixed time: its block runs from PD_SHOWIN minutes before the start to its end, and the rides are planned around it like a meal. */
+    var SHW=[],shOn=opt.shows||{},shN=0;
+    (PD_SHOWS[pk]||[]).forEach(function(e){var tm=face?e.q:e.o;if(!tm)return;
+      var pick=shOn[e.n];if(pick!=null&&(tm.indexOf(pick)<0||shN>=PD_MAXSH||pick<(useEE?e0:st)||pick>lv))pick=null;if(pick!=null)shN++;
+      SHW.push({n:e.n,k:e.k,w:e.w,m:e.m,p:e.p,s:e.s,t:tm,mv:!!(face?e.qv:e.ov),some:!!(face?e.qr:e.or),on:(pick!=null)?pick:null});
+      if(pick!=null)BL.push({k:"show",a:pick-PD_SHOWIN,b:pick+e.m,t0:pick,w:String(e.p).split(" \u00b7 ")[0],nm:e.n});});
+    BL.sort(function(a,b){return a.a-b.a;});
+    if(opt.rides){var want={};opt.rides.forEach(function(q9){want[q9]=1;});S=rides.filter(function(x){return want[x.id];});own=true;noStar=false;} /* the guest's own list for this one plan; the stars are not touched */
+    rides.forEach(function(x){if(LLT[x.id]!=null&&S.indexOf(x)<0)S.push(x);}); /* a ride with a Lightning Lane time is on the plan */
+    S.sort(function(a,b){return ((LLT[b.id]!=null)-(LLT[a.id]!=null))||(b.typ-a.typ)||a.nm.localeCompare(b.nm);});
+    if(S.length>PD_MAXR){extra=S.length-PD_MAXR;S=S.slice(0,PD_MAXR);}
+    var inS={};S.forEach(function(x){inS[x.id]=1;});
+    /* the rule: each ride in the part of the guest's day where its line is shortest, on the measured walks and each ride's own stop time */
+    var w=TD_WALK[pk]||null,act=[],LEN=[],dc=[],V={},AL={},R=[];
+    function wk(a,b){if(!w||w.i[a]==null||w.i[b]==null)return a===b?0:8;return Math.max(a===b?0:1,Math.round((tdWkD(w,a,b)||0)/50));}
+    if(useEE){act.push(-1);LEN.push(Math.min(o,lv)-e0);}
+    for(i=0;i<nc;i++)if(cols[i].on){act.push(i);LEN.push(cols[i].bud);}
+    var t0=useEE?e0:cols[act[0]].a;
+    act.forEach(function(ci){dc.push(PD_RATE*(((ci<0)?e0:cols[ci].a)-t0)/60);});
+    function span(ci){return ci<0?[e0,Math.min(o,lv)]:[cols[ci].a,cols[ci].b];}
+    BL.forEach(function(b9){act.forEach(function(ci,ai){var sp=span(ci),ov=Math.min(sp[1],b9.b)-Math.max(sp[0],b9.a);if(ov>0)LEN[ai]=Math.max(0,LEN[ai]-ov);});}); /* a meal or a break keeps its time clear */
+    /* 0728sl: the park's trails and walk-throughs the app has its own facts and a measured walk for (WALK_FACTS, TD_WALK); the ones the guest adds are seated AFTER the rides are placed, so no ride moves for them (see below) */
+    var walks=[],TRL=[],wkOn={};(opt.walks||[]).forEach(function(q9){wkOn[q9]=1;});
+    for(id in roster){r=roster[id];if(!r||r.park!==pk||inS[id])continue;var wf=WALK_FACTS[normName(r.name||"")];if(!wf||!wf.mins||!w||w.i[id]==null)continue;
+      walks.push({id:id,nm:wf.name,what:wf.what||"",mins:wf.mins,where:wf.where||"",on:!!wkOn[id]});}
+    walks.sort(function(a,b){return a.nm.localeCompare(b.nm);});
+var wById={};walks.forEach(function(x){wById[x.id]=x;});
+    (opt.walks||[]).forEach(function(q9){var x=wById[q9];if(x&&TRL.length<PD_MAXW&&!TRL.some(function(t9){return t9.id===q9;}))TRL.push({id:x.id,nm:x.nm,mins:x.mins,where:x.where,trl:1});});
+    walks.forEach(function(x){x.on=TRL.some(function(t9){return t9.id===x.id;});});
+    var llOut=[];
+    S.forEach(function(x){R.push(x.id);AL[x.id]=PD_STOP[x.id]||5;
+      var lt=LLT[x.id];if(lt==null){V[x.id]=act.map(function(ci){return ci<0?x.ee:x.v[ci];});return;}
+      var hit=-1;act.forEach(function(ci,ai){var sp=span(ci);if(lt>=sp[0]&&lt<sp[1])hit=ai;});
+      x.ll=pdClk(lt,false);if(x.ll.indexOf(":")<0)x.ll+=":00";x.llt=lt;
+      if(hit<0){llOut.push(x);V[x.id]=act.map(function(){return null;});return;}
+      V[x.id]=act.map(function(ci,ai){return ai===hit?PD_LLW:null;});}); /* the ride leaves the standby line: it sits in its time's part with a short line and the others re-plan around it (sheet 794) */
+    var sol=R.length?pdSolve(R,V,LEN,AL,wk,function(b){return w?wk(w.g,b):0;},dc,PD_SLACK):{order:[],off:[],line:0,walk:0},byId={};
+    S.forEach(function(x){byId[x.id]=x;});
+    sol.order.forEach(function(q,qi){var x=byId[q[0]];x.at=act[q[1]];x.n=qi+1;x.w=q[2];});
+    /* 0728sl: the guest's trails are seated once the rides are placed, and no ride moves for them. A trail takes a part that has the minutes left for it (its own minutes and the walk it adds); a part with no ride comes first (open time), then the least added walk, then the earlier part. Never Early Entry. */
+    var seq=sol.order.map(function(q){return {id:q[0],ai:q[1]};}),free=LEN.slice(),hasRide=LEN.map(function(){return false;}),trOff=[],walkAdd=0;
+    sol.order.forEach(function(q){free[q[1]]-=(V[q[0]][q[1]]||0)+(AL[q[0]]||0)+(q[2]||0);hasRide[q[1]]=true;});
+    TRL.forEach(function(t9){var best=null,ai,k;
+      for(ai=0;ai<act.length;ai++){if(act[ai]<0)continue;var k0=0,k1=0;seq.forEach(function(z){if(z.ai<ai)k0++;if(z.ai<=ai)k1++;});
+        for(k=k0;k<=k1;k++){var pv=k>0?seq[k-1].id:(w?w.g:null),nx=k<seq.length?seq[k].id:null,add=(pv?wk(pv,t9.id):0)+(nx?wk(t9.id,nx)-(pv?wk(pv,nx):0):0);if(add<0)add=0;
+          if(free[ai]<t9.mins+add)continue;var sc=[hasRide[ai]?1:0,add,ai,k];
+          if(!best||sc[0]<best.sc[0]||(sc[0]===best.sc[0]&&(sc[1]<best.sc[1]||(sc[1]===best.sc[1]&&(sc[2]<best.sc[2]||(sc[2]===best.sc[2]&&sc[3]<best.sc[3]))))))best={sc:sc,ai:ai,k:k,add:add};}}
+      if(!best){trOff.push(t9.nm);return;}
+      seq.splice(best.k,0,{id:t9.id,ai:best.ai,trl:t9});free[best.ai]-=t9.mins+best.add;walkAdd+=best.add;t9.at=act[best.ai];t9.w=best.add;});
+    seq.forEach(function(z,zi){if(z.trl)z.trl.n=zi+1;else byId[z.id].n=zi+1;});
+    var off=sol.off.map(function(id){return byId[id].nm;});
+    S.sort(function(a,b){return ((a.n||99)-(b.n||99))||a.nm.localeCompare(b.nm);});
+    S.forEach(function(x){x.tag=x.ovl?"holiday overlay":"";});
+    var rest=rides.filter(function(x){return !inS[x.id]&&!x.flat;}).sort(function(a,b){return (b.typ-a.typ)||a.nm.localeCompare(b.nm);});
+    rest.forEach(function(x){var p2=[],nn=0;x.v.forEach(function(v,vi){if(v!==null){nn++;if(v===x.lo)p2.push(vi);}});
+      x.when=(p2.length===nn)?"min \u00b7 all day":"min \u00b7 "+cols[p2[0]].k.toLowerCase()+(p2.length>1?" +":"");});
+    /* the guest's meals and breaks: each its own row, seated in the order of the day (M-B) */
+    var rowsOut=S.slice(),nMax=sol.order.length;
+    BL.forEach(function(b9,bi){var cj=0,jj,a0=(b9.k==="show")?b9.t0:b9.a;for(jj=0;jj<nc;jj++)if(a0>=cols[jj].a)cj=jj;
+      var early=(a0<(cols[cj].a+cols[cj].b)/2),pos=null;
+      S.concat(TRL).forEach(function(x){if(!x.n)return;if(early){if(x.at>=cj&&(pos===null||x.n-0.5<pos))pos=x.n-0.5;}else{if(x.at<=cj&&(pos===null||x.n+0.5>pos))pos=x.n+0.5;}});
+      if(pos===null)pos=early?nMax+0.5:0.5;
+      var tx=pdClk(b9.a,false)+"\u2013"+pdClk(b9.b,false);if(tx.length<=5)tx+=(b9.b%1440>=720?" PM":" AM");if(b9.k==="show")tx=pdClk(b9.t0);
+      rowsOut.push({plan:{col:cj,t:tx},nm:b9.k==="show"?b9.nm:(b9.k==="break"?"Break":(b9.a<660?"Breakfast":(b9.a<960?"Lunch":"Dinner"))),tag:b9.w||"",v:cols.map(function(){return null;}),n:pos+bi*0.01,blk:1,shw:b9.k==="show"?1:0});});
+    TRL.forEach(function(x){if(!x.n)return;rowsOut.push({plan:{col:x.at,t:x.mins+" min"},pn:x.n,nm:x.nm,tag:x.where,v:cols.map(function(){return null;}),n:x.n,trl:1,id:x.id,at:x.at,w:x.w,mins:x.mins});}); /* a trail: its own outlined row, numbered on the path, its minutes in its part's column */
+    rowsOut.sort(function(a,b){return ((a.n||99)-(b.n||99))||String(a.nm).localeCompare(String(b.nm));});
+    /* THE WALK: the lands in the order of the stops, a meal or a break named where it falls */
+    var grp=[],walkLine="",landOk=true;
+    rowsOut.forEach(function(x){if(x.blk){grp.push([x.shw?String(x.nm).split(/: | \u2013 |\.\.\./)[0]:x.nm,null,null]);return;}if(!x.n)return;var L_=x.trl?pdTrLand(x.tag):PD_LAND[x.id];if(!L_){landOk=false;return;}if(grp.length&&grp[grp.length-1][0]===L_&&grp[grp.length-1][1]!==null)grp[grp.length-1][2]=x.n;else grp.push([L_,x.n,x.n]);});
+    if(landOk&&grp.length)walkLine=grp.map(function(g){return g[1]===null?g[0]:((g[1]===g[2]?String(g[1]):g[1]+"\u2013"+g[2])+" "+g[0]);}).join("  \u203a  ");
+    /* the tips, each from a rule on these rides' own numbers */
+    var tips=[],WHO=noStar?"the headliners":(own?"your rides":"your stars");
+    function part(pi){return cols[pi].k.toLowerCase();}
+    function plain(x){return !x.ovl&&!x.ll;}
+    if(LF){var pct=Math.round(Math.abs(LF.q-1)*100),up=LF.q>=1;
+      tips.push(LF.kind==="lead"?["The days before Christmas run "+(up?"above":"below")+" an ordinary day.","Every number here is the typical day "+(up?"raised":"lowered")+" "+pct+"%, the way "+pcMD(ds)+" ran at this park last year.","lift"]
+        :[LF.name+" runs "+(up?"above":"below")+" an ordinary day.","Every number here is the typical day "+(up?"raised":"lowered")+" by how past years ran: "+pct+"% for the park, a ride\u2019s own figure where there is one.","lift"]);}
+    function nT(){return tips.filter(function(t){return t[2]!=="lift";}).length;}
+    var eeStop=null;S.forEach(function(x){if(x.at===-1&&(eeStop===null||x.n<eeStop.n))eeStop=x;});
+    if(eeStop&&eeStop.v[0]!=null)tips.push(["With Early Entry, start at "+eeStop.nm+".",eeStop.ee+" min then, "+eeStop.v[0]+" at the open."]);
+    else if(ps===0&&st<=o&&!useEE){var c1=S.filter(function(x){return x.ee!==null&&x.v[0]!==null&&plain(x);});
+      if(c1.length){c1.sort(function(a,b){return ((b.v[0]-b.ee)-(a.v[0]-a.ee))||(b.typ-a.typ);});r=c1[0];var sv=r.v[0]-r.ee,bi=r.v.indexOf(r.lo);
+        if(sv>=10)tips.push(["With Early Entry, start at "+r.nm+".",r.ee+" min then, "+r.v[0]+" at the open."+((bi>0&&r.lo<r.v[0])?" Its best later is "+r.lo+", in the "+part(bi)+".":"")]);
+        else if(!walkLine)tips.push(["Early Entry saves little on "+WHO+".","The most is "+r.nm+": "+r.ee+" then, "+r.v[0]+" at the open."]);}}
+    if(cols[nc-1].k==="EVENING"&&pe===nc-1){var ev=[];S.forEach(function(x){if(!plain(x)||x.at!==nc-1||x.v[nc-1]===null||x.v[nc-1]!==x.lo)return;var e2=x.v.slice(0,nc-1).filter(function(v){return v!==null;});if(!e2.length)return;var d=rpMed(e2)-x.v[nc-1];if(d>=10)ev.push([d,x]);});
+      if(ev.length){ev.sort(function(a,b){return b[0]-a[0];});r=ev[0][1];var mi=0;r.v.forEach(function(v,vi){if(v!==null&&(r.v[mi]===null||v>=r.v[mi]))mi=vi;});var big=cols[nc-1].bud>60;
+        tips.push(["Save "+r.nm+" for the "+(big?"evening":"last hour")+".",r.v[nc-1]+" "+(big?"after "+pdClk(cols[nc-1].a):"from "+cols[nc-1].h.replace(" \u2013 "," to "))+". "+r.v[mi]+" in the "+part(mi)+"."]);}}
+    if(ps===0&&!eeStop&&nT()<3){var wkq=S.filter(function(x){return x.at===0&&nc>1&&x.v[1]!==null&&x.v[1]-x.v[0]>=15&&plain(x);});
+      if(wkq.length){wkq.sort(function(a,b){return (b.v[1]-b.v[0])-(a.v[1]-a.v[0]);});wkq=wkq.slice(0,2);
+        tips.push(["Start with "+wkq.map(function(x){return x.nm;}).join(" and ")+".",wkq.map(function(x){return x.v[0];}).join(" and ")+" at the open. "+wkq.map(function(x){return x.v[1];}).join(" and ")+" by late morning."]);}}
+    if(nT()<3&&S.length){var tot=[],ti=ps<0?0:ps;for(j=0;j<nc;j++){tot.push(0);S.forEach(function(x){if(x.v[j]!==null)tot[j]+=x.v[j];});}
+      for(j=Math.max(ps,0);j<=pe;j++)if(tot[j]>tot[ti])ti=j;
+      var top=S.filter(function(x){return x.v[ti]!==null;}).sort(function(a,b){return b.v[ti]-a.v[ti];}).slice(0,2),nm9=cols[ti].k.charAt(0)+cols[ti].k.slice(1).toLowerCase();
+      if(top.length&&nT()<2)tips.push([(nm9==="At the open"?"The open":nm9)+" is the long part for "+WHO+".",top.map(function(x){return x.nm+" "+x.v[ti];}).join(" and ")+", "+cols[ti].h+"."]);}
+    /* under the grid: open time in the middle of the day, or the rides that do not fit */
+    var used={},mids=[],run=[],mid="";S.concat(TRL).forEach(function(x){if(x.at!=null)used[x.at]=1;});
+    for(i=Math.max(ps,0)+1;i<pe;i++)if(!used[i])mids.push(i);
+    var lastU=-1,firstU=99;for(i=0;i<nc;i++)if(used[i]){if(i<firstU)firstU=i;lastU=i;}
+    mids.forEach(function(m){if(m>firstU&&m<lastU&&(!run.length||run[run.length-1]===m-1))run.push(m);}); /* the first stretch of parts with no stop, between two parts that have one */
+    if(run.length)mid="Open time from "+pdNoon(cols[run[0]].a)+" to "+pdNoon(cols[run[run.length-1]].b)+": no numbered stop falls here.";
+    if(off.length)mid="Not on the path: "+off.join(", ")+". "+(off.length>1?"Their lines do":"Its line does")+" not fit in your time.";
+    if(trOff.length)mid=(mid?mid+"  \u00b7  ":"")+"No room in your time for "+trOff.join(" and ")+".";
+    if(llOut.length)mid=(mid?mid+"  \u00b7  ":"")+llOut.map(function(x){return x.nm+"\u2019s Lightning Lane, "+pdClk(x.llt);}).join(" and ")+": outside your time at the park.";
+    if(extra)mid=(mid?mid+"  \u00b7  ":"")+"The path holds "+PD_MAXR+" rides, your longest lines; "+extra+" more "+(extra>1?"are":"is")+" in the list below.";
+    /* the side panel: the crowd, the hours, what is on, the other parks */
+    var model=tpModel(),WD3=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],week=[],crowd="\u2013",why="Not enough history yet for a crowd read.";
+    function cell(park,d){var cc=model?tpSznCell(model,park,tpAsD(d).getDay(),d):{thin:true};if(cc.thin||cc.aw)return cc;var L2=pdLiftOf(d,TP_P2[park]);if(!L2)return cc;var a2=Math.round(cc.avg*L2.q);return {avg:a2,lvl:window.__pwDayLvl(a2,park),base:cc.avg,q:L2.q,aw:1,n:cc.n};}
+    for(i=0;i<7;i++){var d9=pdAdd(ds,i),c9=cell(pk,d9);week.push([WD3[tpAsD(d9).getDay()],c9.thin?0:c9.avg]);}
+    var c0=cell(pk,ds),dayNm=tpWDn(ds);
+    if(!c0.thin){crowd=TP_TW[c0.lvl]||"\u2013";var wv=week.map(function(x){return x[1];}),hi9=Math.max.apply(null,wv),lo9=Math.min.apply(null,wv);
+      if(c0.aw)why="Headliners averaged "+c0.base+" min on "+dayNm+"s. "+(c0.q>=1?"Raised":"Lowered")+" "+Math.round(Math.abs(c0.q-1)*100)+"% here"+(LF&&LF.kind!=="lead"?" for "+LF.name:", as "+pcMD(ds)+" ran last year")+".";
+      else why="Headliners averaged "+c0.avg+" min on "+dayNm+"s"+(c0.avg===hi9&&hi9>lo9?", the highest day of this week.":(c0.avg===lo9&&hi9>lo9?", the lowest day of this week.":". This week runs "+lo9+" to "+hi9+"."));}
+    var on=[],others=[],DC=null;try{DC=pcDayCardData(ds);}catch(e9){DC=null;}
+    function clean(s9){return String(s9).replace(/^[^A-Za-z0-9"\u201c]+/,"");}
+    function cap(s9){return s9?s9.charAt(0).toUpperCase()+s9.slice(1):s9;}
+    if(DC)DC.parks.forEach(function(P){if(P.name!==pk)return;(P.items||[]).forEach(function(it){var t=clean(it),sp=t.split(" \u00b7 ");
+      if(/^Narrator: /.test(t)&&on.length){var s8=on[on.length-1].s;on[on.length-1].s=s8+(s8?(/[.!?]$/.test(s8)?" ":". "):"")+t;return;}
+      var s2=sp.slice(1).join(" \u00b7 ");if(/closes to day guests early/.test(s2))s2="The park closes to day guests at "+pdClk(c)+".";
+      on.push({t:sp[0],s:cap(s2)});});});
+    if(!on.length)on.push({t:"Nothing ticketed on file",s:"No party, after-hours event or festival listed for this park on this day."});
+    TP_PARKS.forEach(function(P){var p2=P[0];if(p2===pk)return;var cc=cell(p2,ds),h2=tdHours(ds,p2),f2=tdFace(ds,p2);
+      others.push([p2,cc.thin?"\u2013":(TP_TW[cc.lvl]||"\u2013"),(f2&&h2.c!=null)?"closes "+pdClk(h2.c)+" to day guests":""]);});
+    /* the page's own lines */
+    var nS=S.filter(function(x){return x.n;}).length,nLL=S.filter(function(x){return x.ll;}).length,far=(ds>pdAdd(today,7)),pool=face?"how this season\u2019s party days typically ran, to the "+pdClk(c)+" close":"how the last "+PL.n+" ordinary days typically ran",
+      span=(useEE?"From Early Entry at "+pdClk(e0):(st>o?"From "+pdNoon(st):"From the "+pdClk(o)+" open"))+(lv<c?" to a "+pdNoon(lv)+" leave":" to close"),
+      made="Made "+tpAsD(today).toLocaleDateString("en-US",{weekday:"short"})+", "+pcMD(today)+(far?" \u00b7 remake it closer to the day":"");
+    var D={park:pk,ds:ds,date:dayNm+", "+pcMD(ds)+", "+ds.slice(0,4),made:made,crowd:crowd,crowdWhy:why,week:week,weekLab:"Headliner average by day, minutes",
+      hours:pdClk(o)+" \u2013 "+pdClk(c),ee:(e0!==null)?"Early Entry from "+pdClk(e0):"",on:on,others:others,
+      cols:cols,rides:rowsOut,rest:rest,midNote:mid,walk:walkLine,eeCol:(e0!==null&&rides.some(function(x){return x.ee!==null;}))?pdClk(e0,false)+" \u2013 "+pdClk(o,false):"",
+      dimFrom:(pe<nc-1)?pe+1:null,dimTo:(ps>0)?ps:null,eeDim:!useEE&&st>o,
+      basis:span+" \u00b7 "+pool+(LF?", "+(LF.q>=1?"raised":"lowered")+" "+Math.round(Math.abs(LF.q-1)*100)+"%":"")+" \u00b7 not a forecast",
+      starLab:noStar?"THE HEADLINERS":(own?"YOUR RIDES":"YOUR STARS"),noStar:noStar||own,starsSub:nS+" rides \u00b7 numbered: each ride in the part of your day where its line is shortest"+((BL.length||nLL)?" \u00b7 your own times kept":""),
+      measure:"TYPICAL POSTED WAIT, MIN",llv:"C",mark:"B",panel:"cap",lineC:"#aeb4cc",headBig:true,eeOver:true,num:"deep",planDress:"out",
+      todayLab:"AT THE PARK",today:noStar?"Star your rides in the app and this page is built around them. The Today board follows the live waits.":"Open the Today board in the app. It reorders these rides as the live waits move.",
+      fine:["\u2013  no wait was posted then on most days.   A typical day from the record, never a promise.","Lightning Lane and dining are in Disney\u2019s app. "+(refurb.length?"In refurbishment"+(refurb.length===1&&refurb[0].since?" since "+pcMD(refurb[0].since):"")+": "+refurb.map(function(x){return rdcNm(x.nm);}).join(", ")+".":"No ride is in refurbishment on file.")],
+      sol:{line:sol.line,walk:sol.walk+walkAdd,off:sol.off,order:sol.order},noStarN:noStar?S.length:0,lift:LF?LF.q:null};
+    var tipsBox={k:"TIPS FOR THIS DAY",wt:1,cols:2,tips:tips};
+    /* one page when the whole park fits under the path; otherwise the rest of the park takes a second page */
+    var nrow=rowsOut.length+rest.length,RH1=25.6,need=148+(rowsOut.length?32+rowsOut.length*RH1+4:0)+(rest.length?28+Math.ceil(rest.length/2)*18:0)+23+(walkLine?36:0)+(mid?20:0)+(tips.length>=3?214:190)+8,pages=[D];
+    D.boxes=tips.length?[tipsBox]:[];
+    if(nrow<=13||need<=816-67){D.compact=nrow>13;D.boxNeed=(tips.length>=3?214:190);D.restLH=18;D.walkSize=10.6;D.boxMin=70;D.tightBox=true;D.gapS=true;D.rh=RH1;}
+    else{var D2={},k2;for(k2 in D)D2[k2]=D[k2];
+      D.rest=[];D.compact=false;D.boxNeed=176;D.midNote=(mid?mid+"  \u00b7  ":"")+rest.length+" more rides are on page 2"+(mid?".":", each with its whole day.");D.pg="Page 1 of 2";
+      D2.rides=[];D2.rest=rest;D2.compact=false;D2.walk="";D2.midNote="";D2.title="The rest of the park";D2.pg="Page 2 of 2";D2.boxes=[];D2.today=null;D2.boxNeed=0;D2.boxMin=0;D2.restBold=false;
+      D2.basis=cap(pool)+(LF?", "+(LF.q>=1?"raised":"lowered")+" "+Math.round(Math.abs(LF.q-1)*100)+"%":"")+" \u00b7 not a forecast";D2.rh=Math.max(18,Math.min(34,Math.floor((816-58-148-50)/Math.max(1,rest.length)*10)/10));
+      pages.push(D2);}
+    return {pages:pages,D:D,noStar:noStar,pk:pk,ds:ds,own:own,defIds:defIds,stars:S,all:rides,plain:!BL.length&&!nLL,walks:walks,shows:SHW,catchN:PD_CATCH[pk]||[],face:!!face,rows:rowsOut,mid:mid,useEE:useEE,e0:e0,o:o,st:st,lv:lv,c:c};}
+  function pdPaint(ctx,D,S,O){ /* the printed family's landscape page (US Letter on its side, 1056 x 816 units): the side panel for the day's facts, the day as a grid on the right. The rig's painter (sheets 767-936, pd10a.js), carried over as drawn; O moves the page for a PDF drawn in quarters */
+    var FF='px ui-rounded,system-ui,sans-serif',NAVY="#101a33",INK="#141a2e",ACC="#5b53d6",PER="#96a1f2",MUT="#59607a",PALE="#eef0fb",LINE="#dfe2f0";
+    var BAND={short:"#15a36b",medium:"#c97a00",long:"#e05a26",packed:"#d92b47"};
+    if(D.lineC)LINE=D.lineC;
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.scale(S,S);if(O)ctx.translate(-O[0],-O[1]);ctx.fillStyle="#fff";ctx.fillRect(0,0,1056,816);ctx.textBaseline="alphabetic";
+    function F(w,s,ls){ctx.font=w+" "+s+FF;if("letterSpacing" in ctx)ctx.letterSpacing=(ls||0)+"px";}
+    function T(s,x,y,w,sz,c,al,ls){F(w,sz,ls);ctx.fillStyle=c;ctx.textAlign=al||"left";ctx.fillText(s,x,y);}
+    function MW(s,w,sz,ls){F(w,sz,ls);return ctx.measureText(s).width;}
+    function rr(x,y,w,h,r,c,st){r=Math.min(r,w/2,h/2);ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();if(c){ctx.fillStyle=c;ctx.fill();}if(st){ctx.strokeStyle=st;ctx.lineWidth=1;ctx.stroke();}}
+    function wrap(s,w,sz,mw){var ws=String(s).split(" "),ln="",o=[],j;for(j=0;j<ws.length;j++){var t2=(ln?ln+" ":"")+ws[j];if(MW(t2,w,sz)>mw&&ln){o.push(ln);ln=ws[j];}else ln=t2;}if(ln)o.push(ln);return o;}
+    function para(s,x,y,w,sz,c,mw,lh){var l=wrap(s,w,sz,mw),j;for(j=0;j<l.length;j++)T(l[j],x,y+j*lh,w,sz,c);return y+l.length*lh;}
+    function tierOf(m){return m<=20?"short":m<=45?"medium":m<=70?"long":"packed";}
+    /* ---- the side panel: the day's facts ---- */
+    var PW=318,X=28,XR=PW-28,y;
+    var PM=D.panel||"fill",DK={hi:"#ffffff",mid:"#c8d2e8",low:"#9fb0c9",dim:"#8696ba",lab:PER,hair:"rgba(255,255,255,0.14)",barOff:"rgba(255,255,255,0.22)",url:"#3dd68c",made:"#8fa0c2",ride:"#eaf3f2"},LT={hi:"#101a33",mid:"#3b4160",low:"#59607a",dim:"#59607a",lab:ACC,hair:(D.lineC||"#c9cde0"),barOff:"#cfd3e6",url:"#101a33",made:"#59607a",ride:"#101a33"},P=(PM==="fill")?DK:LT,H=(PM==="fill"||PM==="cap")?DK:LT,capY=D.made?197:188;
+    var g=ctx.createLinearGradient(0,0,PW*0.6,816);g.addColorStop(0,"#173039");g.addColorStop(.45,"#122438");g.addColorStop(1,"#0f1a33");
+    if(PM==="fill"){ctx.fillStyle=g;ctx.fillRect(0,0,PW,816);}
+    else if(PM==="tint"){ctx.fillStyle="#eceefa";ctx.fillRect(0,0,PW,816);}
+    else{var ox=12,oy=12,ow=PW-20,oh=816-24;if(PM==="cap"){ctx.save();rr(ox,oy,ow,oh,16,null,null);ctx.clip();ctx.fillStyle=g;ctx.fillRect(0,0,PW,capY);ctx.restore();}ctx.save();rr(ox,oy,ow,oh,16,null,null);ctx.strokeStyle="#101a33";ctx.lineWidth=1.6;ctx.stroke();ctx.restore();}
+    rr(X,30,26,26,7,"#0f1a33");rr(X+6,37,14,5,2.5,"#eaf3f2");rr(X+6,45,9,5,2.5,"#3dd68c");T("Ride",X+34,50,"700",20,H.ride);T("Cue",X+34+MW("Ride","700",20),50,"500",20,H.low);
+    T("PARK DAY PLAN",X,92,"800",12,H.lab,"left",2.4);
+    var psz=46;while(psz>26&&MW(D.park,"900",psz)>XR-X)psz-=2;T(D.park,X,136,"900",psz,H.hi);T(D.date,X,162,"700",17,H.mid);if(D.made)T(D.made,X,180,"600",11.5,H.made);
+    function lab(s,yy){T(s,X,yy,"800",10.5,P.lab,"left",2);}
+    function hair(yy){ctx.strokeStyle=P.hair;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X,yy);ctx.lineTo(XR,yy);ctx.stroke();}
+    y=D.made?195:186;if(PM!=="cap")hair(y);
+    lab("TYPICAL CROWD",y+24);T(D.crowd,X,y+60,"900",34,P.hi);T("est.",X+MW(D.crowd,"900",34)+8,y+60,"700",13,P.low);
+    y=para(D.crowdWhy,X,y+80,"600",12.5,P.mid,XR-X,17)+6;
+    /* the week, seven bars */
+    var bw=(XR-X-6*6)/7,mx=Math.max.apply(null,D.week.map(function(w){return w[1];})),by=y+58,i;
+    for(i=0;i<7;i++){var w=D.week[i],h=Math.round(40*w[1]/mx),bx=X+i*(bw+6),on=(i===0);
+      rr(bx,by-h,bw,h,4,on?P.hi:P.barOff);T(String(w[1]),bx+bw/2,by-h-5,"800",11,on?P.hi:P.low,"center");T(w[0],bx+bw/2,by+15,on?"800":"600",10.5,on?P.hi:P.low,"center");}
+    T(D.weekLab||"Headliner average by weekday, minutes",X,by+33,"600",10.5,P.dim);
+    y=by+50;hair(y);
+    lab("HOURS",y+24);T(D.hours,X,y+50,"800",21,P.hi);T(D.ee,X,y+70,"600",13,P.mid);
+    y+=88;hair(y);
+    lab("WHAT IS ON",y+24);y+=46;
+    D.on.forEach(function(o){T(o.t,X,y,"800",14.5,P.hi);y=para(o.s,X,y+17,"600",12,P.mid,XR-X,16)+12;});
+    y-=2;hair(y);
+    lab("THE OTHER PARKS THAT DAY",y+24);y+=44;
+    (D.others||[]).forEach(function(o){T(o[0],X,y,"700",13,P.hi);T(o[1],XR,y,"800",13,P.hi,"right");if(o[2]){T(o[2],X,y+15,"600",11,P.low);y+=15;}y+=21;});
+    T("ridecue.live",X,792,"800",14,P.url);T("Data: ThemeParks.wiki",XR,792,"600",10.5,P.dim,"right");
+    /* ---- the day as a grid: the stars first, with a path; the rest of the park after ---- */
+    var L=PW+30,R=1056-30,CW=R-L,NW=D.nw||196,EW=D.eeCol?82:0,n=D.cols.length,cw=(CW-NW-EW)/n,j,SOFT={short:"#c9f2df",medium:"#ffe7ad",long:"#ffd5bd",packed:"#ffc7cf"},gridTop;
+    T(D.title||"Your day, as a grid",L,58,"900",30,INK);T(D.basis,L,80,"600",12.5,MUT);
+    var HB=D.headBig?1:0,DEEP={short:"#0b7a4e",medium:"#8f5600",long:"#b93c0e",packed:"#b0102e"};function NC(m){return D.num==="ink"?"#2a3050":(D.num==="deep"?DEEP[tierOf(m)]:BAND[tierOf(m)]);}
+    y=96;rr(L,y,CW,HB?46:38,10,NAVY);T(D.measure||"TYPICAL MINUTES IN LINE",L+14,y+(HB?27:23),"800",HB?9.6:9.2,PER,"left",HB?1.3:1.5);
+    if(EW){var eD=(D.dimTo!=null||!!D.eeDim);T("EARLY ENTRY",L+NW+EW/2-4,y+(HB?19:16),"800",HB?9:8.2,eD?"#7d89a8":"#ffce5c","center",HB?0.2:0.6);T(D.eeCol,L+NW+EW/2-4,y+(HB?35:30),"600",HB?11.2:9.5,eD?"#7d89a8":(HB?"#c8d2e8":"#9fb0c9"),"center");}
+    for(j=0;j<n;j++){var cx=L+NW+EW+j*cw+cw/2,dm=(D.dimFrom!=null&&j>=D.dimFrom),db=(D.dimTo!=null&&j<D.dimTo);dm=dm||db;T(D.cols[j].k,cx,y+(HB?19:16),"800",HB?9:(EW?8.2:9.2),dm?"#7d89a8":"#ffffff","center",HB?0.2:(EW?0.6:1.1));T(db?"before you arrive":dm?"after you leave":D.cols[j].h,cx,y+(HB?35:30),"600",db?(HB?9.6:8.4):(HB?11.2:9.5),dm?"#7d89a8":(HB?"#c8d2e8":"#9fb0c9"),"center");}
+    y+=HB?52:44;gridTop=y;
+    var nG=D.rides.length+((D.rest.length&&!D.compact)?D.rest.length:0),fixedH=(D.rides.length?32:0)+(D.rest.length?24:0)+((D.rest.length&&D.compact)?Math.ceil(D.rest.length/2)*(D.restLH||21)+4:0)+26+(D.midNote?20:0)+(D.walk?20:0),RH=D.rh||Math.max(26,Math.min(38,Math.floor((816-58-y-fixedH-(D.boxNeed||158))/Math.max(1,nG))));function rows(list,star){if(EW){var gx=L+NW+EW-3;ctx.save();ctx.setLineDash([3,4]);ctx.strokeStyle="#9aa1bd";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(gx,y-2);var HH=list.map(function(r){return (r.plan&&D.slimPlan)?D.slimPlan:RH;}),YY=[],acc0=0,nr=0;HH.forEach(function(h){YY.push(y+acc0);acc0+=h;});list.forEach(function(r9,k9){if(r9.plan)return;ctx.beginPath();ctx.moveTo(gx,YY[k9]-(k9?0:2));ctx.lineTo(gx,YY[k9]+HH[k9]-(k9===list.length-1?1:0));ctx.stroke();});ctx.restore();}else{var HH=list.map(function(r){return (r.plan&&D.slimPlan)?D.slimPlan:RH;}),YY=[],acc0=0,nr=0;HH.forEach(function(h){YY.push(y+acc0);acc0+=h;});}list.forEach(function(r,ri){var rh=HH[ri],ry=YY[ri]+(rh-31)/2;if(r.plan){if(D.planDress==="out")rr(L+0.7,YY[ri]+0.7,CW-1.4,rh-4.4,8,"#ffffff",ACC);else if(D.planDress!=="rule")rr(L,YY[ri],CW,rh-3,8,"#e9ebff");}else{if(nr%2===0)rr(L,YY[ri],CW,rh-3,8,PALE);nr++;}if(r.plan&&D.slimPlan){var scw=(CW-NW-EW)/D.cols.length,scx=L+NW+EW+r.plan.col*scw+scw/2,sm=YY[ri]+(rh-3)/2;T(r.nm,L+14,sm+4.3,"800",12.5,ACC);if(r.tag)T(r.tag,L+14+MW(r.nm,"800",12.5)+9,sm+4,"700",10,MUT,"left");rr(scx-36,sm-7.5,72,15,7.5,"#ffffff",ACC);T(r.plan.t,scx,sm+3.8,"800",10.5,INK,"center");return;}if(r.plan){var pcw=(CW-NW-EW)/D.cols.length,pcx=L+NW+EW+r.plan.col*pcw+pcw/2,pph=(RH<30?21:24),ppy=ry+(RH<30?3.5:2);var phw=(D.planDress==="out")?34:36;if(D.planDress==="out")pcx=Math.min(pcx,R-42);var pnm=String(r.nm),pnz=14.5,pnl=pcx-phw-10-(L+14);while(pnz>11.5&&MW(pnm,"800",pnz)>pnl)pnz-=0.5;if(MW(pnm,"800",pnz)>pnl){while(pnm.length>4&&MW(pnm+"\u2026","800",pnz)>pnl)pnm=pnm.slice(0,-1);pnm=pnm.replace(/[\s,.:\u2013-]+$/,"")+"\u2026";}T(pnm,L+14,ry+19,"800",pnz,ACC);if(r.tag){var tg=r.tag,tgx=L+14+MW(pnm,"800",pnz)+10,tgl=pcx-phw-10-tgx,tgr=R-14-(pcx+phw+10);if(MW(tg,"700",10.5)>tgl&&tgr>tgl){tgx=pcx+phw+10;tgl=tgr;}if(MW(tg,"700",10.5)>tgl){while(tg.length>1&&MW(tg+"\u2026","700",10.5)>tgl)tg=tg.slice(0,-1);tg=tg.length>3?tg.replace(/[\s,.\u00b7]+$/,"")+"\u2026":"";}if(tg)T(tg,tgx,ry+19,"700",10.5,MUT,"left");}if(D.planDress==="rule"){var lx=L+14+MW(r.nm,"800",14.5)+(r.tag?10+MW(r.tag,"700",10.5):0)+12;ctx.strokeStyle=ACC;ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(lx,ppy+pph/2);ctx.lineTo(R-6,ppy+pph/2);ctx.stroke();}rr(pcx-phw,ppy,phw*2,pph,pph/2,"#ffffff",ACC);if(r.pn){ctx.fillStyle=ACC;ctx.beginPath();ctx.arc(pcx-phw+pph/2+1,ppy+pph/2,pph/2-3.5,0,6.2832);ctx.fill();T(String(r.pn),pcx-phw+pph/2+1,ry+17.6,"800",9.5,"#ffffff","center");T(r.plan.t,pcx+9,ry+18.2,"800",11.2,INK,"center");}else T(r.plan.t,pcx,ry+18.2,"800",11.2,INK,"center");return;}
+      if(r.sub){var rt=YY[ri],rb=RH-3;T(r.nm,L+14,rt+rb/2-0.5,"800",13.8,INK);T(r.sub,L+14,rt+rb/2+10.2,"700",9.2,ACC,"left");}else{var nz=star?14.5:13.5;while(nz>10.5&&MW(r.nm,star?"800":"700",nz)>NW-(r.tag?74:16))nz-=0.5;T(r.nm,L+14,ry+19,star?"800":"700",nz,star?INK:"#3b4160");}star=(star===true);if(r.tag){T(r.tag,L+14+MW(r.nm,"800",nz||14.5)+(r.tagBig?7:10),ry+19,"700",r.tagBig?12:10,ACC,"left");}
+      if(EW){var ev=r.ee,ex=L+NW+EW/2-4;ctx.globalAlpha=(D.dimTo!=null||D.eeDim)?0.38:1;if(ev===null||ev===undefined)T("\u2013",ex,ry+19,"700",13,MUT,"center");else if(star===true&&r.at===-1){rr(ex-31,ry+(RH<30?3.5:2),62,(RH<30?21:24),(RH<30?10.5:12),"#ffffff",NAVY);ctx.beginPath();ctx.arc(ex-19,ry+14,8,0,7);ctx.fillStyle=NAVY;ctx.fill();T(String(r.n),ex-19,ry+17.3,"800",9.5,"#ffffff","center");T(String(ev),ex+9,ry+19.5,"900",15.5,NC(ev),"center");}else T(String(ev),ex,ry+19.5,D.num?"800":"700",13.5,NC(ev),"center");}
+      for(j=0;j<n;j++){var v=r.v[j],cx=L+NW+EW+j*cw+cw/2;ctx.globalAlpha=((D.dimFrom!=null&&j>=D.dimFrom)||(D.dimTo!=null&&j<D.dimTo))?0.38:1;if(v===null||v===undefined){T("\u2013",cx,ry+19,"700",13,MUT,"center");continue;}
+        var c=NC(v),on=(star&&r.at===j),lo=(v===r.lo);
+        if(on&&r.ll){var ph=(RH<30?21:24),py=ry+(RH<30?3.5:2),lA=(D.llv==="A"),hw=(String(r.ll).length>4?41:37),dx=cx-hw+12,tx=cx-hw+25;rr(cx-hw,py,2*hw,ph,ph/2,"#ffffff",ACC);ctx.beginPath();ctx.arc(dx,ry+14,8.4,0,7);ctx.fillStyle=(lA||D.llv==="C")?ACC:NAVY;ctx.fill();T(lA?"LL":String(r.n),dx,ry+(lA?17:17.3),"800",lA?8:9.5,"#ffffff","center");
+          if(lA)T(r.ll,cx+8,ry+18.5,"800",12.5,INK,"center");else{var lw2=MW("LL","800",8.5);T("LL",tx,ry+18,"800",8.5,ACC,"left");T(r.ll,tx+lw2+4,ry+18.5,"800",12.5,INK,"left");}continue;}
+        if(on){rr(cx-33,ry+(RH<30?3.5:2),66,(RH<30?21:24),(RH<30?10.5:12),"#ffffff",NAVY);ctx.beginPath();ctx.arc(cx-21,ry+14,8,0,7);ctx.fillStyle=NAVY;ctx.fill();T(String(r.n),cx-21,ry+17.3,"800",9.5,"#ffffff","center");}
+        var tx=on?cx+9:cx,w=MW(String(v),"900",15.5);
+        if(lo&&D.mark==="B"){rr(tx-w/2-7,ry+5,w+14,18,9,SOFT[tierOf(v)]);}
+        T(String(v),tx,ry+19.5,on||lo?"900":(D.num?"800":"700"),on||lo?15.5:13.5,(lo&&D.mark==="B")?INK:c,"center");
+        if(lo&&D.mark==="A"){ctx.fillStyle=INK;ctx.fillRect(tx-w/2-4,ry+23.2,w+8,3.2);}
+        if(lo&&!D.mark){ctx.fillStyle=c;ctx.fillRect(tx-w/2-1,ry+22.5,w+2,2.4);}}ctx.globalAlpha=1;});
+      if(EW&&D.eeOver){var gx2=L+NW+EW-3;ctx.save();ctx.setLineDash([3,4]);ctx.strokeStyle="#7f87a6";ctx.lineWidth=1.2;list.forEach(function(r9,k9){if(r9.plan)return;ctx.beginPath();ctx.moveTo(gx2,YY[k9]-(k9?0:2));ctx.lineTo(gx2,YY[k9]+HH[k9]-(k9===list.length-1?1:0));ctx.stroke();});ctx.restore();}
+      y+=acc0;}
+    function sec(k,s2){T(k,L+2,y+15,"800",10.5,ACC,"left",1.8);T(s2,L+2+MW(k,"800",10.5,1.8)+10,y+15,"600",11.5,MUT);y+=24;}
+    if(D.rides.length){sec((D.noStar?"":"\u2605 ")+(D.starLab||"YOUR STARS"),(D.starsSub||(D.rides.length+" rides \u00b7 numbered: one path that fits the time")));rows(D.rides,true);y+=(D.gapS?4:8);}
+    if(D.rest.length&&!D.compact){sec("ALSO IN THE PARK",D.rest.length+" more rides, for the day you add one");rows(D.rest,D.restBold?"b":false);}
+    if(D.rest.length&&D.compact){sec("ALSO IN THE PARK",D.rest.length+" more rides \u00b7 each with its shortest part of the day");var half=Math.ceil(D.rest.length/2),colw=(CW-16)/2;
+      D.rest.forEach(function(r,ri){var cxx=L+(ri<half?0:colw+16),ry=y+(ri<half?ri:ri-half)*(D.restLH||21);T(r.nm,cxx+14,ry+14,"700",12,"#3b4160");var c=BAND[tierOf(r.lo)];T(r.when,cxx+colw-10,ry+14,"600",11,MUT,"right");T(String(r.lo),cxx+colw-14-MW(r.when,"600",11),ry+14.5,"900",12.5,c,"right");
+        ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(cxx+8,ry+20);ctx.lineTo(cxx+colw-6,ry+20);ctx.stroke();});
+      y+=half*(D.restLH||21)+4;}
+    y+=(D.gapS?3:6);var lw=MW("30","900",13);
+    if(D.mark==="B"){rr(L+3,y,lw+14,17,8.5,SOFT.medium);T("30",L+10+lw/2,y+13,"900",13,INK,"center");}
+    else{T("30",L+10+lw/2,y+12,"900",13,D.mark==="A"?BAND.medium:BAND.medium,"center");ctx.fillStyle=D.mark==="A"?INK:BAND.medium;ctx.fillRect(L+5,y+15.5,lw+10,D.mark==="A"?3.2:2.4);}
+    T((D.mark==="B"?"shaded":"underlined")+": that ride\u2019s shortest part of the regular day"+(EW?"   \u00b7   Early Entry: the half-hour before the open, for guests who have it":""),L+36,y+12,"600",11,MUT);y+=20;
+    if(D.walk){var ww=MW("THE WALK","800",10.5)+1.8*8;T("THE WALK",L+3,y+11,"800",10.5,ACC,"left",1.8);var WS=D.walkSize||11;var wx=L+3+ww+10,wav=L+CW-wx,SEP="  \u203a  ";if(MW(D.walk,"700",WS)>wav){var wb=D.walk.split(SEP),wa=[];while(wb.length&&MW(wa.concat([wb[0]]).join(SEP)+SEP,"700",WS)<wav)wa.push(wb.shift());T(wa.join(SEP)+"  \u203a",wx,y+11,"700",WS,INK);T(wb.join(SEP),wx,y+27,"700",WS,INK);y+=36;}else{T(D.walk,wx,y+11,"700",WS,INK);y+=20;}}
+    if(D.midNote){ctx.beginPath();ctx.arc(L+9,y+7,2.6,0,7);ctx.fillStyle=ACC;ctx.fill();var mEnd=para(D.midNote,L+18,y+11,"700",11.5,INK,CW-22,15);y=mEnd-6;}
+    /* ---- the boxes ---- */
+    n=D.boxes.length;var by0=y+4,bh=Math.min(Math.max(D.boxMin||176,D.boxNeed||0),816-(D.otd?84:(D.today?67:58))-by0),gap=10,WT=D.boxes.map(function(b){return b.wt||1;}),wsum=WT.reduce(function(a,b){return a+b;},0),bx0=L;
+    D.boxes.forEach(function(B,bi){var bwid=(CW-gap*(n-1))*WT[bi]/wsum,bx=bx0,yy=by0+(D.tightBox?18:22);bx0+=bwid+gap;rr(bx,by0,bwid,bh,12,"#ffffff",LINE);
+      T(B.k,bx+14,yy,"800",10.5,ACC,"left",1.8);if(B.sub)T(B.sub,bx+14+MW(B.k,"800",10.5,1.8)+12,yy,"600",11,MUT);yy+=(D.tightBox?17:20);
+      if(B.tips&&B.cols===2){var cg=18,cwd=(bwid-28-cg)/2,hs=B.tips.map(function(t){return wrap(t[0],"800",12,cwd-14).length*15.5+wrap(t[1],"600",10.8,cwd-14).length*14.5+7;}),tot=hs.reduce(function(a,b){return a+b;},0),acc=0,cut=B.tips.length,ci,bestM=1e9;for(ci=1;ci<=hs.length;ci++){acc+=hs[ci-1];var mx=Math.max(acc,tot-acc);if(mx<bestM-0.01){bestM=mx;cut=ci;}}
+        [B.tips.slice(0,cut),B.tips.slice(cut)].forEach(function(col,cj){var tx=bx+14+cj*(cwd+cg),ty=yy;col.forEach(function(t){ctx.beginPath();ctx.arc(tx+4,ty-4,2.6,0,7);ctx.fillStyle=ACC;ctx.fill();ty=para(t[0],tx+14,ty,"800",12,INK,cwd-14,15.5);ty=para(t[1],tx+14,ty,"600",10.8,MUT,cwd-14,14.5)+7;});});
+        ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx+14+cwd+cg/2,yy-10);ctx.lineTo(bx+14+cwd+cg/2,by0+bh-14);ctx.stroke();}
+      else if(B.tips){B.tips.forEach(function(t){ctx.beginPath();ctx.arc(bx+18,yy-4,2.6,0,7);ctx.fillStyle=ACC;ctx.fill();yy=para(t[0],bx+28,yy,"800",12,INK,bwid-42,15.5);yy=para(t[1],bx+28,yy,"600",10.8,MUT,bwid-42,14.5)+7;});}
+      else if(B.rows){if(B.head){T(B.head[0],bx+14,yy-3,"600",10,MUT);T(B.head[1],bx+bwid-14,yy-3,"600",10,MUT,"right");yy+=15;}B.rows.forEach(function(r){T(r[0],bx+14,yy,"700",12,INK);T(r[1],bx+bwid-14,yy,"800",12.5,INK,"right");yy+=19;});if(B.foot)para(B.foot,bx+14,yy+4,"600",10.5,MUT,bwid-28,14);}
+      else if(B.lines){var k;for(k=0;k<B.lines;k++){ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx+14,yy+10+k*24);ctx.lineTo(bx+bwid-14,yy+10+k*24);ctx.stroke();}}
+      else{yy=para(B.t,bx+14,yy,"700",12,INK,bwid-28,16.5);if(B.foot&&yy+4+wrap(B.foot,"600",10.5,bwid-28).length*14<by0+bh-4)para(B.foot,bx+14,yy+4,"600",10.5,MUT,bwid-28,14);}});
+    var ny=by0+bh+8,nh=816-58-ny;if(nh>=54){rr(L,ny,CW,nh,12,"#ffffff",LINE);T("OUR NOTES",L+14,ny+22,"800",10.5,ACC,"left",1.8);var k2;for(k2=0;ny+46+k2*24<ny+nh-8;k2++){ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(L+14,ny+46+k2*24);ctx.lineTo(R-14,ny+46+k2*24);ctx.stroke();}}
+    if(D.otd){var ow=MW("ON THIS DAY","800",10.5)+1.8*11;T("ON THIS DAY",L,816-62,"800",10.5,ACC,"left",1.8);T(D.otd,L+ow+8,816-62,"600",11.2,"#3b4160");}if(D.today){var TL=D.todayLab||"ON THE DAY",tw=MW(TL,"800",10.5)+1.8*TL.length;T(TL,L,816-45,"800",10.5,ACC,"left",1.8);T(D.today,L+tw+8,816-45,"700",11.5,INK);T(D.fine[0],L,816-30,"600",10.5,MUT);T(D.fine[1],L,816-16,"600",10.5,MUT);}else{T(D.fine[0],L,816-34,"600",10.5,MUT);T(D.fine[1],L,816-19,"600",10.5,MUT);}if(D.pg){T(D.pg,R,816-19,"800",10.5,MUT,"right");}
+    ctx.restore();
+  }
+  function pdCanvas(D,W){var cv=document.createElement("canvas");cv.width=W;cv.height=Math.round(W*816/1056);pdPaint(cv.getContext("2d"),D,W/1056);return cv;}
+  function pdPdf(pages){ /* ccPrPdf's own grammar (a JPEG laid on US Letter sideways, no library), for more than one page: pages = [[{j,w,h,m}]] */
+    var parts=[],off=[],pos=0,next=3,kids=[],plan=[],i;
+    function put(x){var a=x;if(typeof x==="string"){a=new Uint8Array(x.length);for(var q=0;q<x.length;q++)a[q]=x.charCodeAt(q)&255;}parts.push(a);pos+=a.length;}
+    function obj(n,body){off[n]=pos;put(n+" 0 obj\n"+body+"\nendobj\n");}
+    put("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    pages.forEach(function(ims){var P={pg:next++,ct:next++,im:[],ims:ims};ims.forEach(function(){P.im.push(next++);});kids.push(P.pg+" 0 R");plan.push(P);});
+    obj(1,"<< /Type /Catalog /Pages 2 0 R >>");obj(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+pages.length+" >>");
+    plan.forEach(function(P){var xo="",c="";P.ims.forEach(function(I,k){xo+="/Im"+k+" "+P.im[k]+" 0 R"+(k<P.ims.length-1?" ":"");c+=(k?" ":"")+"q "+I.m+" cm /Im"+k+" Do Q";});
+      obj(P.pg,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /XObject << "+xo+" >> >> /Contents "+P.ct+" 0 R >>");
+      obj(P.ct,"<< /Length "+c.length+" >>\nstream\n"+c+"\nendstream");
+      P.ims.forEach(function(I,k){off[P.im[k]]=pos;put(P.im[k]+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+I.w+" /Height "+I.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+I.j.length+" >>\nstream\n");put(I.j);put("\nendstream\nendobj\n");});});
+    var xr=pos,t="xref\n0 "+next+"\n0000000000 65535 f \n";for(i=1;i<next;i++)t+=("0000000000"+off[i]).slice(-10)+" 00000 n \n";
+    put(t+"trailer\n<< /Size "+next+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF\n");
+    return new Blob(parts,{type:"application/pdf"});}
+  function pdFile(Ds,cvs,fname){ /* the plan as one PDF file, made when the page is first shown so the share sheet opens inside the tap (ccPrFile's way: each page drawn in quarters, 800 to the inch; a phone that cannot do it sends the one picture of each page) */
+    function jb(c){var u=c.toDataURL("image/jpeg",0.92),b=atob(u.slice(u.indexOf(",")+1)),a=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a;}
+    function n4(v){return String(Math.round(v*10000)/10000);}
+    function plain(){try{return new File([pdPdf(cvs.map(function(c){return [{j:jb(c),w:c.width,h:c.height,m:"792 0 0 612 0 0"}];}))],fname,{type:"application/pdf"});}catch(e){return null;}}
+    try{var W=8800,H=6800,tw=4408,th=3408,S=W/1056,k=792/W,tc=document.createElement("canvas"),all=[],r,q;tc.width=tw;tc.height=th;
+      Ds.forEach(function(D){var ims=[];for(r=0;r<2;r++)for(q=0;q<2;q++){var x0=q?W-tw:0,y0=r?H-th:0;pdPaint(tc.getContext("2d"),D,S,[x0/S,y0/S]);ims.push({j:jb(tc),w:tw,h:th,m:n4(tw*k)+" 0 0 "+n4(th*k)+" "+n4(x0*k)+" "+n4((H-y0-th)*k)});}all.push(ims);});
+      tc.width=tc.height=1;
+      return new File([all.length===1?ccPrPdf(all[0]):pdPdf(all)],fname,{type:"application/pdf"});}catch(e){return plain();}}
+  /* ---- making a plan: the plan's sheet (M-A) with its three optional rows, then the Share sheet ---- */
+  var pdMem={}; /* the guest's answers for each park, kept while the app is open, so the sheet comes back as it was left */
+  function pdDefDate(pk){var td=tpToday(),h=tdHours(td,pk);return (h.c!=null&&tdNow()>=h.c)?pdAdd(td,1):td;} /* today while that park's day is still running, the next day once it has closed */
+  function pdShort(ds){return tpAsD(ds).toLocaleDateString("en-US",{weekday:"short"})+", "+pcMD(ds);}
+  function pdHasStars(pk){var id;for(id in watch)if(watch[id]&&roster[id]&&roster[id].park===pk&&rpCuratedRide(roster[id]))return true;return false;}
+  function pdHM(v){var m=/^(\d\d):(\d\d)$/.exec(String(v||""));return m?(+m[1])*60+(+m[2]):null;}
+  function pdVal(t){t=((t%1440)+1440)%1440;return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+(t%60)).slice(-2);}
+  function pdBase(){ /* the plan with nothing added: the park's rides for that date, and the list the plan starts from (the stars, or the headliners) */
+    var s=pdSt;if(!s||pdReady(s.pk,s.ds))return null;var k=s.pk+"|"+s.ds;
+    if(!s.base||s.baseK!==k){var B=pdBuild(s.pk,s.ds,{});s.base=(B&&!B.err)?B:null;s.baseK=k;}
+    return s.base;}
+  function pdRideIds(){var s=pdSt,B=pdBase();return s.rides?s.rides.slice():(B?B.defIds.slice():[]);}
+  function pdRow(lab,val,go,key,muted){return '<div style="display:flex;align-items:flex-start;gap:10px;padding:12px 2px;border-top:1px solid var(--line)"><div style="flex:1;min-width:0"><div style="font:800 var(--fs-caps)/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)">'+lab+'</div><div style="font:600 var(--fs-body)/1.4 var(--font-body);color:var(--'+(muted?'muted':'ink')+');margin-top:3px">'+val+'</div></div>'+(go?'<button type="button" data-pdv="'+key+'" style="flex:none;border:0;background:none;font:700 var(--fs-body)/1 var(--font-body);color:var(--accent);padding:14px 0 8px 12px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent">'+go+'</button>':'')+'</div>';}
+  function pdHead(t,sub,back){return '<div class="td-scrim pv-scrim"></div><div class="td-sheet pv-sheet'+(pdSt.anim?' anim':'')+'" role="dialog" aria-label="'+esc(t)+'"><div class="rc-grab"></div><div class="help-h"><div><div class="help-title">'+esc(t)+'</div><div class="pv-sub">'+esc(sub)+'</div></div><button class="help-x" type="button" '+(back?'data-pd-back':'data-pd-x')+' aria-label="Close">\u2715</button></div>';}
+  function pdRidesWord(){ /* the Rides row: whose list this is, and what the guest changed */
+    var s=pdSt,B=pdBase();if(!B)return "Your starred rides";
+    var nm={},def={},now={},add=[],cut=[];B.all.forEach(function(x){nm[x.id]=x.nm;});B.defIds.forEach(function(id){def[id]=1;});
+    if(!s.rides)return B.noStar?"No starred rides yet \u00b7 the park\u2019s "+B.defIds.length+" headliners":"Your "+B.defIds.length+" starred ride"+(B.defIds.length===1?"":"s");
+    s.rides.forEach(function(id){now[id]=1;if(!def[id])add.push(nm[id]||id);});B.defIds.forEach(function(id){if(!now[id])cut.push(nm[id]||id);});
+    return s.rides.length+" ride"+(s.rides.length===1?"":"s")+(add.length?" \u00b7 "+add.map(esc).join(", ")+" added":"")+(cut.length?" \u00b7 "+cut.map(esc).join(", ")+" left out":"");}
+  function pdMealNm(b){return b.k==="break"?"Break":(b.a<660?"Breakfast":(b.a<960?"Lunch":"Dinner"));} /* a meal is named from its time */
+  function pdSheetHTML(){
+    var s=pdSt,pk=s.pk,ds=s.ds;
+    if(s.view==="day")return pdDayHTML();if(s.view==="tw")return pdTwHTML();if(s.view==="rides")return pdRidesHTML();if(s.view==="ll")return pdLlHTML();if(s.view==="mb")return pdMbHTML();
+    var why=pdReady(pk,ds),H=tdHours(ds,pk),o=H.o,c=H.c,e0=null,i,so="",lo="",stLab="Park open",lvLab="Close";
+    function op(v,l,sel){return '<option value="'+v+'"'+(sel?' selected':'')+'>'+esc(l)+'</option>';}
+    if(o!=null&&c!=null){(H.x||[]).forEach(function(x){if(x.k==="EE"&&x.o!=null&&x.o<o&&(e0===null||x.o<e0))e0=x.o;});
+      if(s.st==="ee"&&e0===null)s.st="open";if(typeof s.st==="number"&&(s.st<=o||s.st>c-60))s.st="open";
+      var st=(s.st==="ee")?e0:(s.st==="open"?o:s.st);
+      if(typeof s.lv==="number"&&(s.lv>=c||s.lv<st+60))s.lv="close";
+      if(e0!==null)so+=op("ee","Early Entry \u00b7 "+pdClk(e0),s.st==="ee");
+      so+=op("open","Park open \u00b7 "+pdClk(o),s.st==="open");
+      for(i=Math.ceil((o+1)/30)*30;i<=c-60;i+=30)so+=op(String(i),pdClk(i),s.st===i);
+      lo+=op("close","Close \u00b7 "+pdClk(c),s.lv==="close");
+      for(i=Math.floor((c-1)/30)*30;i>=st+60;i-=30)lo+=op(String(i),pdClk(i),s.lv===i);
+      stLab=(s.st==="ee")?"Early Entry \u00b7 "+pdClk(e0):(s.st==="open"?"Park open \u00b7 "+pdClk(o):pdClk(s.st));
+      lvLab=(s.lv==="close")?"Close \u00b7 "+pdClk(c):pdClk(s.lv);}
+    else{so=op("open","Park open",true);lo=op("close","Close",true);}
+    var td=tpToday(),note="",dis=false,B=pdBase(),nm={};
+    if(why&&why!=="nohours"&&s.late){note="The record is not reachable right now. Check your connection and try again.";dis=true;}
+    else if(why==="hours"){note="Reading this day\u2019s hours\u2026";dis=true;}
+    else if(why==="nohours"){note="This park\u2019s hours for "+pdShort(ds)+" are not in the published schedule yet.";dis=true;}
+    else if(why==="history"){note="Reading the record\u2026";dis=true;}
+    if(B)B.all.forEach(function(x){nm[x.id]=x.nm;});
+    var llIds=Object.keys(s.ll).sort(function(a,b){return s.ll[a]-s.ll[b];}),
+      llV=llIds.map(function(id){return esc(nm[id]||(roster[id]||{}).name||id)+" \u00b7 "+pdClk(s.ll[id]);}).join("<br>"),
+      mbV=s.blocks.slice().sort(function(a,b){return a.a-b.a;}).map(function(b){return pdMealNm(b)+" \u00b7 "+rpRange(b.a,b.b)+(b.w?" \u00b7 "+esc(b.w):"");}).join("<br>");
+    var twV="";if(B){var wn={},twL=[];B.shows.forEach(function(x){var t9=s.shows[x.n];if(t9!=null&&x.t.indexOf(t9)>=0)twL.push([t9,esc(x.n)+" \u00b7 "+pdClk(t9)]);});twL.sort(function(a,b){return a[0]-b[0];});twL=twL.map(function(q){return q[1];});
+      B.walks.forEach(function(x){wn[x.id]=x.nm;});s.walks.forEach(function(id){if(wn[id])twL.push(esc(wn[id]));});twV=twL.join("<br>");}
+    return pdHead(pk,"Park day plan",false)+
+      '<div class="tp-fld" style="margin-top:10px"><label class="tp-fi"><span>Date</span><input type="date" id="pdDate" value="'+esc(ds)+'" min="'+td+'" max="'+pdAdd(td,PD_AHEAD)+'"></label></div>'+
+      '<div style="display:flex;gap:8px;margin-top:8px"><div class="td-fi"><span>Starting</span><b>'+esc(stLab)+'</b><select data-pdsel="st" aria-label="Starting">'+so+'</select></div>'+
+      '<div class="td-fi"><span>Leaving by</span><b>'+esc(lvLab)+'</b><select data-pdsel="lv" aria-label="Leaving by">'+lo+'</select></div></div>'+
+      '<div style="margin-top:12px">'+pdRow("Rides",pdRidesWord(),B?"Change \u203a":"","rides")+
+        pdRow("Lightning Lane times \u00b7 optional",llV||"None added",B?(llV?"Change \u203a":"Add \u203a"):"","ll",!llV)+
+        pdRow("Meals and breaks \u00b7 optional",mbV||"None added",(o!=null)?(mbV?"Change \u203a":"Add \u203a"):"","mb",!mbV)+
+        ((B&&(B.walks.length||B.shows.length))?pdRow((B.shows.length?"Shows and experiences":"Trails and walk-throughs")+" \u00b7 optional",twV||"None added",twV?"Change \u203a":"See what fits \u203a","tw",!twV):"")+'</div>'+
+      (note?'<div class="pv-why" style="min-height:0;text-wrap:balance">'+esc(note)+'</div>':'')+
+      '<button class="pw-share pv-share" type="button" data-pd-day'+(dis?' disabled style="opacity:.5"':'')+'>See your day</button>'+
+      '<button type="button" data-pd-make'+(dis?' disabled':'')+' style="display:block;width:100%;border:0;background:none;color:var(--accent);font:700 var(--fs-body)/1 var(--font-display);padding:14px 0 2px;cursor:pointer;-webkit-tap-highlight-color:transparent'+(dis?';opacity:.5':'')+'">Make the page now</button></div>';}
+  function pdRidesHTML(){ /* R-B (owner-ruled Dec 17, 2026, 1:52 PM on sheet 947): the trip day's own picker in two groups, the plan's list first, then the rest of the park, longest lines first. The change belongs to this plan; the stars are not touched */
+    var s=pdSt,B=pdBase(),on={},def={},n=0,q=String(s.q||"").trim().toLowerCase(),h="";
+    s.pick.forEach(function(id){on[id]=1;n++;});B.defIds.forEach(function(id){def[id]=1;});
+    function row(x){var hide=(q&&x.full.toLowerCase().indexOf(q)<0);return '<div class="td-rrow'+(on[x.id]?' on':'')+'" data-pdr="'+esc(x.id)+'"'+(hide?' style="display:none"':'')+'><span class="td-ck">\u2713</span><span class="nm" style="flex:1;min-width:0">'+esc(x.full)+'</span><span class="typ">'+x.typ+'m</span></div>';}
+    function lab(t){return '<div class="td-plab" style="margin:14px 2px 2px">'+t+'</div>';}
+    var a=B.all.filter(function(x){return def[x.id];}).sort(function(x,y){return (y.typ-x.typ)||x.nm.localeCompare(y.nm);}),b=B.all.filter(function(x){return !def[x.id];}).sort(function(x,y){return (y.typ-x.typ)||x.nm.localeCompare(y.nm);});
+    if(a.length)h+=lab(B.noStar?"The headliners":"Your stars")+a.map(row).join("");
+    if(b.length)h+=lab("Also in the park \u00b7 longest lines first")+b.map(row).join("");
+    return '<div class="td-scrim pv-scrim"></div><div class="td-sheet pv-sheet" role="dialog" aria-label="Rides for this plan"><div class="rc-grab"></div>'+
+      '<div class="td-ttl" style="margin-top:12px"><span class="rc-title">Rides for this plan</span><span class="td-cnt" id="pdCnt">'+n+' on the plan</span></div>'+
+      '<div class="rc-sub">'+esc(s.pk)+' \u00b7 '+pdShort(s.ds)+' \u00b7 tap to add or remove. Your stars are not changed.</div>'+
+      '<input class="td-srch" id="pdQ" type="search" placeholder="Search '+esc(s.pk)+' rides" value="'+esc(s.q||"")+'" autocomplete="off"/>'+
+      '<div class="td-colh"><span>Typical that day</span></div><div class="td-roster" style="overflow-y:auto;min-height:0;flex:1 1 auto">'+h+'</div>'+
+      '<div class="pv-why" id="pdCap" style="min-height:0;display:none">Ten rides at most on one plan. Take one away to add another.</div>'+
+      '<button class="td-done" type="button" data-pd-back id="pdDone" style="flex:none">Done \u00b7 '+n+' ride'+(n===1?'':'s')+'</button></div>';}
+  function pdLlHTML(){ /* sheet 828 (I-B, "Both look nice!", Dec 11, 2026), in the Today list's own dress (0728rz): the plan's rides, one time each on the phone's own wheel, a one-hour return window assumed and shown */
+    var s=pdSt,B=pdBase(),ids=pdRideIds(),nm={},typ={};B.all.forEach(function(x){nm[x.id]=x.full;typ[x.id]=x.typ;});
+    Object.keys(s.ll).forEach(function(id){if(ids.indexOf(id)<0)ids.push(id);});
+    ids.sort(function(a,b){return ((typ[b]||0)-(typ[a]||0))||String(nm[a]).localeCompare(String(nm[b]));});
+    var rows=ids.map(function(id){var t=s.ll[id],has=(t!=null),n9=esc(nm[id]||id),inp='<input type="time" data-pdllt="'+esc(id)+'" value="'+(has?pdVal(t):"")+'" aria-label="Lightning Lane time for '+n9+'">';
+      return '<div class="ty-llr"><div class="nm"><b>'+n9+'</b>'+(has?'<span>Return window '+rpRange(t,t+60)+'</span>':'')+'</div>'+
+        (has?'<span class="ty-llt on"><label><b>'+pdClk(t)+'</b>'+inp+'</label><button class="x" data-pdllx="'+esc(id)+'" type="button" aria-label="Remove the time" style="border:0;background:none;color:var(--muted-2);font:700 13px/1 var(--font-body);padding:8px 9px;cursor:pointer">\u2715</button></span>'
+          :'<label class="ty-llt"><b>Add time</b>'+inp+'</label>')+'</div>';}).join("");
+    return pdHead("Lightning Lane times",s.pk+" \u00b7 "+pdShort(s.ds),true)+
+      '<div class="ty-llp">Have a Lightning Lane booked in Disney\u2019s app? Add its time and the plan works around it.</div><div class="td-plab">The plan\u2019s rides</div>'+
+      '<div style="overflow-y:auto;min-height:0;flex:1 1 auto">'+rows+'</div><button class="td-psv" data-pd-back type="button" style="flex:none">Done</button></div>';}
+  function pdMbHTML(){ /* sheet 829 ("Both look nice!", Dec 11, 2026): + Meal, + Break; two times each on the phone's own wheel; where is optional, the park's table-service places suggested, the guest's own words fine */
+    var s=pdSt,CAPS='font:800 var(--fs-caps)/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2)',opts=[],id,d;
+    for(id in dineById){d=dineById[id];if(d&&d.park===s.pk&&d.n)opts.push(d.n);}(PD_EAT[s.pk]||[]).forEach(function(n9){if(opts.indexOf(n9)<0)opts.push(n9);});opts.sort();
+    function tbox(i,k,t){return '<label style="position:relative;flex:1;display:block;border:1px solid var(--line);background:var(--card-2);border-radius:var(--r-el);padding:9px 11px;cursor:pointer"><b style="font:700 var(--fs-title)/1 var(--font-display);color:var(--accent)">'+pdClk(t)+'</b><input type="time" data-pdmbt="'+i+'" data-k="'+k+'" value="'+pdVal(t)+'" aria-label="'+(k==="a"?"From":"To")+'" style="position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;border:0;margin:0;padding:0;font-size:16px"></label>';}
+    var items=s.blocks.map(function(b,i){return '<div style="padding:12px 2px;border-top:1px solid var(--line)"><div style="display:flex;align-items:center;justify-content:space-between"><span style="'+CAPS+'">'+pdMealNm(b)+'</span><button type="button" data-pdmbx="'+i+'" aria-label="Remove" style="border:0;background:none;font:700 13px/1 var(--font-body);color:var(--muted-2);padding:4px 6px;cursor:pointer">\u2715</button></div>'+
+      '<div style="display:flex;align-items:center;gap:8px;margin-top:7px">'+tbox(i,"a",b.a)+'<span style="font:600 var(--fs-small)/1 var(--font-body);color:var(--muted)">to</span>'+tbox(i,"b",b.b)+'</div>'+
+      '<input type="text" data-pdmbw="'+i+'" maxlength="40" value="'+esc(b.w||"")+'" placeholder="'+(b.k==="break"?"A note \u00b7 optional":"Where \u00b7 optional")+'"'+(b.k==="meal"&&opts.length?' list="pdPlaces"':'')+' autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;border:1px solid var(--line);background:var(--card-2);border-radius:var(--r-el);padding:9px 11px;font:600 16px/1.2 var(--font-body);color:var(--ink);outline:none;-webkit-appearance:none"></div>';}).join("");
+    var pill='border:0;font:700 var(--fs-body)/1 var(--font-body);color:var(--accent);background:var(--accent-soft);border-radius:var(--r-pill);padding:11px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent';
+    return pdHead("Meals and breaks",s.pk+" \u00b7 "+pdShort(s.ds),true)+
+      '<div class="ty-llp" style="margin-bottom:10px">Add a meal or a break and the plan keeps that time clear.</div>'+
+      '<div style="overflow-y:auto;min-height:0;flex:1 1 auto">'+items+'</div>'+(opts.length?'<datalist id="pdPlaces">'+opts.map(function(n9){return '<option value="'+esc(n9)+'">';}).join("")+'</datalist>':'')+
+      '<div style="display:flex;gap:8px;padding:13px 2px 2px;border-top:1px solid var(--line);flex:none"><button type="button" data-pdmb="meal" style="'+pill+'">+ Meal</button><button type="button" data-pdmb="break" style="'+pill+'">+ Break</button></div>'+
+      '<button class="td-psv" data-pd-back type="button" style="flex:none">Done</button></div>';}
+  function pdOpts(){var s=pdSt;return {start:s.st==="open"?null:s.st,leave:s.lv==="close"?null:s.lv,rides:s.rides,ll:s.ll,blocks:s.blocks,walks:s.walks,shows:s.shows};}
+  function pdDayHTML(){ /* sheet 937-2 ("These are really nice. Great start.", Dec 17, 2026; the Open time card "with the dots around it", 12:12 PM): the day before the page is drawn - every stop in its part of the day, and a dashed card over any stretch of the guest's day with no stop */
+    var s=pdSt,B=pdBuild(s.pk,s.ds,pdOpts());
+    if(!B||B.err)return pdHead("Your day",s.pk+" \u00b7 "+pdShort(s.ds),true)+'<div class="pv-why" style="min-height:0">The day could not be read right now. Try again in a moment.</div><button class="td-psv" data-pd-back type="button" style="flex:none">Back</button></div>';
+    var D=B.D,cols=D.cols,CAPS='font:800 var(--fs-caps)/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px',
+      ROW='display:flex;align-items:center;gap:11px;border-radius:14px;padding:11px 13px;margin-bottom:7px',NB='flex:none;width:24px;height:24px;border-radius:50%;font:800 12px/24px var(--font-display);text-align:center;',
+      NM='flex:1;min-width:0;font:700 15px/1.25 var(--font-body);color:var(--ink)',WV='font:600 13px/1 var(--font-body);color:var(--muted);white-space:nowrap',BIG='font:800 17px/1 var(--font-display);color:var(--ink)';
+    var parts=[],by={},h="",i,nW=B.walks.filter(function(x){return !x.on;}).length;
+    function nShIn(a9,b9){return B.shows.filter(function(x){return x.on==null&&x.t.some(function(t){return t>=a9&&t<=b9&&t<=B.lv;});}).length;}
+    if(B.useEE)parts.push(-1);for(i=0;i<cols.length;i++)if(cols[i].on)parts.push(i);
+    parts.forEach(function(p){by[p]=[];});
+    B.rows.forEach(function(x){var p=x.plan?x.plan.col:x.at;if(p==null||!by[p])return;by[p].push(x);});
+    function lab(p){return p<0?"Early Entry \u00b7 "+esc(D.eeCol):esc(cols[p].k.charAt(0)+cols[p].k.slice(1).toLowerCase())+" \u00b7 "+esc(cols[p].h);}
+    function stop(x){
+      if(x.blk)return '<div style="'+ROW+';box-shadow:0 0 0 1.5px var(--accent) inset"><span style="'+NM+';font-weight:800;color:var(--accent)">'+esc(x.nm)+(x.tag?' <span style="'+(x.shw?'display:block;':'')+'font:600 13px/1.25 var(--font-body);color:var(--muted)">'+esc(x.tag)+'</span>':'')+'</span><span style="'+WV+';color:var(--ink);font-weight:700">'+esc(x.plan.t)+'</span></div>';
+      var own=(x.trl||x.ll),nb='<span style="'+NB+(own?'background:var(--accent-fill);color:#fff':'background:var(--ink);color:var(--card)')+'">'+x.n+'</span>',v=x.trl?null:(x.at<0?x.ee:x.v[x.at]);
+      return '<div style="'+ROW+';background:var(--card-2)">'+nb+'<span style="'+NM+'">'+esc(x.nm)+(x.trl&&x.tag?'<span style="display:block;font:600 12.5px/1.3 var(--font-body);color:var(--muted)">'+esc(x.tag)+'</span>':'')+'</span><span style="'+WV+'">'+
+        (x.trl?'about <b style="'+BIG+'">'+x.mins+'</b> min':(x.ll?'Lightning Lane <b style="'+BIG+'">'+esc(x.ll)+'</b>':(v!=null?'typically <b style="'+BIG+'">'+v+'</b> min':'')))+'</span></div>';}
+    function isStop(x){return !x.blk&&x.n;}
+    for(i=0;i<parts.length;i++){var p=parts[i];
+      if(by[p].some(isStop)){h+='<div style="'+CAPS+'">'+lab(p)+'</div>'+by[p].filter(function(x){return x.blk||x.n;}).map(stop).join("");continue;}
+      var j=i,blk=[];while(j<parts.length&&!by[parts[j]].some(isStop)){blk=blk.concat(by[parts[j]].filter(function(x){return x.blk;}));j++;}
+      var a9=parts[i]<0?B.e0:cols[parts[i]].a,b9=parts[j-1]<0?B.o:cols[parts[j-1]].b,nmz=parts.slice(i,j).map(function(q){return q<0?"Early Entry":cols[q].k.charAt(0)+cols[q].k.slice(1).toLowerCase();});
+      h+='<div style="'+CAPS+'">'+esc(nmz.length>2?nmz[0]+" to "+nmz[nmz.length-1].toLowerCase():nmz.join(" and ").replace(/ and ([A-Z])/,function(m9,c9){return " and "+c9.toLowerCase();}))+'</div>'+
+        '<div style="border:1.5px dashed var(--accent);border-radius:16px;padding:14px 14px 13px;margin:4px 0 9px;background:color-mix(in srgb,var(--accent-fill) 7%,transparent)"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font:800 16px/1.2 var(--font-display);color:var(--ink)">Open time</b><span style="font:700 13px/1 var(--font-body);color:var(--muted)">'+esc(pdNoon(a9)+" \u2013 "+pdNoon(b9))+'</span></div>'+
+        (function(){var nS=nShIn(a9,b9),bits=[];if(nS)bits.push(nS+" show"+(nS===1?"":"s"));if(nW)bits.push(nW+" trail"+(nW===1?" or walk-through":"s and walk-throughs"));
+          return '<p style="font:500 13px/1.45 var(--font-body);color:var(--muted);margin:6px 0 '+((nW||nS)?'10px':'0')+'">No stop of yours falls here.'+(bits.length?' '+bits.join(" and ")+' fit'+((nS+nW)===1?'s':'')+'.':'')+'</p>';})()+
+        ((nW||nShIn(a9,b9))?'<button type="button" data-pdv="tw" style="border:0;background:none;padding:0;font:800 14px/1 var(--font-display);color:var(--accent);cursor:pointer;-webkit-tap-highlight-color:transparent">See what fits \u203a</button>':'')+'</div>'+blk.map(stop).join("");
+      i=j-1;}
+    var note=(B.mid&&B.mid.indexOf("Open time")!==0)?B.mid:"";
+    return pdHead("Your day",s.pk+" \u00b7 "+pdShort(s.ds)+" \u00b7 "+pdNoon(B.useEE?B.e0:B.st)+" to "+pdNoon(B.lv),true)+
+      '<div style="overflow-y:auto;min-height:0;flex:1 1 auto">'+h+(note?'<div class="pv-why" style="min-height:0;text-align:left;margin:8px 2px 0">'+esc(note)+'</div>':'')+
+      '<div style="font:500 13px/1.45 var(--font-body);color:var(--muted);margin:12px 2px 2px;text-wrap:balance">Each ride sits in the part of your day where its line is typically shortest. History, never a promise.</div></div>'+
+      '<button class="pw-share pv-share" type="button" data-pd-make style="flex:none">Make the page</button></div>';}
+  function pdTwHTML(){ /* sheets 937-3 and 938-1 ("These are really nice", Dec 17, 2026; ruled 8:58 AM: shows, parades, fireworks and night shows; trails and walk-throughs; the street performers named only): every time of the day is listed and can be picked; the ones that fall in open time are tinted; a time outside the guest's day is dimmed */
+    var s=pdSt,B=pdBuild(s.pk,s.ds,pdOpts()),n=0,h="";
+    if(!B||B.err)return pdHead("Shows and experiences",s.pk+" \u00b7 "+pdShort(s.ds),true)+'<div class="pv-why" style="min-height:0">The day could not be read right now. Try again in a moment.</div><button class="td-psv" data-pd-back type="button" style="flex:none">Back</button></div>';
+    var cols=B.D.cols,busy={},t0=B.useEE?B.e0:B.st,GRP='font:800 var(--fs-caps)/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:18px 2px 2px',
+      SUB='font:600 11px/1.3 var(--font-body);letter-spacing:0;text-transform:none;color:var(--muted-2);margin-left:6px',IT='padding:13px 0;border-bottom:1px solid var(--line)',NM='flex:1;font:800 15.5px/1.25 var(--font-display);color:var(--ink)',
+      DD='font:500 13.5px/1.4 var(--font-body);color:var(--ink);margin-top:4px',FF='font:600 12.5px/1.4 var(--font-body);color:var(--muted);margin-top:3px',CH='font:700 12.5px/1 var(--font-body);border-radius:9px;padding:8px 10px;border:0;-webkit-tap-highlight-color:transparent;';
+    B.rows.forEach(function(x){if(!x.plan&&x.n&&x.at>=0)busy[x.at]=1;if(x.trl)busy[x.at]=1;});
+    function openAt(t){var k,c9=-1;for(k=0;k<cols.length;k++)if(cols[k].on&&t>=cols[k].a&&t<cols[k].b)c9=k;return c9>=0&&!busy[c9];}
+    if(B.shows.length){var anyOpen=false,items=B.shows.map(function(x){var on=(x.on!=null);if(on)n++;
+        var chips=x.t.map(function(t){var out=(t<t0||t>B.lv),sel=(x.on===t),op=!out&&!sel&&openAt(t);if(op)anyOpen=true;
+          return '<button type="button"'+(out?' disabled':' data-pdsh="'+t+'" data-n="'+esc(x.n)+'"')+' aria-pressed="'+sel+'" style="'+CH+(sel?'background:var(--accent-fill);color:#fff;cursor:pointer':(out?'background:none;color:var(--muted-2);box-shadow:0 0 0 1px var(--line) inset;opacity:.6':(op?'background:color-mix(in srgb,var(--accent-fill) 14%,transparent);color:var(--ink);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent-fill) 45%,transparent) inset;cursor:pointer':'background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line) inset;cursor:pointer')))+'">'+pdClk(t)+'</button>';}).join("");
+        return '<div style="'+IT+'"><div style="display:flex;gap:10px;align-items:flex-start"><b style="'+NM+'">'+esc(x.n)+'</b>'+(on?'<span style="flex:none;font:800 12.5px/1 var(--font-display);border-radius:99px;padding:8px 12px;background:var(--accent-fill);color:#fff">Added \u2713</span>':'')+'</div>'+
+          '<div style="'+DD+'">'+esc(x.w)+'</div><div style="'+FF+'">About '+x.m+' min \u00b7 '+esc(x.p)+(x.s?' \u00b7 '+esc(x.s):'')+(x.some?' \u00b7 not every day':'')+(x.mv?' \u00b7 times move':'')+'</div>'+
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px">'+chips+'</div></div>';}).join("");
+      h+='<div style="'+GRP+'">Shows<span style="'+SUB+'">the times listed most often, '+esc(PD_SHOWWIN)+(B.face?' \u00b7 ticketed-night days':'')+'</span></div>'+
+        '<div style="font:500 12.5px/1.45 var(--font-body);color:var(--muted);margin:6px 2px 0">Pick a time and your rides are planned around it.'+(anyOpen?' A tinted time falls in your open time.':'')+' Times can change: check Disney\u2019s app on the day.</div>'+items;}
+    if(B.walks.length){h+='<div style="'+GRP+'">Trails and walk-throughs<span style="'+SUB+'">no line to plan around</span></div>'+B.walks.map(function(x){var o=!!x.on;if(o)n++;
+        return '<div style="'+IT+'"><div style="display:flex;gap:10px;align-items:flex-start"><b style="'+NM+'">'+esc(x.nm)+'</b>'+
+          '<button type="button" data-pdw="'+esc(x.id)+'" aria-pressed="'+o+'" style="flex:none;font:800 12.5px/1 var(--font-display);border-radius:99px;padding:8px 12px;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;'+(o?'background:var(--accent-fill);color:#fff':'background:none;color:var(--accent);box-shadow:0 0 0 1.5px var(--accent) inset')+'">'+(o?'Added \u2713':'+ Add')+'</button></div>'+
+          (x.what?'<div style="'+DD+'">'+esc(x.what)+'</div>':'')+'<div style="'+FF+'">About '+x.mins+' min'+(x.where?' \u00b7 '+esc(x.where):'')+'</div></div>';}).join("");}
+    if(B.catchN.length)h+='<div style="'+GRP+'">You may catch<span style="'+SUB+'">no need to plan these</span></div><div style="font:500 13.5px/1.5 var(--font-body);color:var(--ink);margin:8px 2px 4px">'+B.catchN.map(esc).join(" \u00b7 ")+'</div>';
+    return pdHead(B.shows.length?"Shows and experiences":"Trails and walk-throughs",s.pk+" \u00b7 "+pdShort(s.ds),true)+
+      '<div data-pd-scroll style="overflow-y:auto;min-height:0;flex:1 1 auto">'+h+'</div>'+
+      '<div class="pv-why" id="pdWCap" style="min-height:0;display:'+(s.wcap?'block':'none')+'">'+(s.wcap==="sh"?PD_MAXSH+" shows":PD_MAXW+" trails")+' at most on one plan. Take one away to add another.</div>'+
+      '<button class="td-psv" data-pd-back type="button" style="flex:none">Done'+(n?' \u00b7 '+n+' added':'')+'</button></div>';}
+  function pdSheetClose(){if(pdSt)pdMem[pdSt.pk]={ds:pdSt.ds,st:pdSt.st,lv:pdSt.lv,rides:pdSt.rides,ll:pdSt.ll,blocks:pdSt.blocks,walks:pdSt.walks,shows:pdSt.shows};if(pdEl)pdEl.innerHTML="";pdSt=null;if(pdTick){clearInterval(pdTick);pdTick=null;}document.body.classList.remove("pv-open");}
+  function pdSheetDraw(){
+    if(!pdSt)return;if(!pdEl){pdEl=document.createElement("div");pdEl.id="pdHost";document.body.appendChild(pdEl);}
+    var s=pdSt,sc0=pdEl.querySelector("[data-pd-scroll]"),top0=(sc0&&s.view===s.drawn)?sc0.scrollTop:0;s.anim=!pdEl.firstChild;pdEl.innerHTML=pdSheetHTML();s.anim=false;s.drawn=s.view;
+    if(top0){var sc1=pdEl.querySelector("[data-pd-scroll]");if(sc1)sc1.scrollTop=top0;}
+    var sh=pdEl.querySelector(".pv-sheet"),sc=pdEl.querySelector(".pv-scrim");
+    function pdOn(q,ev,f){pdEl.querySelectorAll(q).forEach(function(el){el.addEventListener(ev,function(e){f(el,e);});});}
+    function home(){ /* a list is put away: its answer goes on the plan's sheet */
+      if(s.view==="rides"){var B=pdBase(),d=B?B.defIds.slice().sort().join("|"):"";s.rides=(s.pick.slice().sort().join("|")===d)?null:s.pick.slice();s.q="";
+        if(s.rides)Object.keys(s.ll).forEach(function(id){if(s.rides.indexOf(id)<0)delete s.ll[id];});} /* a ride taken off the plan takes its Lightning Lane time with it */
+      if(s.view==="tw"){s.wcap=false;if(s.from==="day"){s.from=null;s.view="day";pdSheetDraw();return;}}
+      s.from=null;s.view=null;pdSheetDraw();}
+    pdOn("[data-pd-x]","click",pdSheetClose);sc.addEventListener("click",function(){if(s.view)home();else pdSheetClose();});pdOn("[data-pd-back]","click",home);
+    pdOn("#pdDate","change",function(el){var v=el.value,td=tpToday();if(!/^\d{4}-\d\d-\d\d$/.test(v)||v<td||v>pdAdd(td,PD_AHEAD))v=s.ds;if(v!==s.ds){s.ds=v;s.rides=null;s.shows={};}s.t0=Date.now();s.late=false;pdNeed();pdSheetDraw();}); /* another date is another day's rides: the list starts again from the stars; the times the guest typed stay */
+    pdOn("[data-pdsel]","change",function(el){var k=el.getAttribute("data-pdsel"),v=el.value;s[k]=/^\d+$/.test(v)?+v:v;pdSheetDraw();});
+    pdOn("[data-pdv]","click",function(el){var was=s.view;s.view=el.getAttribute("data-pdv");s.from=(was==="day")?"day":null;if(s.view==="rides"){s.pick=pdRideIds();s.q="";}pdSheetDraw();});
+    pdOn("[data-pd-day]","click",function(el){if(el.disabled)return;s.from=null;s.view="day";pdSheetDraw();});
+    pdOn("[data-pdsh]","click",function(el){var nm=el.getAttribute("data-n"),t=+el.getAttribute("data-pdsh");s.wcap=false;
+      if(s.shows[nm]===t)delete s.shows[nm];else if(s.shows[nm]==null&&Object.keys(s.shows).length>=PD_MAXSH)s.wcap="sh";else s.shows[nm]=t;pdSheetDraw();}); /* one time for a show; the picked time again takes it away */
+    pdOn("[data-pdw]","click",function(el){var id=el.getAttribute("data-pdw"),k=s.walks.indexOf(id);s.wcap=false;if(k>=0)s.walks.splice(k,1);else if(s.walks.length>=PD_MAXW)s.wcap=true;else s.walks.push(id);pdSheetDraw();}); /* a trail is added or taken away: for this plan only */
+    pdOn("[data-pd-make]","click",function(el){if(el.disabled)return;var o9=pdOpts(),pk=s.pk,ds=s.ds;pdSheetClose();pdMake(pk,ds,o9);});
+    /* the rides list */
+    pdOn("[data-pdr]","click",function(el){var id=el.getAttribute("data-pdr"),i=s.pick.indexOf(id),cap=pdEl.querySelector("#pdCap");
+      if(i>=0)s.pick.splice(i,1);else if(s.pick.length>=PD_MAXR){if(cap)cap.style.display="";return;}else s.pick.push(id);
+      if(cap)cap.style.display="none";el.classList.toggle("on",i<0);var n=s.pick.length;pdEl.querySelector("#pdCnt").textContent=n+" on the plan";pdEl.querySelector("#pdDone").textContent="Done \u00b7 "+n+" ride"+(n===1?"":"s");});
+    pdOn("#pdQ","input",function(el){s.q=el.value;var q=s.q.trim().toLowerCase();pdEl.querySelectorAll("[data-pdr]").forEach(function(r){r.style.display=(q&&r.textContent.toLowerCase().indexOf(q)<0)?"none":"";});});
+    /* Lightning Lane times: the wheel saves at once and the list redraws when it is put away */
+    pdOn("[data-pdllt]","change",function(el){var t=pdHM(el.value),id=el.getAttribute("data-pdllt");if(t===null)delete s.ll[id];else s.ll[id]=t;});
+    pdOn("[data-pdllt]","blur",function(){if(pdSt===s&&s.view==="ll")pdSheetDraw();});
+    pdOn("[data-pdllx]","click",function(el){delete s.ll[el.getAttribute("data-pdllx")];pdSheetDraw();});
+    /* meals and breaks */
+    pdOn("[data-pdmb]","click",function(el){var k=el.getAttribute("data-pdmb"),a=(k==="break")?900:(s.blocks.some(function(b){return b.k==="meal"&&b.a>=660&&b.a<960;})?1080:720);s.blocks.push({k:k,a:a,b:a+60,w:""});pdSheetDraw();});
+    pdOn("[data-pdmbt]","change",function(el){var b=s.blocks[+el.getAttribute("data-pdmbt")],t=pdHM(el.value);if(!b||t===null)return;if(el.getAttribute("data-k")==="a"){var len=b.b-b.a;b.a=t;b.b=t+len;}else b.b=(t>b.a)?t:b.a+60;});
+    pdOn("[data-pdmbt]","blur",function(){if(pdSt===s&&s.view==="mb")pdSheetDraw();});
+    pdOn("[data-pdmbw]","input",function(el){var b=s.blocks[+el.getAttribute("data-pdmbw")];if(b)b.w=String(el.value||"").replace(/\s+/g," ").slice(0,40);});
+    pdOn("[data-pdmbx]","click",function(el){s.blocks.splice(+el.getAttribute("data-pdmbx"),1);pdSheetDraw();});
+    sheetDragDismiss(sh,sc,function(){if(s.view)home();else pdSheetClose();});document.body.classList.add("pv-open");}
+  function pdNeed(){ /* ask for what the plan stands on; each arrival redraws the open sheet */
+    if(!pdSt)return;var mo=pdSt.ds.slice(0,7);
+    if(!tpSched[mo])tpFetchMonth(mo,function(){if(pdSt&&!pdSt.view)pdSheetDraw();});
+    if(typeof rpEnsureDigs==="function")rpEnsureDigs();if(typeof pfEnsureBase==="function")pfEnsureBase();if(typeof window.__slGo==="function")window.__slGo(null);
+    if(pdReady(pdSt.pk,pdSt.ds)&&!pdTick)pdTick=setInterval(function(){if(!pdSt)return;var w=pdReady(pdSt.pk,pdSt.ds);if(!w||w==="nohours"){clearInterval(pdTick);pdTick=null;pdSt.late=false;if(!pdSt.view)pdSheetDraw();}else if(!pdSt.late&&Date.now()-pdSt.t0>12000){pdSt.late=true;if(!pdSt.view)pdSheetDraw();}},700);}
+  function pdOpen(pk){var m=pdMem[pk],td=tpToday(),ok=m&&m.ds>=td&&m.ds<=pdAdd(td,PD_AHEAD);
+    pdSt={pk:pk,ds:ok?m.ds:pdDefDate(pk),st:ok?m.st:"open",lv:ok?m.lv:"close",rides:ok?m.rides:null,ll:ok?m.ll:{},blocks:ok?m.blocks:[],walks:(ok&&m.walks)?m.walks:[],shows:(ok&&m.shows)?m.shows:{},from:null,view:null,pick:[],q:"",t0:Date.now(),late:false};pdNeed();pdSheetDraw();}
+  function pdMake(pk,ds,opt){
+    var B=pdBuild(pk,ds,opt);if(!B||B.err){if(typeof pushToast==="function")pushToast("The plan could not be made","Try again in a moment");return;}
+    var fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    fr.then(function(){var cvs=B.pages.map(function(D){return pdCanvas(D,2112);}),file=null,made=false,fname="ridecue-park-day-plan-"+TP_P2[pk]+"-"+ds+".png",two=cvs.length>1,
+        line=B.noStar?"No starred rides yet, so this plan uses the park\u2019s headliners.":(B.plain?"Booked a Lightning Lane or a meal? Add it and the plan re-orders around it.":""); /* T-C, then Q-B: never together, the stars' line wins */
+      function prep(cv,fn){if(!made){made=true;file=pdFile(B.pages,cvs,fn);}return file;}
+      pvOpen({alts:cvs.map(function(cv,i){return {cv:cv,pdf:true,prep:prep,label:"Page "+(i+1),why:two?(line||"Both pages leave as one PDF."):""};}),fname:fname,shareTitle:"RideCue \u2014 Park day plan \u00b7 "+pk+" \u00b7 "+pdShort(ds)});
+      var host=document.getElementById("pvHost"),btn=host&&host.querySelector(".pv-share");if(!btn||!line)return;
+      if(!two){var wy=document.createElement("div");wy.className="pv-why";wy.style.cssText="min-height:0;text-wrap:balance";wy.textContent=line;btn.parentNode.insertBefore(wy,btn);}
+      var one=document.createElement("button");one.className="pv-one";one.type="button";one.textContent=B.noStar?"Star my rides":"Add to this plan";btn.parentNode.insertBefore(one,btn.nextSibling);
+      one.addEventListener("click",function(){pvClose();if(B.noStar){if(typeof wlLand==="function")wlLand(pk);}else pdOpen(pk);});});}
   function ccShareCard(){ /* the calendar cards' lifecycle verbatim: fonts.ready, the canvas, the preview sheet */
     var G=(typeof window.__ccM==="function")?window.__ccM():null,today=tpToday();if(!G||!G.verdict(G.M,ccPk,ccYM,today))return;
     var D=ccCardData(G,ccPk,ccYM,today),fr=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
@@ -11245,6 +11870,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       if(v==="cal"){rpView="cal";rpDest=null;rpPark=null;rpRide=null;rpSub=null;rcIds=null;rcPk=false;rcFoc=null;pcYM=null;pcSel=null;pcWarm=false;renderPulsePage();rpTop();return;} /* 0727s: the calendar — a look, not a make · 0727t: every arrival lands on today, sheet open */
       rpDest=v;renderPulsePage();rpTop();});}); /* board / hours / compare - the park rung asks the one question the tool needs */
     el.querySelectorAll("[data-plpk]").forEach(function(b){b.addEventListener("click",function(){ /* 0719r: the rung's answer lands you inside the tool (0714p: the door path feeds itself) */
+      if(rpDest==="pdp"){pdOpen(b.getAttribute("data-plpk"));return;} /* 0728si: the plan's sheet */
       rpPark=b.getAttribute("data-plpk");rpView="attr";rpRide=null;rcIds=null;rcFoc=null;tpEdit=false;tpNew=false;tpSel=null;tdReset();
       if(rpDest==="compare"){rpSub=null;rcPk=true;rcSel=[];rcPkA=true;rpEnsureDigs();}else{rcPk=false;rpSub=(rpDest==="hours")?"hours":"board";}
       renderPulsePage();rpTop();});});
