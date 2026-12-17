@@ -3620,7 +3620,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sg</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728sh</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -13260,7 +13260,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     why.textContent=(r.D===null)?o+".":(r.D>=5?o+" \u2014 "+r.D+" under the best it gets later.":(r.D>-5?o+" \u2014 about as low as it gets today.":o+" \u2014 "+(-r.D)+" over the best it gets later, ~"+r.bm+"m around "+rpClk(r.bt)+"."));
   }
   function tyOrdTag(row,a,b){ /* M-C (owner-ruled Wed Dec 16, 3:36 AM on sheet 899): a Lightning Lane ride wears no stripe - its number is solid and its tag is larger and spelled out */
-    var bd=row.querySelector(".td-pinb");row.classList.add("ll");
+    var bd=row.querySelector(".td-pinb");row.classList.add("ll");row.setAttribute("data-tylla",String(a)); /* 0728sh: the window's start in minutes, for the share card's slim rows - the card reads the glass, never the record */
     if(bd&&bd.firstChild&&bd.firstChild.nodeType===3){ /* 0728sd THE TAG KEEPS TO ITS COLUMN (owner glass Wed Dec 16, 2026, 11:00 AM, EPCOT: "Lightning Lane \u00b7 11:15 AM \u2013 12:15 PM" ran under the wait's NOW - a window that crosses noon names both halves of the day and is too long for one line): measured on the real page at his phone's width (393): the text column is 181 px, and even a window inside one half of the day needs 243 on one line - no readable size fits. So the tag is stacked: the name over the window, on every phone */
       var d9=row.ownerDocument,t9=bd.firstChild.nodeValue.replace("\u2013"," \u2013 "),n9=d9.createElement("span"),w9=d9.createElement("span");
       n9.className="ty-lln";n9.textContent="Lightning Lane";w9.className="ty-llw";w9.textContent=t9;bd.replaceChild(w9,bd.firstChild);bd.insertBefore(n9,w9);}
@@ -13710,7 +13710,7 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
     if(gv){m=/GO NOW \u2014 (\d+) under typical/.exec(String(gv.textContent||""));if(m)return {t:(tx.charAt(0)==="\u2191"?"\u2191 ":"")+"GO NOW \u2014 "+m[1]+" under typical",k:"go"};}
     if(gv&&/^(Under typical|Today\u2019s line is already easy) \u2014 /.test(String(gv.textContent||"")))return {t:(tx.charAt(0)==="\u2191"?"\u2191 ":"")+String(gv.textContent||"").split(" \u2014 ")[0],k:"go"}; /* 0728hj THE SEAT FOLLOWS THE SENTENCE: the freed row's first clause, in the receipt's green; the wait seat carries the wait */ /* the " \u2014 Nm right now" clause drops: the wait seat carries the wait (ONE NUMBER FAMILY) */
     if(row.querySelector(".td-nvr .td-dnc, .td-nvr .td-clc")){var s1=tx.split(".")[0].split(" \u2014 your")[0].trim();return {t:s1,k:"dn"};} /* the status sentence verbatim \u2014 cause-neutral, no return promised */
-    if(fl){var fs=fl.querySelector("span"),fb=fl.querySelector("b");if(fs&&fb)return {t:String(fs.textContent||"").trim()+" "+String(fb.textContent||"").trim(),k:"win"};}
+    if(fl&&!row.classList.contains("ord")){var fs=fl.querySelector("span"),fb=fl.querySelector("b");if(fs&&fb)return {t:String(fs.textContent||"").trim()+" "+String(fb.textContent||"").trim(),k:"win"};}
     return {t:tx.split(/\.(\s|$)/)[0].split(" \u2014 ")[0].trim(),k:""}; /* 0726z: the first clause stops at the dash too \u2014 "\u2026 from here \u2014 anyti\u2026" (owner glass MK 5:53 PM) */
   }
   var TY_CARD_LANE={anytime:"anytime",ee:"early entry",open:"from park open"}; /* 0728n: the card's row tag by the lane's room — a header rename can never reach the card; other rooms keep the lane's small word (later: the arrival clock) */
@@ -13737,8 +13737,10 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       else if(st==="CLOSED")tag=fst.t;
       else if(fl){var fs2=fl.querySelector("span"),fb2=fl.querySelector("b");tag=(fs2&&/closes/i.test(fs2.textContent)?"till ":"")+(fb2?String(fb2.textContent||"").trim():"");}
       else tag=lane||((w!==null)?"anytime":""); /* 0726z THE UNLABELED ROOM IS THE ANYTIME ROOM: with tier 1 empty the walker draws no Ride-now lane (0724l, boundary-only labels) \u2014 a row before any lane with no footer and no status is the sweep\u2019s (owner glass MK 5:53 PM: Haunted Mansion, PeopleMover untagged) */
+      var ord9=k.classList.contains("ord"),llw9=k.querySelector(".ty-llw"),lla9=k.getAttribute("data-tylla"),ll9=(ord9&&!st&&k.classList.contains("ll")&&llw9)?String(llw9.textContent||"").replace(/\s+/g," ").trim():""; /* 0728sh THE CARD SAYS WHAT THE BOARD SAYS (owner glass Wed Dec 16, 2026, 8:12 PM: "Jingle Cruise ~8:30 PM" on his card, the hidden footer's clock; ruled 8:40 PM on sheets 928-929): THE CARD READS THE GLASS (0726y) - since 0728sa an ordered row hides its footer and stands under a heading, not in a room, so the card stops printing either beside it */
+      if((ord9||D.lens==="mine")&&!st)tag=/^(\u2191 )?GO NOW/.test(String(fst.t||""))?"GO NOW":""; /* My order shows no rooms either: the old fallback word "anytime" leaves its card too */
       var f1=String(fst.t||"").split(" \u00b7 again ")[0];tag=String(tag||"").split(" \u00b7 again ")[0]; /* 0728rs: a row with two typical-low windows says its first on the card (the old card ran both into an ellipsis: "\u2013 cl\u2026") */
-      D.rows.push({seat:sn?String(sn.textContent||"").trim():"",name:tyNmCard(snm?String(snm.textContent||"").trim():""),first:f1,kind:fst.k,wait:w,tier:tier,status:st,word:(nv&&/td-(dnc|clc)/.test(cl))?String(nv.textContent||"").trim():"",lab:lab,tag:tag,lane:lane,dead:k.classList.contains("pdead")});
+      D.rows.push({ll:ll9,ll0:(ll9&&lla9!==null&&lla9!=="")?tdPnClk(+lla9):"",seat:sn?String(sn.textContent||"").trim():"",name:tyNmCard(snm?String(snm.textContent||"").trim():""),first:f1,kind:fst.k,wait:w,tier:tier,status:st,word:(nv&&/td-(dnc|clc)/.test(cl))?String(nv.textContent||"").trim():"",lab:lab,tag:tag,lane:lane,dead:k.classList.contains("pdead")});
     }
     return D;
   }
@@ -13759,6 +13761,7 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       var n=String(r.wait).replace(/m$/,""),nf=SG("900",ns),uf=SG("900",us),c=pfTcol(r.tier),uw=MW("min",uf),ls=(-ns*0.05).toFixed(1)+"px",nw=MW(n,nf,ls),g=Math.round(ns*0.06);
       T("min",xr,yb,uf,c,"right");T(n,xr-uw-g-nw,yb,nf,c,"left",ls);return uw+g+nw;}
     function sw(r){return r.word||r.status||"\u2013";}
+    function bolt(x,y,z,c){ctx.fillStyle=c;ctx.beginPath();[[13,2],[4,14],[10,14],[9,22],[18,10],[12,10]].forEach(function(q,j){var px=x+q[0]*z/24,py=y+q[1]*z/24;if(j)ctx.lineTo(px,py);else ctx.moveTo(px,py);});ctx.closePath();ctx.fill();} /* 0728sh: the Lightning Lane bolt, the deck tile's own shape */
     function word(r,xr,yb,sz){var f=SG("900",sz),t=(r.lab==="OPENS"?"opens ":"")+sw(r);T(t,xr,yb,f,r.status==="DOWN"?RED:G2,"right","1px");return MW(t,f,"1px");} /* an unseated row says its status where a wait would sit - the board's own word (DOWN, CLOSED, REFURB, or its dash); a ride that has not opened says when it opens */
     function two(s,f,mw){ /* one line where it fits, else two even ones; a clock keeps its AM or PM */
       var ws=String(s).split(" "),b=null,bw=0,j,a2,b2,m2;if(ws.length<2||MW(s,f)<=mw)return [s];
@@ -13796,22 +13799,24 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       else{nf=SG("900",96);nw=MW(sw(h),nf);T(sw(h),bx+4,y+218,nf,h.status==="DOWN"?RED:(h.lab==="OPENS"?C.ink:G2));be=bx+4+nw;
         if(h.lab==="OPENS"){T("opens",be+16,y+218,SG("900",50),"#aab6d3");be+=16+MW("opens",SG("900",50));}}
       var hs=String(h.first||"").replace(/^\u2191 /,""),hm=/(\d+) under typical/.exec(hs),deal=(h.kind==="pro"||h.kind==="go")&&hm,ms=R-be-40,sz=[42,38,34,30],hl=[],hf;
-      for(i=0;i<sz.length;i++){hf=SG("800",sz[i]);hl=deal?[hm[1]+" under","its own typical"]:(hs?two(hs,hf,ms):[]);if(hl.every(function(t){return MW(t,hf)<=ms;}))break;} /* the receipt in the callout card's sentence; with no deal, the row's own first clause */
-      hl.slice(0,2).forEach(function(t,j){fitT(t,R,y+(hl.length>1?176+j*50:204),"800",[sz[i<sz.length?i:sz.length-1]],ms,deal?kc(h):(h.kind==="go"?C.green:h.kind==="dn"?RED:BR),SG,"right");});}
+      for(i=0;i<sz.length;i++){hf=SG("800",sz[i]);hl=h.ll?["Lightning Lane",h.ll]:(deal?[hm[1]+" under","its own typical"]:(hs?two(hs,hf,ms):[]));if(hl.every(function(t){return MW(t,hf)<=ms;}))break;} /* the receipt in the callout card's sentence; with no deal, the row's own first clause */
+      hl.slice(0,2).forEach(function(t,j){fitT(t,R,y+(hl.length>1?176+j*50:204),"800",[sz[i<sz.length?i:sz.length-1]],ms,h.ll?C.accent:(deal?kc(h):(h.kind==="go"?C.green:h.kind==="dn"?RED:BR)),SG,"right");});}
     tall.forEach(function(r,j){var mid=P[(h?1:0)+j],ww,mw;
       dot(RX,mid,36,"#152a3c","rgba(234,243,242,0.62)",4);T(r.seat,RX,mid+15,SG("900",42),C.ink,"center","0px");
       ww=(r.wait!==null)?wait(r,R,mid+38,104,32):word(r,R,mid+16,44);mw=R-ww-26-X;
       fitT(r.name,X,mid+(r.first?-8:16),"900",[48,45,42,39,36],mw,C.ink);
-      if(r.first)fitT(r.first,X,mid+42,(r.kind==="pro"||r.kind==="go")?"700":"600",[31,29,27,25],mw,kc(r),IN);});
+      if(r.ll)fitT("Lightning Lane \u00b7 "+r.ll,X,mid+42,"700",[31,29,27,25],mw,C.accent,IN); /* B (owner-ruled 8:40 PM on sheet 928: "It\u2019s a cleaner look"): the line says the window, in the card\u2019s accent */
+      else if(r.first)fitT(r.first,X,mid+42,(r.kind==="pro"||r.kind==="go")?"700":"600",[31,29,27,25],mw,kc(r),IN);});
     if(seats.length||cnt){LS("3px");T("ALSO ON MY BOARD",X,ry-20,IN("800",24),"#8696ba");LS("0px");
       seats.forEach(function(q,j){var mid=ry+j*RH+RH/2,un=(q.wait===null),rw,tf=IN("600",28),tg=String(q.tag||"").replace(/^DOWN \u00b7 /,"").split(" \u2014 ")[0].replace(/^Closed for /,""),tx,tw;
         if(un&&tg.toLowerCase().indexOf(sw(q).toLowerCase())===0)tg=""; /* the word beside a status never says the status again (REFURB, refurbishment) */
         if(!un){dot(RX,mid,24,"#13273a","rgba(234,243,242,0.48)",3);T(q.seat,RX,mid+10,SG("900",28),C.ink,"center","0px");rw=wait(q,R,mid+18,54,26);}
         else{dot(RX,mid,10,q.status==="DOWN"?RED:G2);rw=word(q,R,mid+12,34);}
         tx=R-Math.max(rw,150)-22;tw=tg?MW(tg,tf):0;
+        var lw9=0;if(q.ll0&&!un){tg="";lw9=MW(q.ll0,IN("700",28));bolt(tx-lw9-32,mid-15,26,C.accent);T(q.ll0,tx,mid+10,IN("700",28),C.accent,"right");tw=lw9+32;} /* a Lightning Lane ride among the slim rows: a bolt and its start time; the name steps down before the time leaves */
         if(tg&&MW(q.name,SG("800",38))>tx-tw-22-X){tg="";tw=0;} /* A NAME KEEPS ITS SIZE: the word beside it stays only where both fit */
-        if(tg)T(tg,tx,mid+10,tf,BR,"right");
-        fitT(q.name,X,mid+13,"800",[38,35,32,29],tx-tw-(tg?22:0)-X,un?"#b4bfd9":C.ink);});
+        if(tg)T(tg,tx,mid+10,tf,tg==="GO NOW"?C.green:BR,"right");
+        fitT(q.name,X,mid+13,"800",[38,35,32,29],tx-tw-((tg||lw9)?22:0)-X,un?"#b4bfd9":C.ink);});
       if(cnt)T(cnt,X,ry+seats.length*RH+RH/2+11,IN("700",30),BR);
       y=ry+(seats.length+(cnt?1:0))*RH+12;}
     else y=ry-74+16;
