@@ -3700,7 +3700,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vs</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vt</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4956,9 +4956,15 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   function activeFilterCount(){return (f.type!=="all")+(f.cat!=="all")+(f.status!=="all")+(f.band!=="all")+(f.ll?1:0)+(f.sr?1:0)+(f.watched?1:0);}
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
 
+  /* ===== 0728vt A NAME IS FOUND HOWEVER IT IS TYPED (owner, Fri Dec 25, 2026, 5:28 PM, from the first family to open the app in the park: "She texted me and said she didn't see small world on the list"; her words in his thread, 5:37 PM: "Small world isn't coming up", "I typed it several different ways"; his own glass, 5:41 PM, "Its a small" with No matches under it: "Ahhh ok I see. Just tried it. Yes that's not good"; 5:41 PM: "But yes we should address that issue with search"). Every search box compared the typed letters with the name mark for mark (name.toLowerCase().indexOf(q)): the feed's name is "it's a small world" with quote marks and a straight apostrophe, so "its a small world" found nothing, and neither did the name typed whole on an iPhone, whose keyboard sets a curly apostrophe; 31 of the roster's 203 names carry an apostrophe and the feed sets both kinds. Now ONE FOLD (nmFold) reads both sides without their marks - no apostrophes or quote marks of either kind, no accents or trademark marks, "&" as "and", every other mark a space - and a name is a hit (nmHit) when it holds the typed words as typed, or run together, or each of them somewhere. THE CLOCK FOLDS AT ITS OWN DOOR: Live's search, Today's ride list, the plan's ride list, the profile's and Compare's lists and the meal's place all ask here. ===== */
+  function nmFold(s){s=String(s==null?"":s).replace(/[\u2122\u00ae]/g,"");try{s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e9){}
+    return s.toLowerCase().replace(/['"`\u00b4\u02bc\u2018\u2019\u201a\u201b\u201c\u201d\u201e\u2032\u2033]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();}
+  function nmHit(hay,q){var h=nmFold(hay),n=nmFold(q);if(!n||h.indexOf(n)>=0)return true; /* nothing but marks typed hides nothing */
+    if(h.replace(/ /g,"").indexOf(n.replace(/ /g,""))>=0)return true; /* "smallworld", "people mover" */
+    return n.split(" ").every(function(w){return h.indexOf(w)>=0;});} /* each typed word somewhere in the name */
   function rows(parkKey){
     var pk=parkKey==="all"?null:parkKey;
-    var q=f.search.trim().toLowerCase();
+    var q=f.search.trim(); /* 0728vt: nmHit folds both sides */
     var list=Object.keys(roster).map(function(id){return {r:roster[id],lv:liveById[id]||null};});
     list=list.filter(function(o){var r=o.r,lv=o.lv;
       if(pk&&r.park!==pk)return false;
@@ -4969,7 +4975,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       if(f.ll&&!(lv&&lv.ll))return false;
       if(f.sr&&!(lv&&lv.single!==null))return false;
       if(f.watched&&!watch[r.id])return false;
-      if(q&&r.name.toLowerCase().indexOf(q)<0)return false;
+      if(q&&!nmHit(r.name,q))return false;
       return true;});
     var s=f.sort;
     list.sort(function(a,b){
@@ -8985,7 +8991,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       var cx=tdCurve(id,wd,wds,tdFace(ds,pk),ds);all.push({id:id,nm:r.name,ty:cx?cx.cv.typ:null});} /* 0727k: the picker's typicals wear the day's face */
     all.sort(function(x,y){return x.nm.localeCompare(y.nm);});
     var q=tdQ.trim().toLowerCase();
-    var rows=all.map(function(x){var on=ids.indexOf(x.id)>=0,hide=(q&&x.nm.toLowerCase().indexOf(q)<0);
+    var rows=all.map(function(x){var on=ids.indexOf(x.id)>=0,hide=(q&&!nmHit(x.nm,q)); /* 0728vt */
       return '<div class="td-rrow'+(on?' on':'')+'" data-tdid="'+esc(x.id)+'"'+(hide?' style="display:none"':'')+'><span class="td-ck">\u2713</span><span class="nm">'+esc(x.nm)+'</span><span class="typ">'+(x.ty!==null?x.ty+'m':'\u2013')+'</span></div>';}).join("");
     var stars=all.filter(function(x){return watch[x.id]&&ids.indexOf(x.id)<0;});
     var st=stars.length?'<button class="rc-stars" data-tdstars="'+esc(stars.map(function(x){return x.id;}).join("|"))+'" type="button"><span class="fs">\u2605</span> Add your star'+(stars.length===1?'':'s')+' \u2014 '+stars.map(function(x){return esc(x.nm);}).join(" + ")+'</button>':'';
@@ -11670,8 +11676,9 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
   function pdOpenAt(B,t,m,nm){ /* a showtime is in the guest's open time when its part of the day holds no numbered stop and it stands clear of every meal, break and picked show. A show at the guest's last minute belongs to the last part (before: Luminous at a 9 PM close was never open) */
     var c=B.D.cols,k,c9=-1;for(k=0;k<c.length;k++)if(c[k].on&&t>=c[k].a&&(t<c[k].b||t===B.lv))c9=k;return c9>=0&&!B.busy[c9]&&!pdNear(B,t,m,nm);}
   function pdEatLand(pk,w){ /* 0728sz: the land of an eating place, by the park and the name the guest picked or typed - read without the trademark marks, the capitals or stray spaces; a name that is not on the list has no land */
-    var t=PD_EATLAND[pk]||{},n=String(w||"").replace(/[\u2122\u00ae]/g,"").replace(/\s+/g," ").trim().toLowerCase(),k;if(!n)return null;
-    for(k in t)if(k.replace(/[\u2122\u00ae]/g,"").toLowerCase()===n)return t[k];return null;}
+    var t=PD_EATLAND[pk]||{},n=nmFold(w),k;if(!n)return null; /* 0728vt: read through the one fold; and a place Disney names with a subtitle after a colon is the same place by the part before it (her "Regal Eagle Smokehouse", Dec 24) - the whole name first, always */
+    for(k in t)if(nmFold(k)===n)return t[k];
+    for(k in t)if(k.indexOf(":")>0&&nmFold(k.split(":")[0])===n)return t[k];return null;}
   function pdTrLand(wh){ /* a trail's place, said the way THE WALK line says a ride's: the land after a comma, a pavilion by its country */
     var w0=String(wh||""),k0;for(k0 in PD_LAND)if(PD_LAND[k0]===w0)return w0; /* 0728st: a place that is one of the lands whole is that land - "Main Street, U.S.A." was read as "U.S.A.", the part after its comma (a Main Street trail on THE WALK; found on the bench, in no glass) */
     var t=w0.split(", ").pop().replace(/ pavilion$/,"");return t==="American Adventure"?"The American Adventure":t;}
@@ -12925,10 +12932,10 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
   function pdRidesHTML(){ /* R-B (owner-ruled Dec 17, 2026, 1:52 PM on sheet 947): the trip day's own picker in two groups, the plan's list first, then the rest of the park, longest lines first. The change belongs to this plan; the stars are not touched */
     var s=pdSt,B=pdBase(),on={},def={},n=0,q=String(s.q||"").trim().toLowerCase(),h="",NH=B.nohAll||[],SH=B.shutAll||[];
     s.pick.forEach(function(id){on[id]=1;n++;});pdDefIds().forEach(function(id){def[id]=1;});
-    function row(x){var hide=(q&&x.full.toLowerCase().indexOf(q)<0);return '<div class="td-rrow'+(on[x.id]?' on':'')+'" data-pdr="'+esc(x.id)+'"'+(hide?' style="display:none"':'')+'><span class="td-ck">\u2713</span><span class="nm" style="flex:1;min-width:0">'+esc(x.full)+'</span><span class="typ">'+x.typ+'m</span></div>';}
+    function row(x){var hide=(q&&!nmHit(x.full,q));return '<div class="td-rrow'+(on[x.id]?' on':'')+'" data-pdr="'+esc(x.id)+'"'+(hide?' style="display:none"':'')+'><span class="td-ck">\u2713</span><span class="nm" style="flex:1;min-width:0">'+esc(x.full)+'</span><span class="typ">'+x.typ+'m</span></div>';}
     function lab(t){return '<div class="td-plab" style="margin:14px 2px 2px">'+t+'</div>';}
     /* 0728uu THE LIST SHOWS EVERY RIDE ON THE PLAN (owner glass of the live 0728us, Mon Dec 21, 2026, 11:45 AM, IMG_9200 and IMG_9201: "Tiana\u2019s is on the list (says not enough history to place it yet) but not in the picker. Should be ... pirates is on the day but it\u2019s listed as a refurb at the bottom ... I don\u2019t see it in the picker though, thinking any refurb should still show up but at the bottom saying it\u2019s in refurb"; A ruled 11:58 AM on sheet 1123: "yes I agree with 1123"). The list had only the rides the order can hold (B.all); a ride the builder sets aside (0728un) was on the day and could not be seen or taken off here. Now: a ride with no typical day on file is a row like the others with "no typical yet" where the minutes go; a ride closed that day is a row with the weekly read\u2019s words (or the feed\u2019s tag) and the REFURB tag - the guest\u2019s own with a box, any other with none, in a last group of their own */
-    function hide9(f){return !!(q&&f.toLowerCase().indexOf(q)<0);}
+    function hide9(f){return !!(q&&!nmHit(f,q));} /* 0728vt */
     function full9(x){return (roster[x.id]&&roster[x.id].name)||x.nm;}
     function nrow(x){var f=full9(x);return '<div class="td-rrow'+(on[x.id]?' on':'')+'" data-pdr="'+esc(x.id)+'" data-pd-notyp="1"'+(hide9(f)?' style="display:none"':'')+'><span class="td-ck">\u2713</span><span class="nm" style="flex:1;min-width:0">'+esc(f)+'</span><span class="typ" style="font-size:12.5px;font-weight:600">no typical yet</span></div>';}
     function crow(x){var f=full9(x),box=!!(on[x.id]||def[x.id]),say=x.tag?('In refurbishment'+(x.since?' since '+pcMD(x.since):'')):x.say;
@@ -12966,20 +12973,22 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     var opts=[],id,d;for(id in dineById){d=dineById[id];if(d&&d.park===pk&&d.n)opts.push(d.n);}(PD_EAT[pk]||[]).forEach(function(n9){if(opts.indexOf(n9)<0)opts.push(n9);});
     Object.keys(PD_EATKIND[pk]||{}).forEach(function(n9){if(PD_EATKIND[pk][n9]==="table"&&!opts.some(function(o9){return pdEatNorm(o9)===pdEatNorm(n9);}))opts.push(n9);}); /* 0728vo THE WHERE BOX OPENS THE PARK'S LIST: and the park's table-service places as Disney's dining page lists them (PD_EATKIND) - the live feed names only the ones with a walk-up list today, so Via Napoli or Space 220 were never offered */
     opts.sort();return opts;}
-  function pdEatNorm(n){ /* 0728vo THE WHERE BOX OPENS THE PARK'S LIST: a place's name as it is compared - without the trademark marks, the accents, the capitals or stray spaces - so "crepes" finds the cr\u00eapes */
-    n=String(n||"").replace(/[\u2122\u00ae]/g,"");try{n=n.normalize("NFD").replace(/[\u0300-\u036f]/g,"");}catch(e9){}return n.replace(/\s+/g," ").trim().toLowerCase();}
+  function pdEatNorm(n){ /* 0728vo THE WHERE BOX OPENS THE PARK'S LIST: a place's name as it is compared - without the trademark marks, the accents, the capitals or stray spaces - so "crepes" finds the cr\u00eapes. 0728vt A NAME IS FOUND HOWEVER IT IS TYPED: and without its apostrophes or other marks, by the one fold - "Woody\u2019s" as an iPhone types it is Woody's */
+    return nmFold(n);}
+  function pdEatIs(k,m,h){ /* 0728vt A NAME IS FOUND HOWEVER IT IS TYPED (owner glass Thu Dec 24, 2026, 2:23 PM: Lunch at "Regal Eagle Smokehouse", typed the day before the list existed, has no MENU square; 5:30 PM: "Ok let's bank it"): is the listed name k the place m (already folded)? h falsy - by its whole name; h truthy - by the part before a colon, where Disney's name carries a subtitle (Regal Eagle Smokehouse: Craft Drafts & Barbecue). Callers ask the whole name of every place first */
+    k=String(k);return h?(k.indexOf(":")>0&&pdEatNorm(k.split(":")[0])===m):pdEatNorm(k)===m;}
   function pdEatKind(pk,n){ /* the kind of a listed place, or "": Disney's quick-service list (PD_EAT), then the table (PD_EATKIND). A name on neither says nothing */
-    var q=PD_EAT[pk]||[],t=PD_EATKIND[pk]||{},m=pdEatNorm(n),i,k;if(!m)return "";
-    for(i=0;i<q.length;i++)if(pdEatNorm(q[i])===m)return "Quick service";
-    for(k in t)if(pdEatNorm(k)===m)return t[k]==="lounge"?"Lounge":"Table service";return "";}
+    var q=PD_EAT[pk]||[],t=PD_EATKIND[pk]||{},m=pdEatNorm(n),i,k,h;if(!m)return "";
+    for(h=0;h<2;h++){for(i=0;i<q.length;i++)if(pdEatIs(q[i],m,h))return "Quick service";
+      for(k in t)if(pdEatIs(k,m,h))return t[k]==="lounge"?"Lounge":"Table service";}return "";}
   function pdEatMenu(pk,n){ /* 0728vr THE MEAL'S CARD OPENS ITS MENU: the address of a place's menu on Disney's own site, or "" - a name the table does not know (her own words, a place only the feed names) has no link, never a guessed one */
-    var t=(PD_EATMENU.parks||{})[pk],m=pdEatNorm(n),k;if(!t||!m)return "";
-    for(k in t.p)if(pdEatNorm(k)===m)return PD_EATMENU.base+t.at+"/"+t.p[k]+"/menus/";return "";}
+    var t=(PD_EATMENU.parks||{})[pk],m=pdEatNorm(n),k,h;if(!t||!m)return "";
+    for(h=0;h<2;h++)for(k in t.p)if(pdEatIs(k,m,h))return PD_EATMENU.base+t.at+"/"+t.p[k]+"/menus/";return "";}
   function pdMenuSq(u,nm,at){ /* 0728vs GOOD TO KNOW SAYS WHERE TO EAT: ONE DOOR for the MENU square - the meal's card (0728vr) and Good to know's rows wear the same link: 44 high, a page glyph over the word, an ordinary outside link that says where it goes */
     return '<a '+at+' href="'+esc(u)+'" target="_blank" rel="noopener" aria-label="Menu for '+esc(nm)+' on Disney\u2019s site" style="flex:none;box-sizing:border-box;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0 9px;font:800 10px/1 var(--font-body);letter-spacing:.04em;text-decoration:none;-webkit-tap-highlight-color:transparent"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg><span>MENU</span></a>';}
   function pdEatCss(k){return k==="card"?'border:1px solid var(--line);border-radius:16px;background:var(--card-2);overflow:hidden':(k==="say"?'flex:1;min-width:0;font:700 16px/1.25 var(--font-body);color:var(--accent)':'display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;text-align:left;border:0;border-top:1px solid var(--line);background:none;margin:0;padding:13px 14px;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent');}
   function pdEatRow(pk,n,land,first,cur){ /* one place: its name, its land under it when the list is not standing by land, its kind, and a tick on the one the meal holds */
-    var on=!!(cur&&pdEatNorm(n)===cur),k=pdEatKind(pk,n);
+    var on=!!(cur&&(pdEatIs(n,cur,0)||pdEatIs(n,cur,1))),k=pdEatKind(pk,n);
     return '<button type="button" data-pdeat="'+esc(n)+'"'+(on?' aria-current="true"':'')+' style="'+pdEatCss("row")+(first?';border-top:0':'')+'"><span style="flex:1;min-width:0;font:700 16px/1.25 var(--font-body);color:var(--ink)">'+esc(n)+(land?'<span style="display:block;font:600 13px/1.2 var(--font-body);color:var(--muted);margin-top:3px">'+esc(land)+'</span>':'')+'</span>'+
       (k?'<span style="flex:none;font:600 13px/1 var(--font-body);color:var(--muted)">'+k+'</span>':'')+
       (on?'<span aria-hidden="true" style="flex:none;color:var(--accent);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':'')+'</button>';}
@@ -13187,7 +13196,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     function ordTap(el){var id=el.getAttribute("data-pdop"),i;s.op=s.op||[];i=s.op.indexOf(id);if(i>=0)s.op.splice(i,1);else s.op.push(id);pdSheetDraw();}
     pdOn("[data-pdop]","click",ordTap);pdOn("[data-pdop]","keydown",function(el,e){if(e.key==="Enter"||e.key===" "){e.preventDefault();ordTap(el);}});
     pdOn("[data-pd-ordclr]","click",function(){s.op=[];pdSheetDraw();});
-    pdOn("#pdQ","input",function(el){s.q=el.value;var q=s.q.trim().toLowerCase();pdEl.querySelectorAll(".td-roster .td-rrow").forEach(function(r){r.style.display=(q&&r.textContent.toLowerCase().indexOf(q)<0)?"none":"";});});
+    pdOn("#pdQ","input",function(el){s.q=el.value;var q=s.q.trim().toLowerCase();pdEl.querySelectorAll(".td-roster .td-rrow").forEach(function(r){r.style.display=(q&&!nmHit(r.textContent,q))?"none":""; /* 0728vt */});});
     /* Lightning Lane times: the wheel saves at once and the list redraws when it is put away */
     pdOn("[data-pdllt]","change",function(el){var t=pdHM(el.value),id=el.getAttribute("data-pdllt");if(t===null)delete s.ll[id];else s.ll[id]=t;});
     pdOn("[data-pdllt]","blur",function(){if(pdSt===s&&s.view==="ll")pdSheetDraw();});
@@ -13312,8 +13321,8 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       [].forEach.call(w.querySelectorAll("[data-gk-all]"),function(b){b.addEventListener("click",function(){gkOpen=!gkOpen;draw();});});gkWireB();["eat","dse","dss"].forEach(function(c9){gkWireE(w,c9);});}
     function gkWireB(){[].forEach.call(w.querySelectorAll("[data-gk-b]"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-gk-b"),sec=w.querySelector("[data-gk-built]");gkBOn[k]=!gkBOn[k];if(sec){sec.outerHTML=gkBuiltHTML(gkPark());gkWireB();}});});} /* 0728tt D-A: the chapter alone is redrawn, so nothing above the row can move */
     wire();gkLit(0);}
-  /* ===== 0728tp GOOD TO KNOW COMES WITH THE PLAN (owner, Fri Dec 18, 2026, 9:52 PM: "it could possibly come up with your park day plan ... bundled with that park too ... And also all the blog info if that could have a door too"; B-A ruled 10:06 PM on sheet 1018). THE DATED ITEMS are the weekly facts check's, as read Mon Dec 14, 2026 (canonical file good-to-know-dated-1.json, deep-equal to GK_N): each wears where it was read (Disney - on Disney's own pages; Blogs - reported by blogs) and the chapters say the day of the read. HISTORY, NEVER A PROMISE: an item is shown until its last day has passed; a closure not yet begun is Coming, one begun is Closed now - the tense follows the date. ON A PLAN'S OWN PAGE the chapter says only what touches that plan: its rides' heights (the kept height read, never asked for here - the chips have one home, the page), and the items standing at its park on its date. ===== */
-  var GK_N={"read":"2026-12-21","src":"the weekly facts check of Mon Dec 21, 2026 (Weekly-Facts-Check-Dec-21-Report.md)","items":[["Magic Kingdom","closed","Walt Disney's Carousel of Progress",null,null,"Back late spring 2027, no date","Disney"],["Magic Kingdom","closed","Astro Orbiter","2027-01-05","2027-01-07","Jan 5 \u2013 7, 2027","Blogs"],["Magic Kingdom","closed","Pirates of the Caribbean","2027-01-11",null,"From Jan 11, 2027 \u00b7 back near the end of the year, no date","Disney"],["Magic Kingdom","new","Jungle Cruise",null,"2027-01-04","Jingle Cruise, its holiday overlay \u00b7 last day reported Jan 4, 2027","Blogs"],["EPCOT","new","Living with the Land",null,"2027-01-06","Glimmering Greenhouses, its holiday overlay \u00b7 through Jan 6, 2027","Disney"],["EPCOT","new","Candlelight Processional","2026-11-27","2026-12-30","Nightly through Dec 30","Disney"],["Animal Kingdom","new","Kilimanjaro Safaris: Twilight Tales","2026-12-20","2027-01-03","Dec 20, 2026 \u2013 Jan 3, 2027","Disney"]]};
+  /* ===== 0728tp GOOD TO KNOW COMES WITH THE PLAN (owner, Fri Dec 18, 2026, 9:52 PM: "it could possibly come up with your park day plan ... bundled with that park too ... And also all the blog info if that could have a door too"; B-A ruled 10:06 PM on sheet 1018). THE DATED ITEMS are the weekly facts check's, as read Mon Dec 14, 2026 (canonical file good-to-know-dated-1.json, deep-equal to GK_N; since 0728vt good-to-know-dated-3.json): each wears where it was read (Disney - on Disney's own pages; Blogs - reported by blogs) and the chapters say the day of the read. HISTORY, NEVER A PROMISE: an item is shown until its last day has passed; a closure not yet begun is Coming, one begun is Closed now - the tense follows the date. ON A PLAN'S OWN PAGE the chapter says only what touches that plan: its rides' heights (the kept height read, never asked for here - the chips have one home, the page), and the items standing at its park on its date. ===== */
+  var GK_N={"read":"2026-12-21","src":"the weekly facts check of Mon Dec 21, 2026 (Weekly-Facts-Check-Dec-21-Report.md)","items":[["Magic Kingdom","closed","Walt Disney's Carousel of Progress",null,null,"Back late spring 2027, no date","Disney"],["Magic Kingdom","closed","Astro Orbiter","2027-01-05","2027-01-07","Jan 5 \u2013 7, 2027","Blogs"],["Magic Kingdom","closed","Pirates of the Caribbean","2027-01-11",null,"From Jan 11, 2027 \u00b7 back near the end of the year, no date","Disney"],["Magic Kingdom","new","Jungle Cruise",null,"2027-01-04","Jingle Cruise, its holiday overlay \u00b7 last day reported Jan 4, 2027","Blogs"],["EPCOT","new","Living with the Land",null,"2027-01-06","Glimmering Greenhouses, its holiday overlay \u00b7 through Jan 6, 2027","Disney"],["EPCOT","new","Candlelight Processional","2026-11-27","2026-12-30","Nightly through Dec 30","Disney"],["Animal Kingdom","new","Kilimanjaro Safaris: Twilight Tales","2026-12-20","2027-01-30","Nightly through Jan 3 \u00b7 then Fri and Sat through Jan 30, 2027","Disney","2026-12-24"]]};
   var GK_AKA={jinglecruise:"junglecruise"},gkFrom=null,gkMore=false; /* a seasonal name for a ride Disney's height page lists under its own; gkFrom - the plan the page was entered from */
   function gkNz(n){n=String(n).toLowerCase().replace(/[^a-z0-9]/g,"");return n.indexOf("the")===0?n.slice(3):n;}
   function gkRowOf(pk,name){var z=gkNz(name),rows=GK_H.parks[pk]||[],i,t;z=GK_AKA[z]||z; /* a ride of the app's, found on Disney's height page by its name */
@@ -13350,7 +13359,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     if(T&&code)T.events.forEach(function(e){var w;if(e.park!==code||GK_EVT.indexOf(e.type)<0||seen[gkNz(e.name)])return;w=pcEvWin(e.id,ds);if(!w)return;
       if(on?(w.from>ds||(w.select&&!gkNightOn(e,ds))):w.from>lim)return;
       o.push({k:"new",nm:(window.__pwFestN||{})[e.id]||e.name,say:gkEvSay(e,w,ds,on),src:gkTag(w.src),now:w.from<=ds,f:w.from,rd:T.asOf});}); /* 0728ts: a festival goes by the calendar's own short name (ONE VOCABULARY) */
-    GK_N.items.forEach(function(r){if(r[0]===pk&&r[1]==="new"&&(!r[4]||r[4]>=ds)&&(!on||!r[3]||r[3]<=ds))o.push({k:"new",nm:r[2],say:r[5],src:r[6],now:!r[3]||r[3]<=ds,f:r[3]||"",rd:GK_N.read});});
+    GK_N.items.forEach(function(r){if(r[0]===pk&&r[1]==="new"&&(!r[4]||r[4]>=ds)&&(!on||!r[3]||r[3]<=ds))o.push({k:"new",nm:r[2],say:r[5],src:r[6],now:!r[3]||r[3]<=ds,f:r[3]||"",rd:r[7]||GK_N.read});}); /* 0728vt: an item read again after the weekly read wears its own day (Twilight Tales, Dec 24) - LABELS STATE THEIR MEASURE */
     GK_S.items.forEach(function(r){if(r[0]===pk&&(r[3]?r[3]>=ds:ds<=old)&&(!on||((!r[2]||r[2]<=ds)&&!(r[6]&&pcEv(r[6])&&gkNightOn(pcEv(r[6]),ds)))))o.push({k:"new",nm:r[1],say:r[4],src:r[5],now:!r[2]||r[2]<=ds,f:r[2]||"",rd:GK_S.read});});
     return o;}
   function gkLeg(L){var s={},o=[];L.forEach(function(x){s[x.src]=1;});if(s.Disney)o.push('<b style="font-weight:800">Disney</b>: on Disney\u2019s own pages.');if(s.Blogs)o.push('<b style="font-weight:800">Blogs</b>: reported by blogs, not on Disney\u2019s pages.');if(s["One blog"])o.push('<b style="font-weight:800">One blog</b>: a single report.');return o.length?" "+o.join(" "):"";} /* THE LEGEND NAMES only what the chapter shows */
@@ -13853,7 +13862,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       if(rcSel.length<2)return;rcIds=rcSel.slice();rcPk=false;rcFoc=null;renderPulsePage();rpTop();});
     var rcq=el.querySelector(".rc-srch");if(rcq)rcq.addEventListener("input",function(){ /* in-place filter \u2014 no re-render, no caret loss */
       var q=rcq.value.trim().toLowerCase();
-      el.querySelectorAll(".rc-rrow").forEach(function(rw){rw.style.display=(!q||(rw.querySelector(".nm")||rw).textContent.toLowerCase().indexOf(q)>=0)?"":"none";}); /* 0728vp THE PLAN'S PICKERS WEAR THE LISTS' DRESS: the search reads a ride's name (its number and its minutes are not what she types), and a group with no row left steps aside with its heading */
+      el.querySelectorAll(".rc-rrow").forEach(function(rw){rw.style.display=(!q||nmHit((rw.querySelector(".nm")||rw).textContent,q))?"":"none"; /* 0728vt */}); /* 0728vp THE PLAN'S PICKERS WEAR THE LISTS' DRESS: the search reads a ride's name (its number and its minutes are not what she types), and a group with no row left steps aside with its heading */
       el.querySelectorAll("[data-rcgrp]").forEach(function(g){var any=false;g.querySelectorAll(".rc-rrow").forEach(function(rw){if(rw.style.display!=="none")any=true;});g.style.display=any?"":"none";});});
     el.querySelectorAll("[data-rcfoc]").forEach(function(b){b.addEventListener("click",function(){ /* tap-a-chip \u2014 tap again releases */
       var id=b.getAttribute("data-rcfoc");rcFoc=(rcFoc===id)?null:id;renderPulsePage();});});
@@ -13926,7 +13935,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       b.getAttribute("data-tdstars").split("|").forEach(function(rid){tdAdd(t2.id,tpOpen,rid);});renderPulsePage();});});
     var tdq=el.querySelector(".td-srch");if(tdq)tdq.addEventListener("input",function(){ /* in-place filter — no re-render, no caret loss; tdQ survives row-tap repaints */
       tdQ=tdq.value;var q2=tdQ.trim().toLowerCase();
-      el.querySelectorAll(".td-rrow").forEach(function(rw){rw.style.display=(!q2||rw.textContent.toLowerCase().indexOf(q2)>=0)?"":"none";});});
+      el.querySelectorAll(".td-rrow").forEach(function(rw){rw.style.display=(!q2||nmHit(rw.textContent,q2))?"":"none"; /* 0728vt */});});
     var tdd=el.querySelector(".td-done");if(tdd)tdd.addEventListener("click",function(){tdPk=false;renderPulsePage();});
     el.querySelectorAll("[data-tdpd]").forEach(function(b){b.addEventListener("click",function(){ /* 0715g: every slot is a pin door - tap unpinned opens the picker, tap pinned reopens to edit */
       var t2=tpCurTrip();if(!t2||!tpOpen)return;var rid=b.getAttribute("data-tdpd");
@@ -16231,7 +16240,7 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       b.getAttribute("data-tdstars").split("|").forEach(function(rid){tyRAdd(tid,ds,rid);});renderTodayPage();});});
     var tdq=el.querySelector(".td-srch");if(tdq)tdq.addEventListener("input",function(){
       tdQ=tdq.value;var q2=tdQ.trim().toLowerCase();
-      el.querySelectorAll(".td-rrow").forEach(function(rw){rw.style.display=(!q2||rw.textContent.toLowerCase().indexOf(q2)>=0)?"":"none";});});
+      el.querySelectorAll(".td-rrow").forEach(function(rw){rw.style.display=(!q2||nmHit(rw.textContent,q2))?"":"none"; /* 0728vt */});});
     var tdd=el.querySelector(".td-done");if(tdd)tdd.addEventListener("click",function(){tdPk=false;renderTodayPage();});
     el.querySelectorAll("[data-tdpd]").forEach(function(b){rcPress(b,function(){ /* 0728ri: the one binder - the tick, the grip and a badge's \u2715 keep their own taps */
       var rid=b.getAttribute("data-tdpd");
