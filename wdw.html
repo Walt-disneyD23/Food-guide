@@ -145,7 +145,11 @@
   .pt-tabs{display:flex;gap:6px;margin:8px 0 0}
   .pt-tabs:empty{display:none}
   .pt-tab{flex:1 1 0;min-width:0;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:var(--r-tile);padding:7px 0 8px;box-shadow:var(--shadow-sm);font:700 var(--fs-small) var(--font-body);color:var(--ink);cursor:pointer;line-height:1.1;-webkit-tap-highlight-color:transparent}
-  .pt-tab b{display:block;font:700 var(--fs-title) var(--font-display);margin-top:2px;color:var(--muted)}
+  .pt-tab b{display:block;font:700 var(--fs-title) var(--font-display);margin-top:4px;color:var(--muted)}
+  /* 0728vu THE PARK TABS WEAR A RING AND THEIR NAMES (owner glass Fri Dec 25, 2026, 5:40 PM, Live with the All tab circled, after the first family in the park could not find a ride: "Wonder if these should be dressed differently. Ringed?"; D on sheet 1224, 6:26 PM: "I agree. I'm leaning D as well."): each park you are not on wears an indigo ring and an indigo name - the app's colour for what can be tapped - and the names are spelled out, where MK, HS and AK were codes to a first-time guest. Two lines of name over the number; a one-line name (EPCOT) sits in the middle of the two. The type gives way on a narrow phone so Hollywood keeps inside its tab. THE MOCK'S BYTES ARE THE SPEC OF THE DRESS (sheet 1224 D: 11.5px/1.12, 8px above and below, 4px over the number, 1.5px ring, no shadow). */
+  .pt-tab{padding:8px 0}
+  .pt-tab .pt-n{display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.24em;font-size:min(11.5px,2.8vw);line-height:1.12}
+  .pt-tab:not(.on){border:1.5px solid var(--accent);box-shadow:none;color:var(--accent)}
   .pt-tab b.short{color:var(--short)}.pt-tab b.medium{color:var(--medium)}.pt-tab b.long{color:var(--long)}.pt-tab b.packed{color:var(--packed)} /* C-1: the average wears its band; the number is printed, so the colour never carries alone */
   .pt-tab.on{background:linear-gradient(135deg,var(--pwh-bg),var(--pwh-bg2));border-color:var(--pwh-bg);color:#fff}
   .pt-tab.on b{color:#fff}
@@ -3700,7 +3704,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vt</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vu</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -14144,7 +14148,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
   }
 
   /* 0728gd THE PARKS GET TABS. `expanded` is the selected park (null = All); ptGo is its sole writer. Callouts, Hot Lines and Up Next follow the tab and take their own chip picks back on All (ptHold). The tab is saved but never read at boot: the app reopens on All (R-2; R-1 is one line in the boot path). One scroll per navigation: to the top, no glide. */
-  var ptHold=null,PT_LAB={"Magic Kingdom":"MK","EPCOT":"EPCOT","Hollywood Studios":"HS","Animal Kingdom":"AK"};
+  var ptHold=null,PT_LAB={"Magic Kingdom":"MK","EPCOT":"EPCOT","Hollywood Studios":"HS","Animal Kingdom":"AK"},PT_FULL={"Magic Kingdom":"Magic<br>Kingdom","EPCOT":"EPCOT","Hollywood Studios":"Hollywood<br>Studios","Animal Kingdom":"Animal<br>Kingdom"}; /* 0728vu THE PARK TABS WEAR A RING AND THEIR NAMES: the tabs' own words - each park's name whole, broken where its two lines break (markup of ours, never the feed's). PT_LAB keeps the short codes for the lines that still wear them */
   function ptNm(k){return (expanded&&k===expanded)?" \u00b7 "+esc(PT_LAB[k]||k):"";}
   function ptGo(k){
     k=(k&&k!=="all"&&bannerEls[k])?k:null;
@@ -14158,10 +14162,10 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
   }
   function ptSync(){
     var el=$("ptTabs");if(!el)return;
-    var its=[["all","All"]],i,h="";for(i=0;i<PARK_DEF.length;i++)its.push([PARK_DEF[i].key,PT_LAB[PARK_DEF[i].key]||PARK_DEF[i].key]);
+    var its=[["all","All<br>parks"]],i,h="";for(i=0;i<PARK_DEF.length;i++)its.push([PARK_DEF[i].key,PT_FULL[PARK_DEF[i].key]||esc(PARK_DEF[i].key)]); /* 0728vu: the names whole */
     for(i=0;i<its.length;i++){var k=its[i][0],st=null,on=(k==="all")?!expanded:(expanded===k);try{st=bannerStats(k);}catch(_){}
       var v=(st&&st.headAvg!==null&&st.headAvg!==undefined&&(k==="all"||st.isOpen===true))?st.headAvg:null; /* the row tile’s rule: a closed park prints the dash */
-      h+='<button type="button" role="tab" class="pt-tab'+(on?' on':'')+'" aria-selected="'+(on?'true':'false')+'" data-pt="'+esc(k)+'">'+esc(its[i][1])+'<b'+(v!==null?' class="'+tierOfWait(v)+'"':'')+'>'+(v!==null?v+'m':'\u2013')+'</b></button>';}
+      h+='<button type="button" role="tab" class="pt-tab'+(on?' on':'')+'" aria-selected="'+(on?'true':'false')+'" data-pt="'+esc(k)+'"><span class="pt-n"><span>'+its[i][1]+'</span></span><b'+(v!==null?' class="'+tierOfWait(v)+'"':'')+'>'+(v!==null?v+'m':'\u2013')+'</b></button>';}
     if(el.__h!==h){el.innerHTML=h;el.__h=h;}
     document.body.classList.toggle("pt-park",!!expanded);
   }
