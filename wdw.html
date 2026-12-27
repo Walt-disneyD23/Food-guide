@@ -3681,7 +3681,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     <div class="g2-kv"><span class="k">Just reopened</span><span><span class="td-brg gv">GO NOW — 16 under typical.</span><span class="td-re"> Just reopened.</span> A deal on a ride that has just come back up says that too.</span></div>
     <div class="g2-kv"><span class="k">No history</span><span><i>No later history to compare — go by the line.</i></span></div>
     <div class="set-lab">What else you’ll see</div>
-    <div class="g2-card"><div class="td-lane"><span>A busy or a quiet day</span><b>right now</b></div><div class="g2-body"><b>The line under the park’s name.</b> <i>Lines here are running about 60% longer than usual right now.</i> This park’s headliners against each one’s recent history for this half-hour. It says nothing on a usual day.</div></div>
+    <div class="g2-card"><div class="td-lane"><span>A busy or a quiet day</span><b>right now</b></div><div class="g2-body"><b>The line under the park’s name.</b> <i>Lines here are running about 60% longer than an ordinary day right now.</i> This park’s headliners against each one’s recent history for this half-hour. It says nothing on a usual day.</div></div>
     <div class="g2-card"><div class="td-lane"><span>No deals right now</span><b>best of what is left</b></div><div class="g2-body"><b>Everything left is running above what it typically drops to later today.</b> A good time for a meal, a show or a break. The order still stands — the choice is yours.</div></div>
     <div class="g2-card"><div class="td-lane"><span>First, at the open</span><b>from typical waits</b></div><div class="g2-body"><b>Before the gates.</b> Ordered from typical waits; it goes live when the rides open. A ride that won’t be open yet when you could reach it is held back.</div></div>
     <div class="g2-card"><div class="td-lane"><span>Lightning Lane</span><b>your own time</b></div><div class="g2-body"><b>Have one booked in Disney’s app?</b> Tap <b>Lightning Lane</b> up top and add its time. The board seats that ride by its time and fits the others around it: <i>Your Lightning Lane. The rides above fit before your window.</i> When its window opens, or it’s time to walk over, its number pulses.</div></div>
@@ -3749,7 +3749,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wg</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wi</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5566,7 +5566,8 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var prevT=el.querySelector("#rdTdList"),wasT=!!(prevT&&prevT.style.display!=="none");
     var lead9=(typeof rcPaceSay==="function")?rcPaceSay("all",1):"",ld9=document.getElementById("rdPaceLead");
     if(!ld9&&el.parentNode){ld9=document.createElement("div");ld9.id="rdPaceLead";ld9.style.cssText="font:700 18px/1.32 var(--font-display);color:#fff;margin:14px 2px 6px;text-wrap:balance;text-align:left;position:relative;z-index:1";el.parentNode.insertBefore(ld9,el);}
-    if(ld9){ld9.innerHTML=lead9;ld9.hidden=!lead9;}
+    var dt9=(lead9&&typeof rcDateSay==="function")?rcDateSay():""; /* 0728wi (sheet 1264 H-A): the headline stays the one sentence; in Christmas week a smaller line under it says how the day sits against its own date */
+    if(ld9){ld9.innerHTML=lead9+(dt9?'<div class="rd-pdate" style="font:600 15px/1.35 var(--font-body,inherit);color:rgba(255,255,255,.78);margin-top:6px">'+dt9+'</div>':"");ld9.hidden=!lead9;}
     var h=dn?dn.door+dn.list:"";
     h+=[rdLtgClause(),rdPulseClause()].filter(Boolean).join("");
     var tn9=rdTonightClause()||"",fs9=rdFestClause()||"",sw9=rdShowClause()||"",ot9=rdOtdClause()||"",td9=tn9+fs9+sw9+ot9,tg9=[];
@@ -6297,7 +6298,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var anyOpen=scopeParks.some(function(k){return isOpenNow(parkInfo[k])!==false;});
     if(!anyOpen)return {state:"closed"}; /* 0711c: closed outranks nobase — observation beats missing math */
     if(!pfBase)return {state:"nobase"};
-    var bkey=String(Math.floor(pfEtMin()/30)),eligible=0,go=[],rough=[],faces={},pool=pfPoolBasis(scopeParks);scopeParks.forEach(function(k){faces[k]=tdFaceNow(k);}); /* 0727k: one face per park per render; the basis names the pools (b-A) */
+    var bkey=String(Math.floor(pfEtMin()/30)),eligible=0,go=[],rough=[],faces={},pool=pfPoolBasis(scopeParks);scopeParks.forEach(function(k){faces[k]=tdFaceNow(k);});var pc9={},pcUp9=0;scopeParks.forEach(function(k){var x9=(typeof rcPaceRead==="function")?rcPaceRead(k):null,r9=(x9&&x9.b>0)?x9.a/x9.b:1;pc9[k]=(Math.round((r9-1)*10)*10>=20)?Math.min(2.5,r9):1;if(pc9[k]>1)pcUp9=1;}); /* 0727k: one face per park per render; the basis names the pools (b-A) */
     Object.keys(pfBase.rides).forEach(function(id){
       var r=roster[id];if(!r)return;
       if(scope!=="all"&&r.park!==scope)return;
@@ -6305,9 +6306,9 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       var lv=liveById[id];if(!lv||lv.status!=="OPERATING"||typeof lv.wait!=="number")return;
       var L=tdLadder(id,bkey,faces[r.park]||null),arr=L.arr;if(!arr||arr.length<10)return; /* 0727k THE LADDER NEVER ENDS ON SILENCE: this season's party pool → last season's → ordinary, per ride x bucket, by the park's face tonight */ /* 0726v ONE FLOOR (owner-ruled A, Sep 1; Aug 31 10:29 PM EPCOT: the row said "no wait history", the receipt said "20 under typical" - same half-hour slot, two floors): the Pulse asks the walker's question at the walker's bar, 10 days in the bucket (rpCurveOf's floor, crowned by the Aug 26 pool study). The receipt goes quiet wherever the board says no history; the crown cannot elect from a band the board will not show. */
       eligible++;
-      var q=pfQuartiles(arr),w=lv.wait,typ=Math.round(q.med);
-      if(w<=q.p25-5&&q.med>=20&&w<=0.65*q.med)go.push({id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",w:w,typ:typ,delta:typ-w,tier:tierOf(lv),park:r.park,kind:"go",rung:L.rung,sn:L.sn,bw:pfRideBasis(r.park,L)});
-      else if(w>=q.p75+5&&w>=25&&w>=1.4*q.med)rough.push({id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",w:w,typ:typ,delta:w-typ,tier:tierOf(lv),park:r.park,kind:"rough",rung:L.rung,sn:L.sn,bw:pfRideBasis(r.park,L)});
+      var q=pfQuartiles(arr),w=lv.wait,typ=Math.round(q.med),k9=pc9[r.park]||1; /* 0728wh ROUGH HAS TO STAND OUT EVEN FOR TODAY (sheet 1260 A, owner Dec 27 1:23 PM "A looks good to me"): when a park's own line says its lines run longer (rcPaceRead, 20% and up - the same reading and the same doorstep as the Today board's sentence), ROUGH is judged against that park's typical lifted by the day's pace, so the label is not on every ride of a packed day. Only a long day moves the bar (measured on 813 days: moving it on a quiet day takes 10 of 12 Go nows away); GO NOW is not touched - a deal is a ride well under its own typical. The row's words and figures are unchanged: typ and delta are against the ordinary typical */
+      if((w<=q.p25-5&&q.med>=20&&w<=0.65*q.med)||(k9>1&&w<=q.p25*k9-5&&q.med*k9>=20&&w<=0.65*q.med*k9&&w<=q.med-10))go.push( /* 0728wi A DEAL ON A LONG DAY (sheet 1262 G-A, owner Dec 27, 2:52 PM "Sounds like GA is the one"; his bar, 2:47 PM: "only when there's a great deal. I don't want It firing too often or it will just be noise"): the gate as it always was, OR, in a park whose own line says its lines run longer, the same gate lifted by the day's pace AND the ride at least 10 under its own typical. Measured on 813 days, in parks running long: the old gate fired on 1 park-moment in 12; this one on about 1 in 6, and going then beat waiting 81% of the time (the old gate on an ordinary day: 78%). Every deal the old gate names is still named; the row's words and figures do not change. The Worker's push twins this in v3.47 (ONE MEANING FOR GO NOW) */{id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",w:w,typ:typ,delta:typ-w,tier:tierOf(lv),park:r.park,kind:"go",rung:L.rung,sn:L.sn,bw:pfRideBasis(r.park,L)});
+      else if(w>=q.p75*k9+5&&w>=25&&w>=1.4*q.med*k9)rough.push({id:id,nm:r.name,pk:BANNER_MONO[r.park]||"",w:w,typ:typ,delta:w-typ,tier:tierOf(lv),park:r.park,kind:"rough",rung:L.rung,sn:L.sn,bw:pfRideBasis(r.park,L)});
     });
     var res=[],now=Date.now();
     for(var i=pfReopens.length-1;i>=0&&res.length<2;i--){var e=pfReopens[i];
@@ -6326,7 +6327,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var capped=false; /* 0711i: owner uncapped ALL after a week of real feeds — the dedicated page absorbs the scroll and rank keeps the headline on top. Rope-drop peak was 10 on Jul 11; observe the honest maximum during the trip, re-cap from evidence if it sprawls. REVERT: capped=scope==="all" (the 0711c overview cap; tail + capped-basis lines reawaken untouched). */
     var shown=(capped?go.slice(0,3).concat(rough.slice(0,3)):go.concat(rough)).sort(function(a,b){return b.delta-a.delta;});
     return {state:((res.length+shown.length)?"cards":(eligible===0?"thin":"quiet")), /* cards outrank thin: a reopen is observation, not baseline math */
-      cards:res.concat(shown),moreN:earned-shown.length,days:pfBase.days,pool:pool};
+      cards:res.concat(shown),moreN:earned-shown.length,days:pfBase.days,pool:pool,paced:pcUp9};
   }
   function pfLead(m){ /* 0728lv THE DEAL LEADS (owner-ruled C-B Tue Nov 10, 2026, 3:43 PM: "I like your leans"): Callouts' one big card is the best deal - the first GO NOW in the model's own order (a comeback at a GO wait counts: it wears both words) - else the model's first card. The board's job is which ride to hit; a deal is the card a guest acts on. One door: the chapter's hero and the page hero's Callouts line both ask it, so the line and the card beneath it can never disagree (0719u). */
     var c=(m&&m.cards)||[],i;for(i=0;i<c.length;i++)if(c[i].kind==="go"||c[i].go)return i;return 0;
@@ -6357,6 +6358,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var basis=m.moreN>0
       ?'<div class="pf-basis">Showing the biggest departures from typical · '+esc(m.pool.short)+'</div>'
       :'<div class="pf-basis">Typical = '+esc(m.pool.txt)+(m.state==="quiet"?'':' · quiet when nothing’s unusual')+'</div>'; /* 0727k b-A + basis (LABELS MOVE WITH VALUES): the line names each pool it drank — the ordinary window's own count, or the season's party nights */
+    if(m.paced)basis+='<div class="pf-basis" data-pfpace>Rough right now = long even for a day this busy.</div><div class="pf-basis" data-pfgo>Go now = short for a day this busy, and under its own typical.</div>'; /* 0728wh (sheet 1260 A): THE FINE PRINT EXPLAINS - it stands only while a park in view runs long enough to have moved the bar */
     if(m.state==="thin")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">Not enough history for this hour yet.</div>'+basis+'</div>';
     if(m.state==="quiet")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">Nothing unusual — the parks are running close to typical.</div>'+basis+'</div>';
     pfLastShare={cards:m.cards,days:m.days||0,moreN:m.moreN||0,scope:scope,pool:m.pool||null}; /* 0711g: the surface door reads scope+moreN too */
@@ -14937,10 +14939,10 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       parksClause:pc?pc.txt:null,
       ridesOpen:(s&&s.open)?s.open:0,
       crowd:(s&&s.crowd)?{label:s.crowd.label,color:s.crowd.color}:null,
-      verdict:null,race:null,party:null,ltg:null,
+      pace:null,race:null,party:null,ltg:null,
       wx:(typeof rdWxRead==="function")?rdWxRead():null, /* 0728hu THE CARD WEARS THE HERO'S LANE: the current sky through the hero's own gated door (0728fj) — today's reading, ≤35 min old, or null */
       parks:[],early:null,down:null,shows:null};
-    if(typeof vdVerdict==="function"){var v=vdVerdict();if(v&&v.state&&v.state!=="none")D.verdict=v;}
+    if(typeof rcPaceParts==="function"){var v=rcPaceParts("all",1);if(v)D.pace=v;} /* 0728wh: the card says the hero\u2019s own headline (rcPaceParts) - the old verdict is asked by nothing */
     if(ds){
       if(typeof rdTnParty==="function")D.party=rdTnParty(ds);
       if(typeof rdTnRace==="function"){var rc=rdTnRace(ds);if(rc)D.race={word:String(rc.word||"").replace(/&amp;/g,"&"),open:!!rc.open};}
@@ -15134,12 +15136,9 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     if(D.headAvg!=null)y=big(String(D.headAvg),L,y+30,300,hc,[["average now",lf,C.muted,34],["headliner",lf,C.muted,44],["min",SG("900",50),hc,0]],16);
     else{y+=74;T("No headliner average right now",L,y,SG("700",34),C.muted);}
     /* the verdict \u2014 the read's own engine, three states, as one sentence */
-    if(D.verdict){
-      var v2=D.verdict,lead=(v2.weekday?v2.weekday+" ":"")+v2.dayPart,vb=SG("800",40),vr=SG("700",40);
-      var msegs=v2.state==="quiet"
-        ?[["A quiet "+lead+" ",vb,C.ink],["headliners near their typical",vr,C.muted]]
-        :[["Headliners ",vr,C.ink],["about "+v2.n+" min "+v2.state+" ",vb,(v2.state==="over"?"#ffb197":"#7ef0bd")],["typical ",vr,C.ink],["this "+lead,vr,C.muted]];
-      y=drawSegs(L,y+28+40,msegs,CW,50);
+    if(D.pace){ /* 0728wh: the hero's headline, word for word; segLines wraps on the spaces each part ends with */
+      var v2=D.pace,vb=SG("800",40),vr=SG("700",40);
+      y=drawSegs(L,y+28+40,[[v2.a,vr,C.ink],[v2.b+" ",vb,(v2.dir==="over"?"#ffb197":v2.dir==="under"?"#7ef0bd":C.ink)],[String(v2.c).replace(/^ /,""),vr,C.ink]],CW,50);
     }
     /* resort-event rows + lightning \u2014 the tonight seat's and the ledger's own gates */
     if(D.race||D.ltg){y+=34;hair(y);y+=30;}
@@ -15920,10 +15919,25 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   function rcPace(scope){var a=0,b=0,n=0,k=0;
     (scope==="all"?PARK_DEF.map(function(p){return p.key;}):[scope]).forEach(function(pk){var x=rcPaceRead(pk);if(x){a+=x.a;b+=x.b;n+=x.n;k++;}});
     if(!k||b<=0)return null;var r=a/b;return {r:r,pct:Math.round((r-1)*10)*10,n:n,parks:k};}
-  function rcPaceSay(scope,usual9){var p=rcPace(scope);if(!p)return "";var w9=(scope==="all"?'Lines across the parks are':'Lines here are'); /* 0728wg Q-B (sheet 1257, owner 11:52 AM "I like QB as well"): asked with usual9 (Live's hero, where the sentence is the headline) a day within 20% of usual says so - "close to usual"; the Today board's line still says nothing on such a day */
-    if(Math.abs(p.pct)<20)return usual9?w9+' running <b>close to usual</b> right now.':"";
-    var how=(p.pct>=130)?'<b>more than twice as long</b> as':(p.pct>=100)?'about <b>twice as long</b> as':(p.pct>0)?'about <b>'+p.pct+'% longer</b> than':'about <b>'+(-p.pct)+'% shorter</b> than';
-    return w9+' running '+how+' usual right now.';} /* no "est." of its own: est. speaks once per surface (the mock-6 law), and the hero's crowd line one row up carries it; "about" is the sentence's own hedge */
+  var RC_DATE={"12-24":1.31,"12-25":1.26,"12-26":1.64,"12-27":1.98,"12-28":2.05,"12-29":2.14,"12-30":2.29,"12-31":1.86,"01-01":1.57},rcDateHold={d:null,s:null}; /* 0728wi THE DAY AGAINST ITS OWN DATE (sheet 1264 H-A, owner Dec 27, 3:25 PM "HA"; his words 2:57 PM: "it's really just typical for this week"). Christmas to New Year has a shape that repeats: against an ordinary day, the resort's headliners ran this much longer on each date - the middle of 2023, 2024 and 2025, 10 AM to 6 PM, read the way rcPace reads (Holiday-Lift-Study-1 sections 10 and 11; lift8.py, lift9.py). Nine dates, three years each: a coarse reading by design, never a number. History, never a promise */
+  function rcDateRead(){ /* the resort's pace right now against the date's own figure: lighter under 75% of it, busier over 125%; once said, a reading holds until the pace is back within 15% (measured: with those bars the line changes about once every other day; at 15% and no hold, 3.5 times a day). From 10 AM, and only while all four parks are in their regular hours - the figures are the resort's */
+    var ds=(typeof tpToday==="function")?tpToday():null;if(!ds)return null;var md=ds.slice(5),f=RC_DATE[md];if(!f)return null;
+    if(typeof pfEtMin!=="function"||pfEtMin()<600)return null;
+    var p=rcPace("all");if(!p||p.parks!==PARK_DEF.length)return null;
+    var r=p.r/f,was=(rcDateHold.d===ds)?rcDateHold.s:null,st;
+    if(was==="lighter")st=(r<0.85)?"lighter":(r>1.25?"busier":"usual");
+    else if(was==="busier")st=(r>1.15)?"busier":(r<0.75?"lighter":"usual");
+    else st=(r<0.75)?"lighter":(r>1.25?"busier":"usual");
+    rcDateHold.d=ds;rcDateHold.s=st;return {s:st,md:md,r:r};}
+  function rcDateSay(){var q=rcDateRead();if(!q)return "";var lab=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][(+q.md.slice(0,2))-1]+" "+(+q.md.slice(3));
+    return q.s==="lighter"?"Lighter than a usual "+lab+".":(q.s==="busier"?"Busier than a usual "+lab+".":"About usual for "+lab+".");}
+  function rcPaceParts(scope,usual9){var p=rcPace(scope);if(!p)return null;var w9=(scope==="all"?'Lines across the parks are':'Lines here are'); /* 0728wh THE CARD AND THE WRAP SAY THE DAY'S PACE IN THE SAME WORDS: the sentence in three parts - what leads, the figure, what follows - so the page (bold), the share card (its own ink on canvas) and Wrap (plain) all say one sentence from one maker. dir: over / under / usual. 0728wg Q-B: asked with usual9 it says so on a usual day; asked without (the Today board), it keeps quiet within 20% */
+    if(Math.abs(p.pct)<20)return usual9?{a:w9+' running ',b:'close to an ordinary day',c:' right now.',dir:"usual"}:null;
+    if(p.pct>=130)return {a:w9+' running ',b:'more than twice as long',c:' as an ordinary day right now.',dir:"over"};
+    if(p.pct>=100)return {a:w9+' running about ',b:'twice as long',c:' as an ordinary day right now.',dir:"over"};
+    if(p.pct>0)return {a:w9+' running about ',b:p.pct+'% longer',c:' than an ordinary day right now.',dir:"over"};
+    return {a:w9+' running about ',b:(-p.pct)+'% shorter',c:' than an ordinary day right now.',dir:"under"};} /* 0728wi THE DAY IS MEASURED AGAINST AN ORDINARY DAY (owner, Dec 27, 2:24 PM, of "50% longer than usual" in Christmas week: "usual in comparison to what?"; 2:27 PM "ordinary day"; sheet 1263 U-A, 2:57 PM): the typical is the last 28 ORDINARY days - holiday days are kept out of the pool - so the sentence says so, on a long day, a short day and a usual one */
+  function rcPaceSay(scope,usual9){var q9=rcPaceParts(scope,usual9);return q9?q9.a+'<b>'+q9.b+'</b>'+q9.c:"";} /* no "est." of its own: est. speaks once per surface (the mock-6 law), and the hero's crowd line one row up carries it; "about" is the sentence's own hedge */
   function tyBestValueRead(){ /* 0728cv: the snapshot — per park, its ratified headliners' live waits against their half-hour typicals (the LIVE hero's vdVerdict measure, per park); floors 1–3 here, the margin too; the seat discipline lives in tyBestValue */
     if(typeof pfBase==="undefined"||!pfBase||!pfBase.rides)return null;
     var bkey=String(Math.floor(pfEtMin()/30)),out=[],now=Date.now(),anyOpen=false,ahead=false,inReg=0;
@@ -22140,9 +22154,8 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       if(lp&&pk!=null)L.push({l:lp.name+" has the longest line so far — "+pk+" min.",sub:lp.park+"."+(gl&&!card?" "+gl:"")});
       if(!card&&open.length+rest.length>0){var all=open.concat(rest),mx=0,late=[];all.forEach(function(x){var ct=x.c?new Date(x.c).getTime():0;if(ct>mx){mx=ct;late=[x];}else if(ct===mx&&ct)late.push(x);});
         if(late.length&&late.length<all.length)L.push({l:names(late)+(late.length===1?" is":" are")+" open latest tonight, to "+clk(late[0].c)+".",sub:gl||""});}
-      try{v=(typeof vdVerdict==="function")?vdVerdict():null;}catch(e9){v=null;}
-      if(v&&v.state&&v.state!=="none"&&!v.party){lead=(v.weekday?v.weekday+" ":"")+v.dayPart;
-        L.push(v.state==="quiet"?{l:"A quiet "+lead+" so far — headliners near their typical.",sub:gl&&!card?gl:""}:{l:"Headliners are about "+v.n+" min "+(v.state==="over"?"over":"under")+" a typical "+lead+".",sub:gl&&!card?gl:""});}
+      try{v=(typeof rcPaceParts==="function")?rcPaceParts("all",1):null;}catch(e9){v=null;} /* 0728wh: the hero's own headline, plain */
+      if(v)L.push({l:v.a+v.b+v.c,sub:gl&&!card?gl:""});
       if(!L.length)return {k:h.k,l:"The parks are opening.",sub:"The busiest park is named once every park is open."};
       t=L[((pwLeadDayN(ds)%L.length)+L.length)%L.length];
       return {k:h.k,l:t.l,sub:t.sub};
