@@ -1650,7 +1650,7 @@
     border:1px solid var(--muted-2);color:var(--muted);background:none;padding:0;cursor:pointer;
     position:relative;font:700 var(--fs-caps)/1 system-ui,sans-serif;letter-spacing:0;text-transform:none}
   .lstat .info-i::after{content:"";position:absolute;inset:-8px}
-  .lst-door{cursor:pointer} .lst-door.lit{outline:2px solid var(--accent);outline-offset:2px} .lstat .lbl .car{font-style:normal;font-size:11px;color:var(--muted)} /* 0728mk THE TILE IS THE DOOR */
+  .lst-door{cursor:pointer} .lstat .lbl .car{font-style:normal;font-size:11px;color:var(--muted)} /* 0728mk THE TILE IS THE DOOR */
   .info-note+.presult{margin-top:14px}
   .spread{padding:2px 0 14px;border-bottom:1px solid var(--line);margin:16px 0 14px}
   .spread .k{display:block}
@@ -1906,7 +1906,7 @@
     .pb-chip{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:80px;box-sizing:border-box;padding:6px 8px 5px;border-radius:12px;background:color-mix(in srgb,var(--b) 22%,var(--card));color:color-mix(in srgb,var(--b) 75%,var(--ink));cursor:pointer}
     html.dark .pb-chip{background:color-mix(in srgb,var(--b) 30%,var(--card));color:var(--b)}
     .pb-chip b{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1;letter-spacing:-.02em} .pb-chip small{font-size:13px;margin-left:1px} .pb-chip em{font-style:normal;font-size:9px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-top:4px;white-space:nowrap} .pb-chip .car{font-style:normal;margin-left:3px;font-size:9px;opacity:.8}
-    .pb-chip.pb-chip0,html.dark .pb-chip.pb-chip0{background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--muted)} .pb-chip.lit{outline:2px solid var(--accent);outline-offset:2px}
+    .pb-chip.pb-chip0,html.dark .pb-chip.pb-chip0{background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--muted)} /* 0728vy: the chip is not lit while its card is up - the card is a sheet over it */
     .pb-slim .ty-sub,.pb-slim .ty-eel{margin-left:15px;margin-top:2px;font-size:var(--fs-small)} .ty-board .pb-slim .ty-sub .dot{display:none}
     /* 0728mb THE CHIP SAYS CLOSED, THE LINE SAYS WHEN */ .pb-shut{flex:none;min-width:80px;box-sizing:border-box;text-align:center;padding:9px 8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,var(--card));color:var(--muted);font:700 10px var(--font-display);letter-spacing:.09em;text-transform:uppercase} .pb-board .pb-row.pb-slim.closed .pb-nm{color:var(--muted)}
     .ty-board .pb-row.pb-slim.off{opacity:1} .ty-board .pb-row.pb-slim.off .pb-nm{color:var(--muted)} .ty-board .pb-row.pb-slim .ty-sub.closed{color:var(--muted)} /* 0728mf THE CLOSED ROW READS THE SAME ON BOTH TABS (field-born, owner glass Tue Nov 10, 2026, 10:44 PM on 0728me, IMG_6624 beside IMG_6621: Today's closed rows read a step fainter than Live's; "Agree it should match live strength"): T-2's fade (0728mb) is retired - the done day says so the way Live does, the name in the grey ink and the line at Live's strength, nothing faded. P-1 (owner-ruled 10:59 PM on today-letters): the Planned tag keeps its colour - it is about the guest's plan, not the park's state */
@@ -2003,10 +2003,19 @@
   .alerts-pop[hidden]{display:none}
   /* ---- de-clutter: status = floating glance popover; alerts = bottom sheet.
      The page belongs to content — nothing in-flow expands anymore. */
-  #proofPop{overflow-y:auto;overscroll-behavior:contain}
-  #proofPop.clip{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 36px),transparent)} /* 0728cy C-B: the clipped edge says there is more */
-  #proofPop.clip.end{-webkit-mask-image:none;mask-image:none} /* 0728cl THE CARD FITS: when neither side has room, the list scrolls inside */
-  #statusPop,#proofPop{position:fixed;right:16px;width:min(330px,calc(100vw - 32px));z-index:70;margin-bottom:0; /* 0728ck THE TILE'S PROOF: the proof card wears the status card's float */
+  /* 0728vy THE HOURS BOX OPENS THE WEEK, AND THE HEADLINERS CARD IS A SHEET (owner-ruled Sat Dec 26, 2026, 8:49 PM on sheets 1242-1243: "Yes let's do it"; his words, 8:45 PM: "it's the only pop up in the app ... Most everything else pulls up from the bottom"). The Headliners card is a sheet of the family (td-scrim / td-sheet / rc-grab) from all three doors - the park page's tile, Live's chips, Today's chips; #proofPop, its float under the tile, its clip and its fade left with the pop-up. The Hours tile is a door to the week ahead. The status dot's card is still a pop-up */
+  .pp-sheet .sp-desc{font-size:var(--fs-meta);margin:3px 0 6px}
+  .pp-sheet .pp-hl{margin:0} .pp-sheet .pp-hl li{align-items:center;gap:14px;padding:12px 2px;font:600 16px var(--font-display)} .pp-sheet .pp-hl .wt{font-size:19px} .pp-sheet .pp-hl .wt .u{font-size:12px}
+  .pp-sheet .pp-sub{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)} .pp-sheet .sp-foot{border-top:0;padding-top:0;margin-top:10px}
+  [data-hrwk]{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent} .lst-hrs>.car{position:absolute;right:13px;top:13px;font-style:normal;font-size:11px;line-height:1;color:var(--muted)}
+  .hr-sheet{max-height:90vh} .hr-sheet .rc-sub{margin-bottom:8px}
+  .hr-run{margin:2px 0 6px;padding:10px 12px;border-radius:14px;background:var(--card-2);border:1px solid var(--line)} .hr-run .k{font:700 var(--fs-caps) var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px} .hr-run .ln{font-size:14px;line-height:1.5;color:var(--ink)} .hr-run .ln b{font-weight:700} .hr-run .ln span{color:var(--muted)}
+  .hr-row{display:flex;align-items:flex-start;gap:14px;padding:11px 2px;border-top:1px solid var(--line)} .hr-days>.hr-row:first-child{border-top:0}
+  .hr-dt{flex:none;width:52px;text-align:center;border-radius:12px;background:var(--card-2);border:1px solid var(--line);padding:6px 0} .hr-dt i{display:block;font:700 11px var(--font-display);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)} .hr-dt b{display:block;font:700 18px var(--font-display);color:var(--ink)}
+  .hr-m{flex:1;min-width:0} .hr-h{display:block;font:700 17px var(--font-display);color:var(--ink)} .hr-h .hol{font:600 13px var(--font-body);color:var(--muted)} .hr-h.mut{font:600 14px/1.3 var(--font-body);color:var(--muted);padding-top:3px} .hr-ee{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+  .hr-tags{display:block} .hr-tag{display:inline-flex;align-items:center;gap:5px;max-width:100%;box-sizing:border-box;margin:5px 6px 0 0;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 12px/1.3 var(--font-display)} .hr-tag .em{font-size:12px}
+  .hr-tm{flex:none;font:700 11px var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 9px}
+  #statusPop{position:fixed;right:16px;width:min(330px,calc(100vw - 32px));z-index:70;margin-bottom:0; /* 0728ck THE TILE'S PROOF: the proof card wears the status card's float */
     border-radius:var(--r-card);box-shadow:0 18px 44px rgba(20,22,50,.22);animation:spopIn .18s ease}
   @keyframes spopIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
   #alertsPop{position:fixed;left:0;right:0;bottom:0;z-index:89;margin:0;border:none;border-radius:var(--r-sheet) var(--r-sheet) 0 0;
@@ -3739,7 +3748,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vx</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vy</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -3792,7 +3801,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     <div class="sp-foot">Refreshes every 3 minutes while parks are open — pull down any time · data from
       <a href="https://themeparks.wiki" target="_blank" rel="noopener">ThemeParks.wiki</a></div>
   </div>
-  <div class="alerts-pop" id="proofPop" hidden data-pk=""></div> <!-- 0728ck THE TILE'S PROOF: filled by pbProofHTML on a tile tap -->
+  <!-- 0728vy: the Headliners card is born as a sheet on each open (ppOpen); no element waits here -->
 </div>
 
 <div class="cw-sentinel" aria-hidden="true"></div> <!-- 0728cl THE PLATE WHEN PINNED: the row's pin sentinel -->
@@ -4598,7 +4607,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var THRESH=72,MAX=118,DAMP=0.45;
     function sheetOpen(){var b=document.body.classList;
       return b.contains("alerts-open")||b.contains("help-open")||b.contains("set-open")||b.contains("rc-open")||b.contains("pv-open");} /* 0728hz: the preview sheet locks the pull too */
-    function badTarget(t){return !!(t&&t.closest&&t.closest(".pw-scrub,.pw-hsw,#alertsPop,#helpSheet,#setPop,#igPop,#statusPop,#proofPop,.dn-list.open,.rc-sheet,.td-sheet,.td-grip"));}
+    function badTarget(t){return !!(t&&t.closest&&t.closest(".pw-scrub,.pw-hsw,#alertsPop,#helpSheet,#setPop,#igPop,#statusPop,.dn-list.open,.rc-sheet,.td-sheet,.td-grip"));}
     function setPull(px){
       ptr.classList.add("pull");
       ptr.style.opacity=Math.min(px/40,1);
@@ -4668,22 +4677,63 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     }
   },true);
   window.addEventListener("scroll",closeStatusPop,{passive:true});window.ppShl().addEventListener("scroll",closeStatusPop,{passive:true});
-  /* ---- 0728ck THE TILE'S PROOF: the proof card, the status card's grammar verbatim ---- */
-  function closeProofPop(){var p=$("proofPop");if(!p||p.hasAttribute("hidden"))return;p.setAttribute("hidden","");p.setAttribute("data-pk","");var l=document.querySelector(".pb-chip.lit,.lst-door.lit");if(l)l.classList.remove("lit");}
-  document.addEventListener("click",function(e){ /* capture phase: a tap on a tile column opens the card under it (and never expands the row beneath); a tap-out is swallowed whole; the bare dash (a closed park) is no door — 0728cs: the labeled dash (open park, below the floor) IS one, the card says why it dashes */
-    var p=$("proofPop");if(!p)return;
-    var d=e.target&&e.target.closest?e.target.closest("[data-pbproof]"):null;
-    if(d){var tile=d.querySelector(".pb-chip")||(d.classList.contains("lst-door")?d:null);if(!tile){if(!p.hasAttribute("hidden")){e.stopPropagation();e.preventDefault();closeProofPop();}return;} /* 0728cs THE FLOOR IS A DOOR \u00b7 0728dp THE TAP-OUT IS SWALLOWED WHOLE (owner glass 9:34 PM Oct 1: closing the card over a closed park's dash opened EPCOT's row): a column that is no door still dismisses an open card, and the tap goes no further */
-      e.stopPropagation();e.preventDefault();
-      var pk=d.getAttribute("data-pbproof"),was=!p.hasAttribute("hidden")&&p.getAttribute("data-pk")===pk;closeProofPop();if(was)return;
-      var html=pbProofHTML(pk,d.classList.contains("lst-door")?"tile":"chip");if(!html)return;p.innerHTML=html;p.setAttribute("data-pk",pk);
-      var r=d.getBoundingClientRect();p.style.maxHeight="";p.classList.remove("clip","end");p.scrollTop=0;p.style.top=Math.round(r.bottom+8)+"px";if(d.classList.contains("lst-door")){p.style.left=Math.round(r.left)+"px";p.style.right="auto";}else{p.style.left="";p.style.right="";} /* 0728mk: opened from a tile, the card sits under the tile's left edge; from a chip it keeps its right-hand seat */ p.removeAttribute("hidden");tile.classList.add("lit");
-      pbProofPlace(p,r); /* 0728cl THE CARD FITS */
-      return;}
-    if(p.hasAttribute("hidden"))return;
-    if(!p.contains(e.target)){e.stopPropagation();e.preventDefault();closeProofPop();}
+  /* ---- 0728ck THE TILE'S PROOF · 0728vy THE HOURS BOX OPENS THE WEEK, AND THE HEADLINERS CARD IS A SHEET: the card is a sheet of the family, born on each open ---- */
+  var ppEl=null;
+  function closeProofPop(){if(!ppEl)return;try{ppEl.remove();}catch(e){}ppEl=null;document.body.classList.remove("rc-open");if(typeof tipSoon==="function")tipSoon();}
+  function ppOpen(pk,w9){ /* the card's words and numbers are pbProofHTML's, as they were; the scrim and a drag down close it */
+    var html=pbProofHTML(pk,w9);if(!html)return false;closeProofPop();hrClose();
+    ppEl=document.createElement("div");ppEl.id="ppHost";
+    ppEl.innerHTML='<div class="td-scrim"></div><div class="td-sheet anim pp-sheet" id="ppSheet" role="dialog" aria-label="'+esc(pk)+' headliners" data-pk="'+esc(pk)+'"><div class="rc-grab"></div>'+html+'</div>';
+    document.body.appendChild(ppEl);document.body.classList.add("rc-open");
+    var sc=ppEl.firstChild,sh=ppEl.lastChild;sc.addEventListener("click",closeProofPop);sheetDragDismiss(sh,sc,closeProofPop);return true;}
+  document.addEventListener("click",function(e){ /* capture phase: a tap on a door - a chip's column on the four-parks rows, the tile on a park page - opens the card and never expands the row beneath; a column with no chip (a closed park's bare dash) is no door and the tap goes on to its row - 0728cs: the labeled dash (open park, below the floor) IS a door, the card says why it dashes */
+    var d=e.target&&e.target.closest?e.target.closest("[data-pbproof]"):null;if(!d)return;
+    var tile=d.querySelector(".pb-chip")||(d.classList.contains("lst-door")?d:null);if(!tile)return;
+    e.stopPropagation();e.preventDefault();
+    ppOpen(d.getAttribute("data-pbproof"),d.classList.contains("lst-door")?"tile":"chip"); /* 0728mk: the card names the thing that opened it */
   },true);
-  window.addEventListener("scroll",closeProofPop,{passive:true});window.ppShl().addEventListener("scroll",closeProofPop,{passive:true});
+  /* ---- 0728vy THE HOURS BOX OPENS THE WEEK, AND THE HEADLINERS CARD IS A SHEET: the Hours tile opens the seven days after today - each day's posted hours and Early Entry, what is on that day at this park (the calendar's own lists), and the festival or nightly show that runs through the week. Posted hours are Disney's schedule, read by the month (tpFetchMonth); a day Disney has not posted says so ---- */
+  var hrEl=null,hrPk=null,hrTmr=null,hrAsk=0,hrSig="",HR_NIGHT={jw:"Jollywood Nights",ah:"Disney After Hours",ml:"Moonlight Magic"};
+  function hrSpan(a,c){var x=fmtClock(a),y=c?fmtClock(c):null;return y?pbStripAm(x,y)+"\u2013"+y:x;} /* a window, as the tile's own cells write it */
+  function hrCode(pk){var i;for(i=0;i<TP_PARKS.length;i++)if(TP_PARKS[i][0]===pk)return TP_PARKS[i][1];return "";}
+  function hrModel(pk,late){ /* st: ok (hours posted) \u00b7 unposted (the month is read, the day is not in it) \u00b7 wait (the month is being read) \u00b7 none (the month could not be read) */
+    var sh=hrCode(pk),d=tpToday(),days=[],need={},i;
+    for(i=0;i<7;i++){d=tpAddD(d,1);
+      var mo=d.slice(0,7),M=tpSched[mo],PK=M&&M[pk],r=PK&&PK[d],a=d.split("-"),o={ds:d,wd:tpWD3(d),n:+a[2],st:"ok",hrs:"",ee:"",ev:[],hol:(HOLIDAYS[d]&&HOLIDAYS[d]!=="Christmas week")?HOLIDAYS[d]:""},named=false,evt=null;
+      if(!M){o.st=late?"none":"wait";need[mo]=1;}else if(!PK)o.st="none";else if(!r||!r.open)o.st="unposted";
+      else{o.hrs=r.close?fmtClock(r.open)+"\u2013"+fmtClock(r.close):fmtClock(r.open);
+        (r.ext||[]).forEach(function(x){if(!x.o)return;if(x.k==="EE")o.ee="Early Entry "+hrSpan(x.o,x.c);else if(x.k==="EEH")o.ev.push(["\ud83c\udf19","Extended Evening "+hrSpan(x.o,x.c)]);else if(!evt)evt=x;});}
+      var pe=sh==="MK"?tfPartyEm(d):"";if(pe){o.ev.push([pe==="ring"?"":pe,pcPartyName(d)||"Magic Kingdom party"]);named=true;} /* a party night is a date on the verified list (tfPartyEm); the verified window names it, as the calendar does */
+      pcNightsOn(d).forEach(function(n){if(n.p===sh){o.ev.push([n.em,HR_NIGHT[n.k]||n.k]);named=true;}});
+      if(evt&&!named)o.ev.push(["","Event "+hrSpan(evt.o,evt.c)]); /* a ticketed window in Disney's schedule that the calendar's lists do not name: the trip page's own word for it */
+      pcFwOn(d).forEach(function(f){if(f.p===sh)o.ev.push(["\ud83c\udf86",f.name]);});
+      days.push(o);}
+    var run=[],seen={},mos={},f0=days[0].ds,t0=days[6].ds;days.forEach(function(q){mos[q.ds.slice(0,7)]=1;});
+    Object.keys(mos).sort().forEach(function(ym){var b=ym.split("-");["festival","show"].forEach(function(ty){pcWins(ty,+b[0],+b[1]-1).forEach(function(w){var e=pcEv(w.id);
+      if(!e||seen[w.id]||pcParkOf(e.park)!==pk||w.t<f0||w.f>t0)return;seen[w.id]=1;
+      run.push({nm:(window.__pwFestN&&window.__pwFestN[w.id])||e.name||w.name,say:(w.f>f0?"starts "+tpMD(w.f):(ty==="show"?"every night through ":"through ")+tpMD(w.t))});});});});
+    return {pk:pk,days:days,run:run,need:Object.keys(need)};}
+  function hrHTML(M){
+    var rows=M.days.map(function(q,i){
+      var top=q.st==="ok"?'<b class="hr-h">'+esc(q.hrs)+(q.hol?' <span class="hol">\u00b7 '+esc(q.hol)+'</span>':'')+'</b>':'<span class="hr-h mut">'+(q.st==="wait"?'Schedule loading\u2026':q.st==="unposted"?'Not in the published schedule yet':'Hours not reachable right now')+(q.hol?' \u00b7 '+esc(q.hol):'')+'</span>';
+      var tags=q.ev.map(function(e){return '<span class="hr-tag">'+(e[0]?'<span class="em">'+e[0]+'</span>':'')+esc(e[1])+'</span>';}).join("");
+      return '<div class="hr-row"><span class="hr-dt"><i>'+esc(q.wd)+'</i><b>'+q.n+'</b></span><span class="hr-m">'+top+(q.ee?'<span class="hr-ee">'+esc(q.ee)+'</span>':'')+(tags?'<span class="hr-tags">'+tags+'</span>':'')+'</span>'+(i===0?'<span class="hr-tm">Tomorrow</span>':'')+'</div>';}).join("");
+    var run=M.run.length?'<div class="hr-run"><div class="k">Also on</div>'+M.run.map(function(r){return '<div class="ln"><b>'+esc(r.nm)+'</b> <span>\u00b7 '+esc(r.say)+'</span></div>';}).join("")+'</div>':'';
+    return '<div class="td-ttl"><span class="rc-title">'+esc(M.pk)+' hours</span><span class="td-cnt">'+esc(tpMD(M.days[0].ds))+' \u2013 '+esc(tpMD(M.days[6].ds))+'</span></div><div class="rc-sub">The next seven days, as Disney has posted them. Posted hours can change.</div>'+run+'<div class="hr-days">'+rows+'</div><button class="td-done" type="button" data-hrall="1">All hours &amp; events</button>';}
+  function hrDraw(){if(!hrEl)return;var sh=hrEl.lastChild,M=hrModel(hrPk,Date.now()-hrAsk>12000),h=hrHTML(M);M.need.forEach(function(mo){tpFetchMonth(mo,hrDraw);}); /* the month is asked for once (tpFetchMonth keeps its own count); the sheet is drawn again only when what it says has changed, so a tap is never lost to a redraw */
+    if(h!==hrSig){var st=sh.scrollTop;hrSig=h;sh.innerHTML='<div class="rc-grab"></div>'+h;sh.scrollTop=st;}
+    if(!M.need.length&&hrTmr){clearInterval(hrTmr);hrTmr=null;}}
+  function hrClose(){if(hrTmr){clearInterval(hrTmr);hrTmr=null;}if(!hrEl)return;try{hrEl.remove();}catch(e){}hrEl=null;hrPk=null;hrSig="";document.body.classList.remove("rc-open");if(typeof tipSoon==="function")tipSoon();}
+  function hrAll(){ /* the sheet's one button: Plan's Hours & events, through the tab bar's own door and the front page's own door (a second tap on the tab presses Plan home - 0725q) */
+    hrClose();var nb=document.querySelector("#appNav [data-pg=pulse]"),q=function(){return document.querySelector("#pgPulse [data-pl=cal]");};if(!nb)return;
+    if(navTab!=="pulse")nb.click();if(!q())nb.click();var b=q();if(b)b.click();}
+  function hrOpen(pk){if(!pk)return;hrClose();closeProofPop();hrPk=pk;hrAsk=Date.now();
+    hrEl=document.createElement("div");hrEl.id="hrHost";hrEl.innerHTML='<div class="td-scrim"></div><div class="td-sheet anim hr-sheet" id="hrSheet" role="dialog" aria-label="'+esc(pk)+' hours"></div>';
+    document.body.appendChild(hrEl);document.body.classList.add("rc-open");
+    var sc=hrEl.firstChild,sh=hrEl.lastChild;sc.addEventListener("click",hrClose);sheetDragDismiss(sh,sc,hrClose);
+    sh.addEventListener("click",function(e){if(e.target&&e.target.closest&&e.target.closest("[data-hrall]"))hrAll();});
+    hrDraw();if(hrEl&&hrModel(pk,false).need.length)hrTmr=setInterval(hrDraw,600);}
+  document.addEventListener("click",function(e){var d=e.target&&e.target.closest?e.target.closest("[data-hrwk]"):null;if(d)hrOpen(d.getAttribute("data-hrwk"));});
   function sbSync(){ /* 0728de THE FROST FOLLOWS THE FINGER: opacity is the scroll\u2019s (0 at 2px, 1 at 32px); on LIVE k = how close the controls row is to sticking (0 when its pills are 60px or more from their pinned seat, 1 when pinned) and the plate\u2019s full zone and fade grow with it. Continuous \u2014 no judge, no class to flip mid-scroll; sb-live only says the row is on glass */
     var sh=window.ppShl(),pl=document.getElementById("sbPlate"),cws=document.querySelectorAll(".controls-wrap"),cw=null,ci;if(!pl)return;
     for(ci=0;ci<cws.length;ci++){if(cws[ci].offsetParent!==null&&!cw)cw=cws[ci];else cws[ci].style.setProperty("--pt-k","0");} /* 0728jg ONE GRAMMAR, TWO TABS: the pinned row is whichever sticky row is on glass (Live's controls, My Rides' chips); a row off glass keeps no plate strength, so a tab change never shows a stale plate */
@@ -4696,17 +4746,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     pl.style.opacity=String(Math.round(Math.max(0,Math.min(1,(st-2)/30))*100)/100);
   }
   window.__sbSync=sbSync;window.ppShl().addEventListener("scroll",sbSync,{passive:true});
-  function pbProofPlace(p,r){ /* 0728cl THE CARD FITS (owner glass Sep 25 12:59 PM): the room below the tile vs the room above it, both clear of the status bar (the topbar's own inset) and the nav; whichever holds the card; if neither, the larger side and the card scrolls inside; never above the clock */
-    var ph=p.offsetHeight||0;if(!ph)return;
-    var tb=document.querySelector(".topbar"),inset=0;try{inset=tb?Math.max(0,(parseFloat(getComputedStyle(tb).paddingTop)||22)-22):0;}catch(_){}
-    var top0=inset+8,bot0=(window.innerHeight||0)-96,below=bot0-(r.bottom+8),above=(r.top-8)-top0;
-    if(ph<=below){p.style.top=Math.round(r.bottom+8)+"px";return;}
-    if(ph<=above){p.style.top=Math.round(r.top-8-ph)+"px";return;}
-    var band=bot0-top0; /* 0728cy THE CARD COVERS ITS TILE (owner-ruled C-C, a trial; owner glass Sep 30 4:31 PM: the HS card clipped mid-footer with 37pt to spare in the band): neither side holds it but the band between the clock and the nav does \u2014 the card keeps the roomier side\u2019s edge and lies over its own tile (least overlap); the header still names the park */
-    if(ph<=band){p.style.top=Math.round(above>below?top0:bot0-ph)+"px";return;}
-    p.style.top=Math.round(top0)+"px";p.style.maxHeight=Math.max(120,Math.floor(band))+"px";p.classList.add("clip"); /* C-B: only when even the band cannot hold it \u2014 the whole band, the list scrolls inside, the clipped edge fades until the scroll reaches its end */
-    if(!p.__clipL){p.__clipL=1;p.addEventListener("scroll",function(){p.classList.toggle("end",p.scrollTop+p.clientHeight>=p.scrollHeight-2);},{passive:true});}
-  }
+  /* 0728vy: pbProofPlace (0728cl THE CARD FITS, 0728cy THE CARD COVERS ITS TILE) left with the pop-up - a sheet has one seat */
   (function(){ /* 0728cl THE PLATE WHEN PINNED (owner glass Sep 25): a 1px sentinel above the LIVE controls row; when it leaves the shell's top the row is pinned and wears its plate; at rest the inset region is transparent and the page's wash shows through */
     var cw=document.querySelector(".controls-wrap"),sn=document.querySelector(".cw-sentinel");if(!cw||!sn||!("IntersectionObserver" in window))return;
     try{new IntersectionObserver(function(en){var e=en[en.length-1];sbSync(); /* 0728cz: the observer asks the one judge */},{root:window.ppShl(),threshold:0}).observe(sn);}catch(_){}
@@ -5920,7 +5960,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
   }
   function pbProofHTML(pk,w9){w9=w9||"chip"; /* 0728mk THE TILE IS THE DOOR: the card names the thing that opened it - the chip on the four-parks rows, the tile on a park page */ /* 0728ck THE TILE'S PROOF \u00b7 0728co THE TIER (tier-states-mock.html, owner: "looks great"): the card lists every headliner with its state where the wait would be; first line N of M; the floor sentence under two; the refurb clause; the hero's lightning line (rdLtgClause \u2014 same function, same gates, observed never causal); the footer defines the word */
     var h=pbHeadliners(pk);if(!h.list.length)return '';
-    var T=headTier(pk),n=h.run.length,M=h.tot,b=(T.avg===null)?null:tierOfWait(T.avg),allAvg=tyAllAvg(pk),st=bannerStats(pk),i,list='<ul class="pp-hl">';
+    var T=headTier(pk),n=h.run.length,M=h.tot,allAvg=tyAllAvg(pk),st=bannerStats(pk),i,list='<ul class="pp-hl">';
     var L9=h.list.map(function(x9,i9){return {x:x9,i:i9};}).sort(function(p9,q9){var po=(p9.x.st==="open"),qo=(q9.x.st==="open");if(po!==qo)return po?-1:1;if(po&&q9.x.wait!==p9.x.wait)return q9.x.wait-p9.x.wait;return p9.i-q9.i;}); /* 0728dp THE PROOF LEADS WITH WHAT DRIVES THE NUMBER (owner glass 9:34 PM Oct 1, ruled O-B): longest wait first; rides that are not posting follow, in ratified order; pbHeadliners keeps the ratified order for every other reader */
     for(i=0;i<L9.length;i++){var x=L9[i].x;list+='<li'+(x.st==="open"?'':' class="off"')+'><span>'+esc(x.name)+'</span>'+(x.st==="open"?'<span class="wt" style="--wb:var(--'+tierOfWait(x.wait)+')">'+x.wait+'<span class="u">m</span></span>':'<span class="st '+x.st+'">'+(x.st==="nowait"?"No wait":x.st==="refurb"?"Refurb":x.st==="down"?"Down":"Closed")+'</span>')+'</li>';}
     list+='</ul>';
@@ -5929,7 +5969,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var allLine=(allAvg===null||allAvg===undefined)?'no rides posting waits right now':'<b>'+allAvg+'m</b> average across the <b>'+h.open+'</b> open';
     var crowd=(st&&st.crowd)?' \u00b7 crowd <b style="color:'+esc(st.crowd.color)+'">'+esc(st.crowd.label)+'</b> \u00b7 est.':'';
     var lt=(typeof rdLtgClause==="function")?rdLtgClause():"";
-    return '<div class="sp-head"><span class="sp-dot" style="background:'+(b?'var(--'+b+')':'var(--muted-2)')+'"></span>'+esc(pk)+' \u00b7 Headliners</div><div class="sp-desc">'+desc+'</div>'+list+'<div class="pp-sub">All rides</div><div class="pp-all">'+allLine+crowd+'</div>'+pbKeyHTML(pk,st&&st.crowd?st.crowd:null)+(lt?'<div class="pp-ltg">'+lt+'</div>':'')+'<div class="sp-foot">Headliners \u2014 the park\u2019s marquee rides, ratified by RideCue. Crowd words are each park\u2019s own scale. Estimates from live wait times, not official attendance.</div>';
+    return '<div class="td-ttl"><span class="rc-title">'+esc(pk)+' headliners</span>'+(T.avg===null?'':'<span class="td-cnt">'+T.avg+'m average</span>')+'</div><div class="sp-desc">'+desc+'</div>'+list+'<div class="pp-sub">All rides</div><div class="pp-all">'+allLine+crowd+'</div>'+pbKeyHTML(pk,st&&st.crowd?st.crowd:null)+(lt?'<div class="pp-ltg">'+lt+'</div>':'')+'<div class="sp-foot">Headliners \u2014 the park\u2019s marquee rides, ratified by RideCue. Crowd words are each park\u2019s own scale. Estimates from live wait times, not official attendance.</div>';
   }
 
   function pbOpenWord(inf,sw,now){ /* 0728lu THE WORD HAS ONE DOOR (found Nov 10, 2026 on the rig at 8:48 AM: the row said Early Entry, the park page's head said Open - the same park, the same minute): the open park's word - the morning window before the published open, else the sweep's own - asked by the row and by the park head alike (SAME QUESTION SAME SENTENCE) */
@@ -14567,7 +14607,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       if(info&&info.extras)info.extras.forEach(function(e){var c9=fmtClock(e.close),o9=fmtClock(e.open),py9=/ticketed/i.test(e.desc||"")&&typeof tyEvParty==="function"&&tyEvParty(key);
         cells.push([py9?"Party":e.desc,c9?pbStripAm(o9,c9)+'\u2013'+c9:o9]);});
       var fn9=pbFestName(key);if(fn9)cells.push(["Festival",fn9]);
-      var tiles='<div class="lstat wide lst-hrs"><div class="hc"><div class="lbl">Hours</div><div class="v txt">'+esc(line)+'</div></div>'+cells.map(function(q){return '<div class="hc"><div class="lbl">'+esc(q[0])+'</div><div class="v txt">'+esc(q[1])+'</div></div>';}).join("")+'</div>';
+      var tiles='<div class="lstat wide lst-hrs" role="button" data-hrwk="'+esc(key)+'"><div class="hc"><div class="lbl">Hours</div><div class="v txt">'+esc(line)+'</div></div>'+cells.map(function(q){return '<div class="hc"><div class="lbl">'+esc(q[0])+'</div><div class="v txt">'+esc(q[1])+'</div></div>';}).join("")+'<i class="car">\u25be</i></div>'; /* 0728vy THE HOURS BOX OPENS THE WEEK: the whole tile is the door to the seven days ahead (hrOpen); the caret is the Headliner tile's own cue */
     }
     /* 0728gh M-3: Headliner avg and Crowd are tiles in the face's own grid (they were the fine-print row). Each keeps its ⓘ; the headliner tile says how many are running, which is what its ⓘ has always promised. No crowd read → the headliner tile takes the row. */
     /* 0728lu S-B (owner Nov 10, 2026, 3:37 PM: "i would lean S-B"): the all-rides average takes its own tile beside the headliner average, each number in its band's ink (the park row's split, said on the page a tap lands on); Crowd takes the row beneath. A closed park has no all-rides tile, as it has no crowd tile. */
