@@ -3748,7 +3748,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wb</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wd</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -11992,6 +11992,52 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       ord.length=0;hd.concat(ah,[[r,k,0]],bh,tl).forEach(function(z){ord.push(z);});});
     var pv=null,walk=0;ord.forEach(function(z){z[2]=(pv===null)?wg(z[0]):wk(pv,z[0]);walk+=z[2];pv=z[0];}); /* the walks, read again along the day as it now stands */
     return walk;}
+  function pdClockPlan(ord,llAt,V,AL,wk,wg,sp,bl,t0,lv){ /* 0728wd ON A LIGHTNING LANE DAY THE CLOCK TAKES OUT STANDING AND NEVER ADDS WAITING (owner, Sun Dec 27, 2026, 3:55 AM: "it's concerning to waste time on LL days"; 4:01 AM: "just save a family time when we can"; 4:13 AM: "let's be sure we do it right"; 5:53 AM, of the rule that the plan may never wait or walk more than it does today: "Yes I agree with that". The studies: Walked-Clock-Study-1; the void 0728wc: Clock-Plan-Build-Findings-1).
+      ord is the day as the rule and the seat rule made it ([ride, part, walk], Lightning Lane rides in it); sp the parts' own times; bl the meals, breaks and shows kept clear; t0 when the day begins; lv when she leaves.
+      THE CLOCK goes ride to ride from t0: the walk, then the typical line for the part of the day the ride really BEGINS in (what is kept clear is stepped over, and the line is read where the ride then begins), then the ride; a ride with a time waits for its time, then the short line. An order is scored by when its last ride is done.
+      THE TESTS, each a walk of the whole order (SC: minutes late, lines times, minutes of each timed ride's hour that must be left): on time with PD_LLM left; on time with lines 20% long and 5 left; 15 minutes late with lines 20% long, none missed; 30 minutes late, none missed.
+      THE RULE THAT COMES FIRST: a day is only ever taken if, seated under the parts of the day and added up the way the page adds it (each ride's typical line in the part it stands under), it has not one minute more in lines than the rule's day (LL9) and walks no more than MOREW9 minutes further than the rule's day walks (LW9) (owner, 6:07 AM: "5 minutes more of walking to finish 45 minutes sooner seems like a win to me"). The rule put each ride where its line is shortest; the clock may take out standing and may walk a little further, it may not buy an early finish with a longer line.
+      Every order is tried that keeps the timed rides in the order of their times (a search that drops a branch as soon as a timed ride fails a test or the clock cannot beat the best finish found; CAP9 branches at most, and what is in hand then stands). Where the rule's day passes the tests it is kept unless the clock's day is MIN9 minutes sooner. Where it fails one, the soonest day that passes is taken if it ends no more than MIN9 minutes later than the rule's day and no later than the leaving time allows; when no day passes all four tests the first two are asked, then the first alone - and at every step a test the rule's own day passes is asked of the clock's day too (never less safe). null = the day stands as it was.
+      A ride stands under the part of the day its clock begins in (never after the part of the next timed ride, never before the ride ahead of it); the walks are read again. The last day asked is kept with its answer (the page asks for the same day at every draw). */
+    var n=ord.length,np=sp.length,ids=ord.map(function(z){return z[0];}),pins=ids.filter(function(r){return !!llAt[r];}).sort(function(a9,b9){return llAt[a9].t-llAt[b9].t;}),std=ids.filter(function(r){return !llAt[r];});
+    if(!pins.length||!std.length)return null;
+    var key9=JSON.stringify([ord,ids.map(function(r){return [llAt[r]?[llAt[r].k,llAt[r].t]:0,V[r],AL[r]||0,wg(r)];}),sp,bl,t0,lv]);
+    if(pdCkMemo.k===key9)return pdCkMemo.v&&{order:pdCkMemo.v.order.map(function(z){return z.slice();}),line:pdCkMemo.v.line,walk:pdCkMemo.v.walk};
+    var ans9=(function(){
+      var B9=(bl||[]).slice().sort(function(a9,b9){return a9[0]-b9[0];}),SC=[[0,1,PD_LLM],[0,1.2,5],[15,1.2,0],[30,1,0]],MIN9=10,CAP9=150000,MOREW9=5,low={},lowAll=0,LL9=0,LW9=0;
+      ord.forEach(function(z){if(!llAt[z[0]])LL9+=V[z[0]][z[1]]||0;LW9+=z[2]||0;}); /* the rule's day as the page adds it up: LL9 its minutes in lines, LW9 its walking */
+      ids.forEach(function(r){var m=null,k;if(llAt[r])m=PD_LLW;else for(k=0;k<np;k++)if(V[r][k]!==null&&V[r][k]!==undefined&&(m===null||V[r][k]<m))m=V[r][k];low[r]=(m||0)+(AL[r]||0);lowAll+=low[r];}); /* the least each ride can take: what is still to come can never take less */
+      function colAt(c){var k;for(k=0;k<np;k++)if(c<sp[k][1])return k;return np-1;}
+      function lineIn(r,k){var v=V[r][k],i;for(i=1;i<np&&(v===null||v===undefined);i++){v=V[r][k+i];if(v===null||v===undefined)v=V[r][k-i];}return v||0;}
+      function clr(c,d){var i;for(i=0;i<B9.length;i++)if(c<B9[i][1]&&c+d>B9[i][0])c=B9[i][1];return c;} /* where d minutes begun at c really begin */
+      function step(r,c,pv,m){var wd=(pv===null)?wg(r):wk(pv,r),a=clr(c,wd)+wd,d,a2; /* [done, minutes of its hour left or null, begun] */
+        if(llAt[r])return [Math.max(a,llAt[r].t)+PD_LLW+(AL[r]||0),llAt[r].t+60-a,a];
+        d=Math.round(lineIn(r,colAt(a))*m)+(AL[r]||0);a2=clr(a,d);if(a2!==a){a=a2;d=Math.round(lineIn(r,colAt(a))*m)+(AL[r]||0);a=clr(a,d);}
+        return [a+d,null,a];}
+      function pass9(o,s){var i,c=t0+SC[s][0],pv=null,x;for(i=0;i<o.length;i++){x=step(o[i],c,pv,SC[s][1]);if(x[1]!==null&&x[1]<SC[s][2])return false;c=x[0];pv=o[i];}return true;} /* does the order pass test s */
+      function seat(o){var c=t0,pv=null,k9=[],out=[],i,x,nx=np-1,line=0,walk=0,pg=0; /* the order under the parts of the day, or null: a ride with no line on file in its part, a day with more minutes in lines than the rule's, or one that walks over MOREW9 minutes further */
+        o.forEach(function(r){x=step(r,c,pv,1);k9.push(llAt[r]?llAt[r].k:colAt(x[2]));c=x[0];pv=r;});
+        for(i=n-1;i>=0;i--){if(llAt[o[i]])nx=llAt[o[i]].k;else if(k9[i]>nx)k9[i]=nx;}
+        for(i=0;i<n;i++){if(i&&!llAt[o[i]]&&k9[i]<k9[i-1])k9[i]=k9[i-1];if(i&&k9[i]<k9[i-1])return null;if(V[o[i]][k9[i]]===null||V[o[i]][k9[i]]===undefined)return null;}
+        pv=null;o.forEach(function(r,i9){var w9=(pv===null)?wg(r):wk(pv,r);out.push([r,k9[i9],w9]);line+=V[r][k9[i9]]||0;walk+=w9;if(!llAt[r])pg+=V[r][k9[i9]]||0;pv=r;});
+        return (pg>LL9||walk>LW9+MOREW9)?null:{order:out,line:line,walk:walk};}
+      function search(need,bf){var best=null,nodes=0,used={},seq=[],ns=SC.length; /* need[s]: test s must be passed */
+        function go(cs,pv,pi,left,rem){var opts,i,s,r,isP,nc,ok,x,st9;
+          if(nodes++>CAP9)return;if(left===0){if(cs[0]<bf){st9=seat(seq);if(st9){bf=cs[0];best=st9;}}return;}if(cs[0]+rem>=bf)return;
+          opts=(pi<pins.length)?[pins[pi]]:[];for(i=0;i<std.length;i++)if(!used[std[i]])opts.push(std[i]);
+          for(i=0;i<opts.length;i++){r=opts[i];isP=!!llAt[r];nc=[];ok=true;
+            for(s=0;s<ns&&ok;s++){x=step(r,cs[s],pv,SC[s][1]);if(isP&&need[s]&&x[1]<SC[s][2])ok=false;nc.push(x[0]);}
+            if(!ok){if(isP)return;continue;} /* the next timed ride already fails from here: nothing put ahead of it can mend that */
+            if(!isP)used[r]=1;seq.push(r);go(nc,r,isP?pi+1:pi,left-1,rem-low[r]);seq.pop();if(!isP)delete used[r];}}
+        var c0=[];for(var s9=0;s9<ns;s9++)c0.push(t0+SC[s9][0]);go(c0,null,0,n,lowAll);return best;}
+      var incP=(function(){var c=t0,pv=null;ids.forEach(function(r){c=step(r,c,pv,1)[0];pv=r;});return c;})(), /* when the rule's day is done by the clock */
+        late9=Math.min(Math.max(lv+PD_SLACK,incP),incP+MIN9),L=[3,1,0],li,got=null,has=SC.map(function(q9,s9){return pass9(ids,s9);}),need,all9,s8; /* has[s]: the rule's day passes test s */
+      for(li=0;li<L.length&&!got;li++){need=[];all9=true;for(s8=0;s8<SC.length;s8++){need.push(s8<=L[li]||has[s8]);if(s8<=L[li]&&!has[s8])all9=false;} /* NEVER LESS SAFE: whatever is asked at this step, a test the rule's day passes is always asked of the clock's day too */
+        if(all9)return search(need,incP-MIN9+1); /* the rule's day passes these tests: only a day MIN9 minutes sooner replaces it */
+        got=search(need,late9+1);} /* it fails one: the soonest day that passes them, if one ends in time */
+      return got;})();
+    pdCkMemo={k:key9,v:ans9&&{order:ans9.order.map(function(z){return z.slice();}),line:ans9.line,walk:ans9.walk}};return ans9;}
+  var pdCkMemo={k:null,v:null};
   function pdLlWhy(t,sp,o,c,st,lv){ /* 0728vm A WRONG TIME DOES NOT LOSE THE RIDE: why a Lightning Lane time is outside the day, in words that finish "is ..." - or "" when a part of the day (sp: each part's start and end) holds it. The park's hours first, then the guest's own two times; a time in a part too short to plan is outside her time at the park */
     var i;for(i=0;i<sp.length;i++)if(t>=sp[i][0]&&t<sp[i][1])return "";
     if(t===c)return "at closing time, "+pdClk(c);
@@ -12075,7 +12121,8 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     (function(){var pn=[],rs=[],pv=null,wg9=function(b){return w?wk(g0,b):0;}; /* 0728wa: the rule gave each Lightning Lane ride its part; where it stands INSIDE the part is the clock's to say (pdPinSeat). The rides without a time keep the rule's order among themselves, their walks read again without the timed rides between them, and the timed rides are then seated by their clock. No ride changes its part and none steps off */
       sol.order.forEach(function(q){if(llAt[q[0]])pn.push(q[0]);else rs.push([q[0],q[1],0]);});if(!pn.length)return;
       rs.forEach(function(z){z[2]=(pv===null)?wg9(z[0]):wk(pv,z[0]);pv=z[0];});
-      sol={order:rs,off:sol.off,line:sol.line,walk:pdPinSeat(rs,pn,llAt,V,AL,act.map(function(ci){return span(ci)[0];}),wk,wg9,BL.map(function(b9){return [b9.a,b9.b];}))};})();
+      sol={order:rs,off:sol.off,line:sol.line,walk:pdPinSeat(rs,pn,llAt,V,AL,act.map(function(ci){return span(ci)[0];}),wk,wg9,BL.map(function(b9){return [b9.a,b9.b];}))};
+        if(!opt.sub){var cp9=pdClockPlan(sol.order,llAt,V,AL,wk,wg9,act.map(function(ci){return span(ci);}),BL.map(function(b9){return [b9.a,b9.b];}),useEE?e0:st,lv);if(cp9)sol={order:cp9.order,off:sol.off,line:cp9.line,walk:cp9.walk};}})(); /* 0728wd: on a Lightning Lane day the clock may take out standing (pdClockPlan, below pdPinSeat). Not for a re-order from now (opt.sub), and her own order is still hers (pdOrdOwn, next) */
     var own9=null; /* 0728vc HER ORDER: opt.hers is her picks; the rule's answer above is the app's order, kept for the comparison and for the rides she did not tap */
     if(opt.hers&&opt.hers.length&&!opt.sub&&R.length){var oq9=pdOrdOwn(R,V,LEN,AL,wk,function(b){return w?wk(g0,b):0;},dc,PD_SLACK,sol,opt.hers,llAt,act.map(function(ci){return span(ci)[0];}),BL.map(function(b9){return [b9.a,b9.b];}));own9=oq9.hers;sol=oq9.sol;}
     S.forEach(function(x){byId[x.id]=x;});
