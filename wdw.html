@@ -3748,7 +3748,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vz</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wa</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -11970,14 +11970,16 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
       b9.order.forEach(function(z){Bq.order.push([z[0],z[1],z[2]]);Bq.line+=V[z[0]][z[1]]||0;Bq.walk+=z[2]||0;});Bq.off=Bq.off.concat(b9.off);}
     var useA=(eq(A.off,Bq.off)&&A.line<Bq.line),U=useA?A:Bq,ord=U.order.map(function(z){return [z[0],z[1],z[2]];}),walk=U.walk,first=null;
     T.forEach(function(r){if(first===null&&U.off.indexOf(r)<0)first=r;});
-    if(pins.length){
-      pins.slice().sort(function(a9,b9){return llAt[a9].t-llAt[b9].t;}).forEach(function(r){var k=llAt[r].k,t9=llAt[r].t,cl=p0[k],at=ord.length,j,d9;
-        for(j=0;j<ord.length;j++){if(ord[j][1]<k)continue;if(ord[j][1]>k){at=j;break;}
-          d9=(V[ord[j][0]][k]||0)+(AL[ord[j][0]]||0)+(ord[j][2]||0);if(cl+d9/2>=t9){at=j;break;}cl+=d9;}
-        ord.splice(at,0,[r,k,0]);});
-      var pv=null;walk=0;ord.forEach(function(z){z[2]=(pv===null)?wg(z[0]):wk(pv,z[0]);walk+=z[2];pv=z[0];});} /* the walks, read again along the day as it now stands */
+    if(pins.length)walk=pdPinSeat(ord,pins,llAt,V,AL,p0,wk,wg); /* 0728wa: the seat rule is one function now (pdPinSeat, below), asked by her order and by the app's order alike */
     return {sol:{order:ord,off:U.off.slice(),line:U.line+llSum(ord),walk:walk},
       hers:{picks:T,first:first,used:useA?"A":"B",same:eq(U.off,app.off),mine:{line:U.line,off:U.off.slice()},app:{line:appL,off:app.off.slice(),ids:seq9}}};}
+  function pdPinSeat(ord,pins,llAt,V,AL,p0,wk,wg){ /* 0728wa A LIGHTNING LANE TIME STANDS WHERE ITS CLOCK FALLS (owner glass of the live 0728vy, Sat Dec 26, 2026, 11:16 PM - Hollywood Studios for Sun Dec 27 with a family's three Lightning Lane times from Disney's app, Star Tours 11:45, Alien Swirling Saucers 12:50, Smugglers Run 2:00 - the plan read 1 Star Tours, 2 Smugglers Run 2:00, 3 Alien Swirling Saucers 12:50; 11:22 PM: "why is it putting the 2 LL in front of the 12:50"). The rides with a Lightning Lane time (pins) are seated into ord, a day's order that holds none of them: earliest time first, each in its time's part, among that part's rides where its own time falls - a clock is walked from where the part begins (p0), and the ride stands ahead of the first ride whose line would be half done or more by its time. Then every walk is read again along the day as it now stands; the walking total is returned. This was HER ORDER's rule alone (0728vc, pdOrdOwn). The app's own order gave a Lightning Lane ride its part and a short line and let the rule (pdSolve) order the part by the shortest walk, which knows no clock - so two times in one part could stand out of order, and a 2:00 stood ahead of a 12:50. SAME QUESTION SAME ANSWER: both orders ask here */
+    pins.slice().sort(function(a9,b9){return llAt[a9].t-llAt[b9].t;}).forEach(function(r){var k=llAt[r].k,t9=llAt[r].t,cl=p0[k],at=ord.length,j,d9;
+      for(j=0;j<ord.length;j++){if(ord[j][1]<k)continue;if(ord[j][1]>k){at=j;break;}
+        d9=(V[ord[j][0]][k]||0)+(AL[ord[j][0]]||0)+(ord[j][2]||0);if(cl+d9/2>=t9){at=j;break;}cl+=d9;}
+      ord.splice(at,0,[r,k,0]);});
+    var pv=null,walk=0;ord.forEach(function(z){z[2]=(pv===null)?wg(z[0]):wk(pv,z[0]);walk+=z[2];pv=z[0];}); /* the walks, read again along the day as it now stands */
+    return walk;}
   function pdLlWhy(t,sp,o,c,st,lv){ /* 0728vm A WRONG TIME DOES NOT LOSE THE RIDE: why a Lightning Lane time is outside the day, in words that finish "is ..." - or "" when a part of the day (sp: each part's start and end) holds it. The park's hours first, then the guest's own two times; a time in a part too short to plan is outside her time at the park */
     var i;for(i=0;i<sp.length;i++)if(t>=sp[i][0]&&t<sp[i][1])return "";
     if(t===c)return "at closing time, "+pdClk(c);
@@ -12058,6 +12060,10 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       x.ll=pdClk(lt,false);if(x.ll.indexOf(":")<0)x.ll+=":00";x.llt=lt;
       V[x.id]=act.map(function(ci,ai){return ai===hit?PD_LLW:null;});llAt[x.id]={k:hit,t:lt};}); /* the ride leaves the standby line: it sits in its time's part with a short line and the others re-plan around it (sheet 794) */
     var sol=R.length?pdSolve(R,V,LEN,AL,wk,function(b){return w?wk(g0,b):0;},dc,PD_SLACK,true):{order:[],off:[],line:0,walk:0},byId={}; /* 0728tf K-A: S is in keep-first order (a Lightning Lane time, then the longest lines) */
+    (function(){var pn=[],rs=[],pv=null,wg9=function(b){return w?wk(g0,b):0;}; /* 0728wa: the rule gave each Lightning Lane ride its part; where it stands INSIDE the part is the clock's to say (pdPinSeat). The rides without a time keep the rule's order among themselves, their walks read again without the timed rides between them, and the timed rides are then seated by their clock. No ride changes its part and none steps off */
+      sol.order.forEach(function(q){if(llAt[q[0]])pn.push(q[0]);else rs.push([q[0],q[1],0]);});if(!pn.length)return;
+      rs.forEach(function(z){z[2]=(pv===null)?wg9(z[0]):wk(pv,z[0]);pv=z[0];});
+      sol={order:rs,off:sol.off,line:sol.line,walk:pdPinSeat(rs,pn,llAt,V,AL,act.map(function(ci){return span(ci)[0];}),wk,wg9)};})();
     var own9=null; /* 0728vc HER ORDER: opt.hers is her picks; the rule's answer above is the app's order, kept for the comparison and for the rides she did not tap */
     if(opt.hers&&opt.hers.length&&!opt.sub&&R.length){var oq9=pdOrdOwn(R,V,LEN,AL,wk,function(b){return w?wk(g0,b):0;},dc,PD_SLACK,sol,opt.hers,llAt,act.map(function(ci){return span(ci)[0];}));own9=oq9.hers;sol=oq9.sol;}
     S.forEach(function(x){byId[x.id]=x;});
