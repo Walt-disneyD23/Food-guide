@@ -3739,7 +3739,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vw</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728vx</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4466,7 +4466,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
       els:function(){if(tipKeep&&document.contains(tipKeep)&&tipVis(tipKeep))return [tipKeep];var a=document.querySelectorAll("#pgMyRides .mr-bell"),i;for(i=0;i<a.length;i++)if(tipVis(a[i])){tipKeep=a[i];return [a[i]];}return null;},used:"#pgMyRides .mr-bell"},
     p8:{say:"<b>Your call on the order.</b> Best deals goes for the best deal, counting the walk. Fewer steps keeps you close. My order is yours.",below:false,ctx:function(){return navTab==="today"&&!tipHome();},
       els:function(){var b=tipQ("#pgToday .ty-osw");return b?[b]:null;},used:"#pgToday .ty-osw button"},
-    p7:{say:"<b>Finished a ride? Tap its circle.</b> That tells the board where you are, so it can pick your next ride from there.",below:true,pad:6,rad:"50%",ctx:function(){return navTab==="today"&&!tipHome();},
+    p7:{say:"<b>Finished a ride? Tap its circle.</b> That tells the board where you are, so it can pick your next ride from there.",below:true,pad:6,rad:"50%",ctx:function(){return navTab==="today"&&!tipHome()&&!(typeof tdLens!=="undefined"&&tdLens==="mine");}, /* 0728vx: not in My order - there nothing moves unless she moves it, so "it can pick your next ride from there" would not be true; it waits for Best deals or Fewer steps */
       els:function(){if(!tipOver("p8")&&tipQ("#pgToday .ty-osw"))return null; /* the switch's note comes first on a board that has the switch */
         if(tipKeep&&document.contains(tipKeep)&&tipVis(tipKeep))return [tipKeep];var a=document.querySelectorAll("#pgToday .td-ckc:not(.on)"),i;for(i=0;i<a.length;i++)if(tipVis(a[i])){tipKeep=a[i];return [a[i]];}return null;},used:"#pgToday .td-ckc"}
   };
@@ -10594,6 +10594,7 @@ function tdPartWord(){ /* 0719l: clause-earned day-part — unmapped windows sta
     if(e.__pp)return;
     var t=e.target&&e.target.closest?e.target.closest(PP_TAP):null;
     if(!t)return;
+    if(t.hasAttribute("data-tdsl")&&e.target.closest(".td-ckc,.td-grip"))return; /* 0728vx MY ORDER'S CIRCLE CHECKS THE RIDE OFF (owner glass of the live 0728vw, Sat Dec 26, 2026, 8:53 PM: on his board in My order "it had the ring around the circle to check it but it doesn't do anything ... I hit it and nothing"; 8:57 PM, the ride's sheet on his glass: "If I tap the circle on jungle cruise in my order. This is what comes up"). A My order row carries data-tdsl, so this intercept took EVERY tap inside it - the circle's and the grip's too - and replayed it 150 ms later as a tap on the row: on Today the ride's sheet opened and nothing was checked off; on a trip's day the pin sheet opened; and the grip's own "a bare tap stays inert" never ran. It had been so since the circle and this intercept first met (0715h, 0717g); the app's two orders draw rows without data-tdsl, which is why the circle worked there. The row's two controls of its own are not the row (0728ri's rule for every other row): their taps go straight to them, unlit and undelayed. A tap on the row's body is lit and replayed as before */
     e.stopImmediatePropagation();e.stopPropagation();e.preventDefault();
     if(t.__hit)return;
     t.__hit=1;t.classList.add("hit");
