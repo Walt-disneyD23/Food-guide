@@ -3681,6 +3681,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     <div class="g2-kv"><span class="k">Just reopened</span><span><span class="td-brg gv">GO NOW — 16 under typical.</span><span class="td-re"> Just reopened.</span> A deal on a ride that has just come back up says that too.</span></div>
     <div class="g2-kv"><span class="k">No history</span><span><i>No later history to compare — go by the line.</i></span></div>
     <div class="set-lab">What else you’ll see</div>
+    <div class="g2-card"><div class="td-lane"><span>A busy or a quiet day</span><b>right now</b></div><div class="g2-body"><b>The line under the park’s name.</b> <i>Lines here are running about 60% longer than usual right now.</i> This park’s headliners against each one’s recent history for this half-hour. It says nothing on a usual day.</div></div>
     <div class="g2-card"><div class="td-lane"><span>No deals right now</span><b>best of what is left</b></div><div class="g2-body"><b>Everything left is running above what it typically drops to later today.</b> A good time for a meal, a show or a break. The order still stands — the choice is yours.</div></div>
     <div class="g2-card"><div class="td-lane"><span>First, at the open</span><b>from typical waits</b></div><div class="g2-body"><b>Before the gates.</b> Ordered from typical waits; it goes live when the rides open. A ride that won’t be open yet when you could reach it is held back.</div></div>
     <div class="g2-card"><div class="td-lane"><span>Lightning Lane</span><b>your own time</b></div><div class="g2-body"><b>Have one booked in Disney’s app?</b> Tap <b>Lightning Lane</b> up top and add its time. The board seats that ride by its time and fits the others around it: <i>Your Lightning Lane. The rides above fit before your window.</i> When its window opens, or it’s time to walk over, its number pulses.</div></div>
@@ -3748,7 +3749,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728we</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wg</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -5280,16 +5281,11 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(typeof pfCallouts!=="function")return null;
     var m=pfCallouts("all");
     if(!m||m.state==="nobase"||m.state==="thin"||m.state==="closed")return null;
-    var tx;
-    if(m.state==="quiet")tx='<b>Callouts</b> \u2014 nothing unusual right now.';
-    else{
-      var n=m.cards.length+(m.moreN||0),c=m.cards[pfLead(m)]; /* 0728lv: the line names the chapter's lead - the same door */
-      var frag=c.kind==="go"?'<b>'+esc(rdClampNm(c.nm))+'</b> <b class="rd-go">'+c.delta+' under</b>'
-        :c.kind==="rough"?'<b>'+esc(rdClampNm(c.nm))+'</b> <b>'+c.delta+' over</b>'
-        :'<b>'+esc(rdClampNm(c.nm))+'</b> just reopened';
-      tx='<b>Callouts</b> \u2014 '+n+' callout'+(n===1?'':'s')+' \u00b7 '+frag;
-    }
-    return '<div class="rd-row rd-door" id="rdCpDoor"><span class="ic"><span class="dot" style="background:var(--accent-tint)"></span></span><div class="tx">'+tx+'</div><span class="chev">\u25b8</span></div>';
+    /* 0728wg K-E (sheet 1256; owner, 11:47 AM: "Wonder if we even need it there"; 11:50 AM, of K-E then K-D: "I'm good with those leans"): the row is there only for a deal - the chapter's lead when it is a Go now, else the first Go now among the cards - with the ride's whole name. A day with no deal has no row; the headline already says how the lines are, and the callouts keep their own chapter down the page. Still the chapter's door (the glide). */
+    if(m.state==="quiet"||!m.cards||!m.cards.length)return null;
+    var c=m.cards[pfLead(m)],i9;if(!c||c.kind!=="go"){c=null;for(i9=0;i9<m.cards.length;i9++)if(m.cards[i9].kind==="go"){c=m.cards[i9];break;}}
+    if(!c)return null;
+    return '<div class="rd-row rd-door" id="rdCpDoor"><span class="ic"><span class="dot" style="background:#7ef0bd"></span></span><div class="tx"><b class="rd-go">Go now</b> \u2014 <b>'+esc(c.nm)+'</b>, '+c.delta+' under its usual</div><span class="chev">\u25b8</span></div>';
   }
   function rdClampNm(n){ /* 0718u (parked 0718d): ♪ titles clamp word-safe at 30 + ellipsis; one token to retune */
     n=String(n||"");if(n.length<=30)return n;
@@ -5566,10 +5562,21 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     var wasOpen=!!(prevL&&prevL.classList.contains("open"));
     var prevScroll=wasOpen?prevL.scrollTop:0;
     var dn=rdDownClause(rdDownState());
-    var h=vdLine(vdVerdict()); /* L-32 Cut 4 (0718i): the verdict takes the read's top seat */
-    h+=dn?dn.door+dn.list:"";
-    h+=[rdPulseClause(),rdTonightClause(),rdLtgClause(),rdFestClause(),rdShowClause(),rdOtdClause()].filter(Boolean).join(""); /* 0718n: the tonight seat, clause 4 · 0718s: lightning, clause 5 · 0726e: the festival's two moments, edges only (THE INCIDENT LEADS keeps it below lightning) */
+    /* 0728wg THE HERO LEADS WITH HOW THE PARKS ARE RUNNING (sheet 1255 B, owner 11:46 AM "I like b as well"). The headline is the day's pace in the Today board's own words (rcPaceSay, with its usual-day face), in its own seat above the read; the old verdict row (vdLine) is retired from the hero. Then what is happening now: rides down, lightning (an alert never folds), the deal. Then the day's notes - tonight, the festival, the next show, on this day - behind one door that names what is inside (sheet 1258 D-2, 11:55 AM "I like D2 as well. Cleans it up a bit"); a lone note stands without a door. The door's open state survives the rebuild, as the down list's does. */
+    var prevT=el.querySelector("#rdTdList"),wasT=!!(prevT&&prevT.style.display!=="none");
+    var lead9=(typeof rcPaceSay==="function")?rcPaceSay("all",1):"",ld9=document.getElementById("rdPaceLead");
+    if(!ld9&&el.parentNode){ld9=document.createElement("div");ld9.id="rdPaceLead";ld9.style.cssText="font:700 18px/1.32 var(--font-display);color:#fff;margin:14px 2px 6px;text-wrap:balance;text-align:left;position:relative;z-index:1";el.parentNode.insertBefore(ld9,el);}
+    if(ld9){ld9.innerHTML=lead9;ld9.hidden=!lead9;}
+    var h=dn?dn.door+dn.list:"";
+    h+=[rdLtgClause(),rdPulseClause()].filter(Boolean).join("");
+    var tn9=rdTonightClause()||"",fs9=rdFestClause()||"",sw9=rdShowClause()||"",ot9=rdOtdClause()||"",td9=tn9+fs9+sw9+ot9,tg9=[];
+    if(tn9){var ds9=(typeof tpToday==="function")?tpToday():null,tp9=(ds9&&typeof rdTnParty==="function")?rdTnParty(ds9):null,tr9=(ds9&&typeof rdTnRace==="function")?rdTnRace(ds9):null;if(tp9)tg9.push("tonight\u2019s party");if(tr9)tg9.push("race weekend");if(!tp9&&!tr9)tg9.push("tonight\u2019s hours");}
+    if(fs9)tg9.push("the festival");if(sw9)tg9.push("the next show");if(ot9)tg9.push("on this day");
+    if(td9.split('class="rd-row').length-1>=2)h+='<div class="rd-row rd-door'+(wasT?' open':'')+'" id="rdTdDoor"><span class="ic"><span class="dot" style="background:#9aa3ff"></span></span><div class="tx"><b>Today</b> \u2014 '+tg9.join(" \u00b7 ")+'</div><span class="chev">\u25BE</span></div><div id="rdTdList" style="display:'+(wasT?'block':'none')+'">'+td9+'</div>';
+    else h+=td9;
     el.innerHTML=h;
+    var tdD9=document.getElementById("rdTdDoor"),tdL9=document.getElementById("rdTdList");
+    if(tdD9&&tdL9)tdD9.addEventListener("click",function(ev){ev.stopPropagation();var o9=tdL9.style.display==="none";tdL9.style.display=o9?"block":"none";tdD9.classList.toggle("open",o9);});
     var door=document.getElementById("rdDnDoor"),list=document.getElementById("rdDnList");
     if(door&&list){
       var rdApplyOpen=function(open){door.classList.toggle("open",open);list.classList.toggle("open",open);};
@@ -15899,6 +15906,24 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     return '<button class="pb-row pb-slim'+(dim?' off':'')+'" data-typk="'+esc(pk)+'" type="button"><span class="pb-m m"><span class="pb-nm"><i class="dot'+(open===true?' open':'')+'"></i>'+esc(pk)+'</span>'+body+(tg9?'<span class="ty-tags">'+tg9+'</span>':'')+'</span>'+hl+'<span class="pb-chv">\u203a</span></button>';
   }
   var BV_UNDER=5,BV_GAP=4,tyBvPoll=-1,tyBv={seat:null,cand:null,ct:0},tyBvNow=null; /* 0728cv BEST VALUE RIGHT NOW: the hero's own ±5 as the under floor; the gap keeps a wash honest; the seat is in-memory only (the rebreak precedent) */
+  /* 0728wf THE DAY'S PACE IS SAID IN PLAIN WORDS, AND USED BY NOTHING (owner, Sun Dec 27, 2026; sheet 1252 A, 10:34 AM: "I would say A. Plain words"; step 0 of four - Holiday-Lift-Study-1: the board reads a 42-day usual and is blind to a holiday rush by design; how the park is running today, read off its own lines, came closest to the afternoon in every kind of week on 813 banked days, and the park's headliners right now read it as well as every ride over two hours).
+     rcPaceRead: one park - its ratified headliners' live waits, and their half-hour typicals, each added up. The Best value read's own laws stand (0728cv, 0728dk, 0728do): regular hours only; a ride speaks only on a ladder of ten (never the ordinary pool on a party face); the park speaks only with half its headliners posting. null = the park cannot speak.
+     rcPace: a park, or every park that can speak ("all"): r = live over usual; pct = that as a percentage over or under, to the nearest ten.
+     rcPaceSay: the sentence, or "" on a usual day (within 20% either way) and whenever the park cannot speak. NOTHING ELSE READS THE PACE: no order, no callout, no number moves by it. */
+  function rcPaceRead(pk){
+    if(typeof pfBase==="undefined"||!pfBase||!pfBase.rides)return null;
+    var inf=parkInfo[pk],now=Date.now();if(!inf||isOpenNow(inf)!==true)return null;
+    if(!inf.open||now<new Date(inf.open).getTime())return null;if(inf.close&&now>new Date(inf.close).getTime())return null;
+    var bkey=String(Math.floor(pfEtMin()/30)),fam=HEADLINERS[pk]||[],face=tdFaceNow(pk),a=0,b=0,n=0;
+    fam.forEach(function(hd){var id=hd.id;if(!pfBase.rides[id])return;var L=tdLadder(id,bkey,face),arr=L.arr;if(!arr||arr.length<10)return;if(L.rung===3)return;var lv=liveById[id];if(!lv||lv.status!=="OPERATING"||typeof lv.wait!=="number")return;a+=lv.wait;b+=pfQuartiles(arr).med;n++;});
+    if(!fam.length||n*2<fam.length||b<=0)return null;return {a:a,b:b,n:n};}
+  function rcPace(scope){var a=0,b=0,n=0,k=0;
+    (scope==="all"?PARK_DEF.map(function(p){return p.key;}):[scope]).forEach(function(pk){var x=rcPaceRead(pk);if(x){a+=x.a;b+=x.b;n+=x.n;k++;}});
+    if(!k||b<=0)return null;var r=a/b;return {r:r,pct:Math.round((r-1)*10)*10,n:n,parks:k};}
+  function rcPaceSay(scope,usual9){var p=rcPace(scope);if(!p)return "";var w9=(scope==="all"?'Lines across the parks are':'Lines here are'); /* 0728wg Q-B (sheet 1257, owner 11:52 AM "I like QB as well"): asked with usual9 (Live's hero, where the sentence is the headline) a day within 20% of usual says so - "close to usual"; the Today board's line still says nothing on such a day */
+    if(Math.abs(p.pct)<20)return usual9?w9+' running <b>close to usual</b> right now.':"";
+    var how=(p.pct>=130)?'<b>more than twice as long</b> as':(p.pct>=100)?'about <b>twice as long</b> as':(p.pct>0)?'about <b>'+p.pct+'% longer</b> than':'about <b>'+(-p.pct)+'% shorter</b> than';
+    return w9+' running '+how+' usual right now.';} /* no "est." of its own: est. speaks once per surface (the mock-6 law), and the hero's crowd line one row up carries it; "about" is the sentence's own hedge */
   function tyBestValueRead(){ /* 0728cv: the snapshot — per park, its ratified headliners' live waits against their half-hour typicals (the LIVE hero's vdVerdict measure, per park); floors 1–3 here, the margin too; the seat discipline lives in tyBestValue */
     if(typeof pfBase==="undefined"||!pfBase||!pfBase.rides)return null;
     var bkey=String(Math.floor(pfEtMin()/30)),out=[],now=Date.now(),anyOpen=false,ahead=false,inReg=0;
@@ -16073,7 +16098,7 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
     if(!gdn&&!dn0){var gf=tyFactPick(T,ds,pk);
       if(gf)fct='<div class="ty-fact"><div class="ty-pline">'+(gf.em?gf.em+' ':'')+(open===true?'Up ahead: ':'')+'<b>'+esc(gf.nm)+'</b> '+esc(gf.tx)+'</div><button class="ty-fx" data-tyfx type="button" aria-label="Dismiss">\u2715</button></div>';}
     return '<button class="ty-back" data-tyback type="button">\u2039 All parks</button>'+
-      '<div class="tph ty-tph"><div class="eb">Today \u00b7 '+wd+', '+tpMD(ds)+'</div><h2>'+esc(pk)+'</h2>'+(sub?'<div class="sub">'+sub+'</div>':'')+pg+gdn+trp+pl+eel+fct+'</div>'; /* 0727d: the trip line seats after the incident (THE INCIDENT LEADS), before the night line */
+      '<div class="tph ty-tph"><div class="eb">Today \u00b7 '+wd+', '+tpMD(ds)+'</div><h2>'+esc(pk)+'</h2>'+(sub?'<div class="sub">'+sub+'</div>':'')+pg+gdn+(function(){var q9=(typeof rcPaceSay==="function")?rcPaceSay(pk):"";return q9?'<div class="ty-pgl" data-typace>'+q9+'</div>':'';})()+trp+pl+eel+fct+'</div>'; /* 0727d: the trip line seats after the incident (THE INCIDENT LEADS), before the night line */
   }
   /* ===== 0720i (TY): THE CROSS-REFERENCE CUT \u2014 the earned promotion + the bell line.
      Ratified \u00a78 + today-mock-3 (Aug 8): CONFIRMED (two polls \u2014 the 2-tick family) \u00b7
