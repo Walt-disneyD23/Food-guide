@@ -434,7 +434,7 @@
   .pf-pk{font-size:var(--fs-small);font-weight:600;color:var(--muted-2)}
   .pf-clock{color:var(--muted-2)}
   .pf-basis{font-size:var(--fs-meta);color:var(--muted-2);padding:8px 2px 4px;border-top:1px solid var(--line);margin-top:2px}
-  .pf-basis .fp-rest[hidden]{display:none} .pf-basis .fp-more{color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap;margin-left:0} .pf-basis .fp-more::after{content:"more ›"} .pf-basis[data-fp="open"] .fp-more{display:none} /* 0728kj P-C THE FINE PRINT FOLDS TO ITS MEASURE (owner-ruled Nov 4, 7:51 PM): the first clause stays on the card, the rest waits behind more - and the word is drawn by CSS so the line's textContent is the whole sentence, as every reader expects */
+  .pf-basis .fp-rest[hidden]{display:none} .pf-basis .fp-more{color:var(--accent);font-weight:600;cursor:pointer;white-space:nowrap;margin-left:0} .pf-basis .fp-more::after{content:"more ›"} .pf-basis[data-fp="open"] .fp-more{display:none} .pf-basis[data-fp="1"]~.pf-basis[data-pfwho],.pf-basis[data-fp="1"]~.pf-basis[data-pfpace],.pf-basis[data-fp="1"]~.pf-basis[data-pfgo]{display:none} .pf-basis[data-fp-door][data-fp="1"] .fp-more::before{content:" \00b7  ";color:var(--muted-2);font-weight:400} /* 0728wl THE BUSY DAY'S LINES WAIT BEHIND THE FIRST (owner glass Dec 28, 8:12 AM, four lines of fine print under the list: "I think all this should be collapsed behind the first line. It's cluttering the view."; sheet 1274): while the card's first line is folded the three busy-day lines are not shown; its own "more" opens all of it in place, for the session. Where the first line has no second clause of its own (the empty list) it still carries the door (data-fp-door), the mark drawn by CSS so the words stay byte for byte */ /* 0728kj P-C THE FINE PRINT FOLDS TO ITS MEASURE (owner-ruled Nov 4, 7:51 PM): the first clause stays on the card, the rest waits behind more - and the word is drawn by CSS so the line's textContent is the whole sentence, as every reader expects */
   .pf-more{font-size:var(--fs-meta);font-weight:600;color:var(--muted);padding:9px 2px 2px;border-top:1px solid var(--line)}
   .pf-quiet{font-size:var(--fs-body);color:var(--muted);padding:14px 2px;text-align:center}
   /* 0711f: story door — G2 soft circle. Paint stays 15px so the feed stays calm; padding
@@ -3750,7 +3750,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wk</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wl</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -4566,6 +4566,9 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
         var key=String(head.nodeValue||"").trim();if(fpOpen[key]){el.setAttribute("data-fp","open");}else{rest.hidden=true;el.setAttribute("data-fp","1");}
         return;}
         from=k+3;}}
+    if(el.hasAttribute("data-fp-door")){ /* 0728wl: a line with nothing of its own to fold, and lines waiting behind it: the door alone */
+      var more9=document.createElement("span");more9.className="fp-more";more9.setAttribute("role","button");more9.setAttribute("tabindex","0");more9.setAttribute("aria-label","Show the whole note");el.appendChild(more9);
+      var h9=el.firstChild;el.setAttribute("data-fp",fpOpen[String(h9&&h9.nodeType===3?h9.nodeValue:"").trim()]?"open":"1");return;}
     el.setAttribute("data-fp","whole");}
   function fpFoldAll(root){var r=root&&root.querySelectorAll?root:document;if(r!==document&&r.matches&&r.matches(".pf-basis"))fpFold(r);var L=r.querySelectorAll(".pf-basis:not([data-fp])"),i;for(i=0;i<L.length;i++)fpFold(L[i]);}
   function fpShow(el){var rest=el.querySelector(".fp-rest");if(rest)rest.hidden=false;el.setAttribute("data-fp","open");var h=el.firstChild;fpOpen[String(h&&h.nodeType===3?h.nodeValue:el.textContent).trim()]=true;}
@@ -6358,7 +6361,7 @@ function alertIds(){var s={};[armed,reopen,reopenOnly,resolved].forEach(function
     if(m.state==="closed")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">'+(clRoom("Callouts",scope)||'Closed right now — callouts return when '+(scope==="all"?"the parks open":"the park opens")+'.')+'</div></div>'; /* 0728jp: the shared clause leads; the old sentence is the floor when the schedule proves no open */
     var basis=m.moreN>0
       ?'<div class="pf-basis">Showing the biggest departures from typical · '+esc(m.pool.short)+'</div>'
-      :'<div class="pf-basis">Typical = '+esc(m.pool.txt)+(m.state==="quiet"?'':' · quiet when nothing’s unusual')+'</div>'; /* 0727k b-A + basis (LABELS MOVE WITH VALUES): the line names each pool it drank — the ordinary window's own count, or the season's party nights */
+      :'<div class="pf-basis"'+((m.paced&&m.state==="quiet")?' data-fp-door':'')+'>Typical = '+esc(m.pool.txt)+(m.state==="quiet"?'':' · quiet when nothing’s unusual')+'</div>'; /* 0727k b-A + basis (LABELS MOVE WITH VALUES): the line names each pool it drank — the ordinary window's own count, or the season's party nights */
     if(m.paced)basis+=(m.pacedWho?'<div class="pf-basis" data-pfwho data-fp-keep="'+m.pacedWho.length+'">Running busy right now: '+esc(m.pacedWho.join(" \u00b7 "))+'. There:</div>':'')+'<div class="pf-basis" data-pfpace>Rough right now = long even for a day this busy.</div><div class="pf-basis" data-pfgo>Go now = short for a day this busy, and under its own typical.</div>'; /* 0728wh (sheet 1260 A): THE FINE PRINT EXPLAINS - it stands only while a park in view runs long enough to have moved the bar */
     if(m.state==="thin")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">Not enough history for this hour yet.</div>'+basis+'</div>';
     if(m.state==="quiet")return head+segO+'<div class="favcard pg-list"><div class="pf-quiet">'+(m.paced?'Nothing unusual — no ride is far off its own typical for a day this busy.':'Nothing unusual — no ride is far from its own typical right now.')+'</div>'+basis+'</div>';
@@ -14943,7 +14946,7 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
       pace:null,race:null,party:null,ltg:null,
       wx:(typeof rdWxRead==="function")?rdWxRead():null, /* 0728hu THE CARD WEARS THE HERO'S LANE: the current sky through the hero's own gated door (0728fj) — today's reading, ≤35 min old, or null */
       parks:[],early:null,down:null,shows:null};
-    if(typeof rcPaceParts==="function"){var v=rcPaceParts("all",1);if(v)D.pace=v;} /* 0728wh: the card says the hero\u2019s own headline (rcPaceParts) - the old verdict is asked by nothing */
+    if(typeof rcPaceParts==="function"){var v=rcPaceParts("all",1);if(v)D.pace=v;} if(typeof rcDateLead==="function"){var v9=rcDateLead();if(v9)D.paceLead=v9;} /* 0728wl THE CARD SAYS WHAT THE HERO SAYS (owner, Dec 27, 9:30 PM, of the card following the hero on the holiday dates: "I suppose it should"): where the date leads the hero it leads the card, the ordinary-day figure the smaller line under it */ /* 0728wh: the card says the hero\u2019s own headline (rcPaceParts) - the old verdict is asked by nothing */
     if(ds){
       if(typeof rdTnParty==="function")D.party=rdTnParty(ds);
       if(typeof rdTnRace==="function"){var rc=rdTnRace(ds);if(rc)D.race={word:String(rc.word||"").replace(/&amp;/g,"&"),open:!!rc.open};}
@@ -15137,7 +15140,11 @@ var wById={};walks.forEach(function(x){wById[x.id]=x;});
     if(D.headAvg!=null)y=big(String(D.headAvg),L,y+30,300,hc,[["average now",lf,C.muted,34],["headliner",lf,C.muted,44],["min",SG("900",50),hc,0]],16);
     else{y+=74;T("No headliner average right now",L,y,SG("700",34),C.muted);}
     /* the verdict \u2014 the read's own engine, three states, as one sentence */
-    if(D.pace){ /* 0728wh: the hero's headline, word for word; segLines wraps on the spaces each part ends with */
+    if(D.paceLead){ /* 0728wl: the date leads, as on the hero (sheet 1266 J-B) - the same three-part sentence, then the ordinary-day figure as one smaller, quieter line */
+      var v3=D.paceLead,vb3=SG("800",40),vr3=SG("700",40);
+      y=drawSegs(L,y+28+40,[["Lines across the parks are running ",vr3,C.ink],[v3.b+" ",vb3,(v3.dir==="over"?"#ffb197":v3.dir==="under"?"#7ef0bd":C.ink)],["right now.",vr3,C.ink]],CW,50);
+      y=drawSegs(L,y+44,[[v3.s,SG("600",30),C.muted]],CW,40);
+    }else if(D.pace){ /* 0728wh: the hero's headline, word for word; segLines wraps on the spaces each part ends with */
       var v2=D.pace,vb=SG("800",40),vr=SG("700",40);
       y=drawSegs(L,y+28+40,[[v2.a,vr,C.ink],[v2.b+" ",vb,(v2.dir==="over"?"#ffb197":v2.dir==="under"?"#7ef0bd":C.ink)],[String(v2.c).replace(/^ /,""),vr,C.ink]],CW,50);
     }
@@ -15935,8 +15942,8 @@ btn.addEventListener("click",function(ev){ev.stopPropagation();mrBellTap(btn.get
   function rcDateLead(){ /* 0728wj THE DATE LEADS ITS OWN WEEK (owner, Dec 27, 4:55 PM, of the hero saying "30% longer than an ordinary day" with "Lighter than a usual Dec 27" under it: "reads a little odd"; sheet 1266 J-B, 5:04 PM "Good with JB"): where the date line can speak, IT is the headline and the ordinary-day figure is the smaller line under it - one maker each (rcDateSay, rcPaceParts), re-seated, no new measure. Null wherever the date line is silent: the hero is then the ordinary-day sentence alone, as before */
     var d9=rcDateSay(),p9=d9?rcPaceParts("all",1):null;if(!d9||!p9)return null;
     var t9=p9.a.replace("Lines across the parks are running ","")+p9.b+p9.c.replace(" right now.",".");
-    return {h:'Lines across the parks are running <b>'+d9.charAt(0).toLowerCase()+d9.slice(1,-1)+'</b> right now.',s:t9.charAt(0).toUpperCase()+t9.slice(1)};}
-  function rcPaceParts(scope,usual9){var p=rcPace(scope);if(!p)return null;var w9=(scope==="all"?'Lines across the parks are':'Lines here are'); /* 0728wh THE CARD AND THE WRAP SAY THE DAY'S PACE IN THE SAME WORDS: the sentence in three parts - what leads, the figure, what follows - so the page (bold), the share card (its own ink on canvas) and Wrap (plain) all say one sentence from one maker. dir: over / under / usual. 0728wg Q-B: asked with usual9 it says so on a usual day; asked without (the Today board), it keeps quiet within 20% */
+    var b9=d9.charAt(0).toLowerCase()+d9.slice(1,-1);return {h:'Lines across the parks are running <b>'+b9+'</b> right now.',s:t9.charAt(0).toUpperCase()+t9.slice(1),b:b9,dir:(b9.indexOf('lighter')===0?'under':(b9.indexOf('busier')===0?'over':'usual'))};} /* 0728wl: the lead's own parts (b, dir) for the share card, which paints what the hero says */
+  function rcPaceParts(scope,usual9){if(scope==="all"&&typeof pfEtMin==="function"&&pfEtMin()<600)return null; /* 0728wl THE DAY SPEAKS ONCE IT CAN BE READ (owner glass Dec 28, 8:14 AM: "more than twice as long as an ordinary day" with two parks fifteen minutes open; 8:20 AM "I feel it should probably wait. And maybe even a bit past that?"; 8:22 AM, of 10 AM, "Yes that sounds good"). Measured (Holiday-Lift-Study-1 section 15, lift13): the resort's reading is off the day's own pace by 15%+ on 23% of days at 9 AM, 15% at 9:30, 6% at 10 AM. The RESORT's sentence speaks from 10 AM, the date line's own hour - here, so the hero, the share card and the date's lead keep one clock. A park's own line and the callouts' bar are not touched */var p=rcPace(scope);if(!p)return null;var w9=(scope==="all"?'Lines across the parks are':'Lines here are'); /* 0728wh THE CARD AND THE WRAP SAY THE DAY'S PACE IN THE SAME WORDS: the sentence in three parts - what leads, the figure, what follows - so the page (bold), the share card (its own ink on canvas) and Wrap (plain) all say one sentence from one maker. dir: over / under / usual. 0728wg Q-B: asked with usual9 it says so on a usual day; asked without (the Today board), it keeps quiet within 20% */
     if(Math.abs(p.pct)<20)return usual9?{a:w9+' running ',b:'close to an ordinary day',c:' right now.',dir:"usual"}:null;
     if(p.pct>=130)return {a:w9+' running ',b:'more than twice as long',c:' as an ordinary day right now.',dir:"over"};
     if(p.pct>=100)return {a:w9+' running about ',b:'twice as long',c:' as an ordinary day right now.',dir:"over"};
@@ -22164,9 +22171,7 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
       if(lp&&pk!=null)L.push({l:lp.name+" has the longest line so far — "+pk+" min.",sub:lp.park+"."+(gl&&!card?" "+gl:"")});
       if(!card&&open.length+rest.length>0){var all=open.concat(rest),mx=0,late=[];all.forEach(function(x){var ct=x.c?new Date(x.c).getTime():0;if(ct>mx){mx=ct;late=[x];}else if(ct===mx&&ct)late.push(x);});
         if(late.length&&late.length<all.length)L.push({l:names(late)+(late.length===1?" is":" are")+" open latest tonight, to "+clk(late[0].c)+".",sub:gl||""});}
-      try{v=(typeof rcPaceParts==="function")?rcPaceParts("all",1):null;}catch(e9){v=null;} /* 0728wh: the hero's own headline, plain */
-      if(v)L.push({l:v.a+v.b+v.c,sub:gl&&!card?gl:""});
-      if(!L.length)return {k:h.k,l:"The parks are opening.",sub:"The busiest park is named once every park is open."};
+      /* 0728wl: the day's pace left the morning's lines (owner, Dec 28, 8:33 AM, "Yes I'm good with that") - it sat here only BEFORE every park had opened, the hours its reading is loosest; 0728wh had added it */       if(!L.length)return {k:h.k,l:"The parks are opening.",sub:"The busiest park is named once every park is open."};
       t=L[((pwLeadDayN(ds)%L.length)+L.length)%L.length];
       return {k:h.k,l:t.l,sub:t.sub};
     }
