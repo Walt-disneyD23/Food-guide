@@ -3750,7 +3750,7 @@ try{var q=localStorage.getItem("ppCrowd");if(q&&JSON.parse(q)==="quiet")document
     </div>
     <div class="set-lab">About</div>
     <div class="set-rows">
-      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728ws</small></b></div>
+      <div class="set-row"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg></span>Version</span><b class="ver"><span id="setVer"></span><small id="setBuild">build 0728wt</small></b></div>
       <button type="button" class="set-row" id="setWelcome"><span class="l"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg></span>Show the welcome</span><span class="v"><i class="chv">›</i></span></button> <!-- 0728kh: the first-run sheet, on request; 0728ki: the chevron is the character, not the escape - markup is not a JS string (the daughter's glass, 3:09 PM) -->
     </div>
     <div class="set-lab">Data</div>
@@ -21605,7 +21605,7 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
           o.push(tmR(x,yb-h,bw,h,7,col));if(F.cs[d]||F.bs[d])o.push(tmT(v,x+bw/2,yb-h-9,23,col,700,"middle",-0.8));});
         for(d=1;d<=M.n;d++)if(tmwHol(tmwDs(M,d)))hol[d]=1;
         for(d=1;d<=M.n;d++){x=x0+(d-.5)*p;
-          if(hol[d]){if(!hol[d-1]){run=d;while(hol[run+1])run++;o.push(tmR(x-28,yb+10,(run-d)*p+56,34,17,TM_N.acc));}o.push(tmT(d,x,yb+35,23,TM_N.deep,700,"middle"));}
+          if(hol[d]){if(!hol[d-1]){run=d;while(hol[run+1])run++;o.push(tmR(x-28,yb+10,(run-d)*p+56,34,17,TM_N.acc),tmT(run>d?d+"\u2013"+run:d,x+(run-d)*p/2,yb+35,23,TM_N.deep,700,"middle"));}} /* 0728wt THE PILL READS ITS DATES: a run of dressed dates is said once, as a range on the pill's middle (24\u201325), where the dates side by side ran together as one number */
           else if(d%7===1&&!hol[d-1]&&!hol[d+1])o.push(tmT(d,x,yb+35,23,TM_N.tick,700,"middle"));}
         return o;}
       function tmwHols(M){var o=[],d,h;for(d=1;d<=M.n;d++){h=tmwHol(tmwDs(M,d));if(h)o.push(String(h).replace(/'/g,"\u2019"));}return o;} /* the list's own names, set in type */
@@ -21682,11 +21682,12 @@ function tyCrossRefs(el,T,ds,pk){ /* the DOM pass \u2014 the walker file untouch
         function sub1(L,verb,k){return !L.length?null:L.length===1?L[0].n+" "+verb+" "+tmMD(L[0][k]):tmNumW(L.length)+" rides "+verb;}
         o=tmwHead(mon+" \u00b7 refurbishments","Refurbishments",(function(){var c=sub1(X.inA,"closed","a"),b=sub1(X.inB,"reopened","back");return c&&b?c+" \u00b7 "+b.charAt(0).toLowerCase()+b.slice(1):c?c+" \u00b7 none reopened":b?b+" \u00b7 none closed":"No ride closed or reopened in "+mon;})());
         o.push(tmwCaps("Closed right now \u00b7 "+(n?tmNumW(n)+(n===1?" ride":" rides"):"none")+" \u00b7 as of "+tmMD(X.now),338));
-        rows=X.on.slice(0,n>4?3:4);h=rows.length<=2?206:Math.floor((428-16*(rows.length+(n>4?1:0)-1))/(rows.length+(n>4?1:0)));
-        if(!n)o.push(tmwPan(44,y0,992,206),tmT("No ride is closed for refurbishment",TM_W/2,y0+96,36,TM_N.ink,700,"middle",-0.6,900),tmT("as of "+wmd(X.now)+", by the feed\u2019s record",TM_W/2,y0+140,27,TM_N.soft,500,"middle",0,900));
+        rows=X.on.slice(0,n>4?3:4);h=rows.length===1?428:rows.length===2?206:Math.floor((428-16*(rows.length+(n>4?1:0)-1))/(rows.length+(n>4?1:0)));
+        if(!n)o.push(tmwPan(44,y0,992,428),tmT("No ride is closed for refurbishment",TM_W/2,y0+206,44,TM_N.ink,700,"middle",-0.8,900),tmT("as of "+wmd(X.now)+", by the feed\u2019s record",TM_W/2,y0+258,29,TM_N.soft,500,"middle",0,900)); /* 0728wt: the sentence fills the room the closed rides would */
         rows.forEach(function(r,i){var py=y0+i*(h+16),big=h>=200,inM=!r.o0&&r.a>=S.from&&r.a<=S.to,tag=inM?"CLOSED IN "+mon.toUpperCase():"CLOSED BEFORE "+mon.toUpperCase(),tw=tag.length*15.3+40,sub=r.p+" \u00b7 closed since "+(r.o0?"before ":"")+wmd(r.a);
           o.push(tmwPan(44,py,992,h));
-          if(big){o.push(tmT(r.n,74,py+66,42,TM_N.ink,700,"start",-1,900),tmT(sub,74,py+110,28,TM_N.soft,500,"start",0,620),tmR(74,py+137,tw,42,21,inM?TM_N.acc:null,inM?null:TM_N.acc,inM?0:2.5),tmT(tag,74+tw/2,py+166,22,inM?TM_N.deep:TM_N.acc,700,"middle",1.5,tw-24),
+          if(h>=400){o.push(tmT(r.n,TM_W/2,py+92,52,TM_N.ink,700,"middle",-1.2,920),tmT(sub,TM_W/2,py+142,29,TM_N.soft,500,"middle",0,920),tmwFl(TM_W/2,py+312,"middle",[tmwW(r.days+(r.o0?"+":""),180,TM_N.acc,900,-7,12),tmwW("days so far",36,TM_N.acc,700)],920),tmR(TM_W/2-tw/2,py+346,tw,42,21,inM?TM_N.acc:null,inM?null:TM_N.acc,inM?0:2.5),tmT(tag,TM_W/2,py+375,22,inM?TM_N.deep:TM_N.acc,700,"middle",1.5,tw-24));} /* 0728wt ONE CLOSED RIDE FILLS THE ROOM (the owner's glass of Jan 1, 2027, 12:42 AM showed a tall empty band under the one closed ride; 12:47 AM: "Happy to fix those issues you flagged"): the one ride stands centred in the whole room - its name, since when, the days so far, its tag */
+          else if(big){o.push(tmT(r.n,74,py+66,42,TM_N.ink,700,"start",-1,900),tmT(sub,74,py+110,28,TM_N.soft,500,"start",0,620),tmR(74,py+137,tw,42,21,inM?TM_N.acc:null,inM?null:TM_N.acc,inM?0:2.5),tmT(tag,74+tw/2,py+166,22,inM?TM_N.deep:TM_N.acc,700,"middle",1.5,tw-24),
             tmwFl(1006,py+169,"end",[tmwW(r.days+(r.o0?"+":""),84,TM_N.acc,900,-3,8),tmwW("days so far",27,TM_N.acc,700)]));}
           else{o.push(tmT(r.n,74,py+Math.round(h*.42),36,TM_N.ink,700,"start",-0.8,640),tmT(sub,74,py+Math.round(h*.42)+36,24,TM_N.soft,500,"start",0,640),tmwFl(1006,py+Math.round(h*.62),"end",[tmwW(r.days+(r.o0?"+":""),60,TM_N.acc,900,-2,8),tmwW("days so far",24,TM_N.acc,700)]));}});
         if(n>4){list=X.on.slice(3);o.push(tmwPan(44,y0+3*(h+16),992,h),tmT("and "+tmNumW(list.length,1)+" more",74,y0+3*(h+16)+Math.round(h*.42),36,TM_N.ink,700,"start",-0.8),tmT(list.slice(0,3).map(function(r){return r.n;}).join(" \u00b7 ")+(list.length>3?" \u00b7 \u2026":""),74,y0+3*(h+16)+Math.round(h*.42)+36,24,TM_N.soft,500,"start",0,930));}
